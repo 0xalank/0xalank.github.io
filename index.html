@@ -3,33 +3,103 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alan Orwick — Personal Homepage</title>
-<meta name="description" content="Personal homepage of Alan Orwick. CEO of Dominant Strategies, Co-Founder of Quai Network.">
+<title>Alan Orwick</title>
+<meta name="description" content="Alan Orwick: essays on money, energy, and machines, and the things I'm building. Austin, TX.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+:root {
+  --paper: #fffcf4;
+  --paper-2: #f5efe1;
+  --ink: #1f1b16;
+  --ink-soft: #4a443a;
+  --muted: #7a7062;
+  --rule: #ddd3c0;
+  --line: #e6dcc8;
+  --moss: #2c3a1e;
+  --shadow: rgba(14, 18, 8, 0.5);
+  --serif: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  --chicago: Geneva, 'Helvetica Neue', Helvetica, sans-serif;
+  --bar: 30px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar) + 20px); }
 
 body {
   margin: 0;
-  padding: 0;
-  font-family: Geneva, 'Helvetica Neue', Helvetica, sans-serif;
-  font-size: 13px;
+  font-family: var(--serif);
+  font-size: 17px;
   line-height: 1.6;
-  color: #000;
-  background: #2c3a1e;
+  color: var(--ink);
+  background: var(--moss);
+}
+
+a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px dashed var(--ink); outline-offset: 2px; }
+
+/* ── Menu bar ── */
+.menubar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--bar);
+  background: var(--paper);
+  border-bottom: 2px solid var(--ink);
+  box-shadow: 0 2px 0 rgba(0,0,0,0.12);
+  font-family: var(--chicago);
+  font-size: 13px;
   -webkit-font-smoothing: none;
 }
-
-/* ── Green textured desktop ── */
-.desktop {
-  min-height: 100vh;
-  padding: 24px 20px 40px;
-  background:
-    url("data:image/svg+xml,%3Csvg width='4' height='4' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='4' height='4' fill='%23313f23'/%3E%3Crect x='0' y='0' width='2' height='2' fill='%232d3a1f' opacity='0.5'/%3E%3Crect x='2' y='2' width='2' height='2' fill='%232d3a1f' opacity='0.5'/%3E%3C/svg%3E"),
-    linear-gradient(170deg, #2e3e1e 0%, #2c3a1e 50%, #263218 100%);
-  position: relative;
+.menubar-inner {
+  max-width: 1180px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.menubar a, .menubar button {
+  display: inline-flex;
+  align-items: center;
+  height: calc(var(--bar) - 8px);
+  padding: 0 10px;
+  font: inherit;
+  color: var(--ink);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.menubar a:hover, .menubar button:hover,
+.menubar a[aria-current="true"] { background: var(--ink); color: var(--paper); }
+.menubar .apple { font-size: 16px; padding: 0 9px; }
+.menubar .me { font-weight: bold; margin-right: 6px; }
+.menubar .sep { width: 1px; height: 14px; background: var(--rule); margin: 0 6px; }
+.menubar .spacer { flex: 1; }
+.menubar .clock { color: var(--ink-soft); padding: 0 6px; white-space: nowrap; }
+.menubar .mail {
+  border: 1.5px solid var(--ink);
+  border-radius: 7px;
+  height: 21px;
+  margin-left: 6px;
 }
 
-/* Subtle noise */
+/* ── Desktop ── */
+.desktop {
+  min-height: calc(100vh - var(--bar));
+  padding: 34px 24px 56px;
+  background:
+    url("data:image/svg+xml,%3Csvg width='4' height='4' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='4' height='4' fill='%23313f23'/%3E%3Crect x='0' y='0' width='2' height='2' fill='%232d3a1f' opacity='0.5'/%3E%3Crect x='2' y='2' width='2' height='2' fill='%232d3a1f' opacity='0.5'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 20% 0%, #3a4c27 0%, transparent 60%),
+    linear-gradient(170deg, #2e3e1e 0%, #2c3a1e 50%, #263218 100%);
+  position: relative;
+  overflow-x: hidden;
+}
 .desktop::before {
   content: '';
   position: fixed;
@@ -40,1181 +110,771 @@ body {
   pointer-events: none;
 }
 
-/* ── Mac window ── */
-.window {
-  max-width: 760px;
+.layout {
+  max-width: 1180px;
   margin: 0 auto;
-  background: #fff;
-  border: 2px solid #000;
-  box-shadow: 4px 4px 0 rgba(0,0,0,0.4);
-}
-
-/* ── Classic Mac titlebar with horizontal lines ── */
-.titlebar {
-  background: #fff;
-  border-bottom: 2px solid #000;
-  padding: 3px 8px 3px 6px;
-  display: flex;
-  align-items: center;
-  height: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-areas:
+    "hello now"
+    "hello say"
+    "writing writing"
+    "projects projects";
+  grid-template-rows: auto 1fr;
+  gap: 28px;
   position: relative;
 }
+#hello    { grid-area: hello; }
+#now      { grid-area: now; }
+#say      { grid-area: say; align-self: start; }
+#writing  { grid-area: writing; }
+#projects { grid-area: projects; }
 
-/* Horizontal stripes behind title */
+/* ── Window chrome ── */
+.window {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--shadow);
+  position: relative;
+  min-width: 0;
+}
+.titlebar {
+  display: flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-bottom: 2px solid var(--ink);
+  position: relative;
+  background: var(--paper);
+  font-family: var(--chicago);
+  -webkit-font-smoothing: none;
+}
 .titlebar::before {
   content: '';
   position: absolute;
-  left: 28px;
-  right: 8px;
-  top: 3px;
-  bottom: 3px;
-  background: repeating-linear-gradient(
-    0deg,
-    #000 0px, #000 1px,
-    #fff 1px, #fff 3px
-  );
+  left: 28px; right: 8px; top: 4px; bottom: 4px;
+  background: repeating-linear-gradient(0deg, var(--ink) 0, var(--ink) 1px, transparent 1px, transparent 3px);
 }
-
+.window.inactive .titlebar::before,
+.window.inactive .close-box { visibility: hidden; }
+.window.inactive .title-text { color: #8d8576; }
 .close-box {
-  width: 13px;
-  height: 13px;
-  border: 1px solid #000;
-  background: #fff;
-  flex-shrink: 0;
+  width: 13px; height: 13px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
   position: relative;
   z-index: 1;
-  cursor: default;
-}
-
-.titlebar-icon {
-  width: 13px;
-  height: 13px;
-  margin-left: 6px;
   flex-shrink: 0;
-  position: relative;
-  z-index: 1;
-  cursor: default;
 }
-
 .title-text {
   position: relative;
   z-index: 1;
-  background: #fff;
-  padding: 0 8px;
   margin: 0 auto;
+  padding: 0 10px;
+  background: var(--paper);
   font-size: 12px;
   font-weight: bold;
   white-space: nowrap;
-  letter-spacing: 0.02em;
+}
+.win-body { padding: 22px 26px 24px; }
+
+/* Shared window heading */
+.kicker {
+  display: block;
+  font-family: var(--chicago);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  -webkit-font-smoothing: none;
+}
+.win-h {
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 4px 0 0;
 }
 
-/* ── Menu bar ── */
-.menubar {
-  background: #fff;
-  border-bottom: 1px solid #000;
-  padding: 2px 10px;
+.infobar {
   display: flex;
-  gap: 16px;
-  font-size: 12px;
-  font-family: Geneva, 'Helvetica Neue', Helvetica, sans-serif;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 3px 12px;
+  border-bottom: 1px solid var(--ink);
+  font-family: var(--chicago);
+  font-size: 11px;
+  color: var(--ink-soft);
   -webkit-font-smoothing: none;
 }
 
-.menubar a {
-  color: #000;
-  text-decoration: none;
-  padding: 1px 4px;
-}
-
-.menubar a:hover {
-  background: #000;
-  color: #fff;
-}
-
-/* ── Scroll area border ── */
-.scroll-area {
-  border-top: 1px solid #000;
-}
-
-/* ── Content ── */
-.content {
-  padding: 20px 28px 28px;
-  background: #fff;
-  font-family: 'EB Garamond', Georgia, serif;
-  font-size: 15px;
-  line-height: 1.6;
-  -webkit-font-smoothing: auto;
-}
-
-/* ── Header ── */
-.page-header {
-  margin-bottom: 20px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid #000;
-}
-
-.page-header h1 {
-  font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
-  font-size: 36px;
-  font-weight: 400;
-  color: #000;
-  margin: 0 0 2px 0;
-  line-height: 1.1;
-}
-
-.page-header .subtitle {
-  font-size: 14px;
-  color: #333;
-  margin-top: 4px;
-  line-height: 1.5;
-}
-
-.contact-links {
-  margin-top: 8px;
-  font-size: 14px;
-}
-
-.contact-links a {
-  color: #000;
-  text-decoration: underline;
-  margin-right: 12px;
-}
-
-.contact-links a:hover {
-  background: #000;
-  color: #fff;
-  text-decoration: none;
-  padding: 0 2px;
-  margin-right: 8px;
-}
-
-/* ── Sections ── */
-section { margin-bottom: 22px; }
-
-h2 {
-  font-family: 'EB Garamond', Georgia, serif;
-  font-size: 20px;
-  font-weight: 500;
-  color: #000;
-  margin: 0 0 8px 0;
-  padding-bottom: 3px;
-  border-bottom: 2px solid #000;
-}
-
-h2 .snum {
-  font-family: 'EB Garamond', Georgia, serif;
-  font-size: 14px;
-  color: #555;
-  font-weight: normal;
-  margin-right: 5px;
-}
-
-h3 {
-  font-family: 'EB Garamond', Georgia, serif;
-  font-size: 16px;
-  font-weight: 600;
-  color: #000;
-  margin: 12px 0 2px 0;
-}
-
-h3 a {
-  font-weight: normal;
-  font-size: 13px;
-  margin-left: 4px;
-}
-
-p { margin: 0 0 7px 0; }
-
-a {
-  color: #000;
-  text-decoration: underline;
-}
-
-a:hover {
-  background: #000;
-  color: #fff;
-  text-decoration: none;
-}
-
-hr {
-  border: none;
-  border-top: 1px solid #000;
-  margin: 18px 0;
-}
-
-/* ── Bio: inset panel ── */
-.bio-panel {
-  border: 1px solid #000;
-  padding: 9px 14px 9px;
-  margin-bottom: 12px;
-  font-size: 13px;
-  line-height: 20px;
-  background:
-    repeating-linear-gradient(
-      0deg,
-      transparent 0px,
-      transparent 19px,
-      #e8e8e8 19px,
-      #e8e8e8 20px
-    );
-  background-position: 0 9px;
-}
-
-.bio-panel p {
-  margin: 0 0 20px 0;
-  font-family: 'EB Garamond', Georgia, serif;
-  font-size: 15px;
-  line-height: 20px;
-  -webkit-font-smoothing: auto;
-}
-.bio-panel p:last-child { margin-bottom: 0; }
-
-.bio-panel .lead {
-  font-family: 'EB Garamond', Georgia, serif;
-  font-size: 17px;
-  font-style: italic;
-  line-height: 20px;
-  -webkit-font-smoothing: auto;
-  letter-spacing: 0.01em;
-}
-
-/* ── Research grid ── */
-.research-grid {
+/* ── Hello ── */
+.hello-body {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  border: 1px solid #000;
+  grid-template-columns: 236px minmax(0, 1fr);
+  gap: 30px;
+  align-items: start;
+  padding: 28px 30px 30px;
 }
-
-.research-grid li {
-  padding: 10px 12px;
-  border-bottom: 1px solid #aaa;
-  border-right: 1px solid #aaa;
-  font-size: 15px;
-}
-
-.research-grid li:nth-child(even) {
-  border-right: none;
-}
-
-.research-grid li:nth-last-child(-n+2) {
-  border-bottom: none;
-}
-
-.research-grid li strong {
-  font-weight: 600;
-  display: block;
-  font-size: 15px;
-}
-
-.research-grid li .detail {
-  font-size: 13px;
-  color: #444;
-  display: block;
-  margin-top: 3px;
-  line-height: 1.5;
-  letter-spacing: 0.01em;
-}
-
-/* ── Projects ── */
-.project-item {
-  margin-bottom: 16px;
-  padding: 8px 12px;
-  border: 1px solid #999;
+.photo {
+  margin: 4px 0 0;
   background: #fff;
+  padding: 10px;
+  border: 1.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.facts { margin: 22px 0 0; font-size: 15px; line-height: 1.45; }
+.facts div { padding: 7px 0; border-top: 1px dotted var(--rule); }
+.facts div:last-child { border-bottom: 1px dotted var(--rule); }
+.facts dt { font-family: var(--chicago); font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); -webkit-font-smoothing: none; }
+.facts dd { margin: 0; }
+.photo img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.hello-text h1 {
+  font-size: 48px;
+  font-weight: 400;
+  line-height: 1.05;
+  margin: 0 0 14px;
+  letter-spacing: -0.01em;
+}
+.hello-text p { margin: 0 0 12px; }
+.hello-text .lede { font-size: 20px; line-height: 1.5; }
+.mind-wrap { margin-top: 18px; }
+.focus { list-style: none; margin: 8px 0 0; padding: 0; font-size: 16px; line-height: 1.45; }
+.focus li { position: relative; padding: 6px 0 6px 18px; border-top: 1px dotted var(--rule); }
+.focus li:last-child { border-bottom: 1px dotted var(--rule); }
+.focus li::before { content: ''; position: absolute; left: 2px; top: 14px; width: 6px; height: 6px; background: var(--ink); }
+.focus strong { font-weight: 600; }
+
+/* ── Now: SimpleText note on ruled paper ──
+   Every line box in the note is exactly 28px, and the rule tile is 28px tall
+   and starts where the content starts, so each rule sits under a line of text. */
+.note {
+  --lh: 28px;
+  --pt: 18px;
+  padding: var(--pt) 24px 22px;
+  line-height: var(--lh);
+  background-image: linear-gradient(to bottom, transparent calc(var(--lh) - 1px), var(--line) calc(var(--lh) - 1px));
+  background-size: 100% var(--lh);
+  background-position: 0 var(--pt);
+  background-repeat: repeat-y;
+  background-clip: content-box;
+}
+.note > * { margin: 0; line-height: var(--lh); }
+.note .kicker { line-height: var(--lh); }
+.note h2 { font-size: 24px; font-weight: 500; }
+.note ul { padding-left: 18px; }
+.note li { line-height: var(--lh); }
+.note li::marker { content: '\2022\00a0\00a0'; color: var(--muted); }
+.note li strong { font-weight: 600; }
+
+/* ── Writing shelf (horizontal) ── */
+.writing-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 26px 4px;
+  flex-wrap: wrap;
+}
+.writing-head p { margin: 0; font-style: italic; color: var(--ink-soft); }
+
+.shelf {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 290px;
+  gap: 22px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 26px;
+  padding: 18px 26px 26px;
+  scrollbar-width: none;
+}
+.shelf::-webkit-scrollbar { display: none; }
+
+.essay {
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  min-height: 290px;
+  padding: 18px 20px 16px;
+  background: #fff;
+  border: 1.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  text-decoration: none;
+  color: var(--ink);
   position: relative;
 }
-
-/* Pixel shadow on project boxes */
-.project-item::after {
+.essay::after {
   content: '';
   position: absolute;
-  bottom: -2px;
-  right: -2px;
-  width: calc(100% - 1px);
-  height: calc(100% - 1px);
-  border-right: 2px solid #999;
-  border-bottom: 2px solid #999;
-  pointer-events: none;
-  z-index: -1;
+  top: -1.5px; right: -1.5px;
+  width: 22px; height: 22px;
+  background: linear-gradient(225deg, var(--paper) 0 50%, var(--paper-2) 50% 100%);
+  border-left: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
 }
-
-.project-item h3 { margin-top: 0; }
-
-.project-item p {
-  font-size: 14px;
-  color: #222;
-  line-height: 1.6;
-  margin: 2px 0 4px 0;
-}
-
-.tech-line {
-  font-size: 12px;
-  color: #555;
-  letter-spacing: 0.01em;
-  font-style: italic;
-}
-
-/* ── Publication ── */
-.pub-entry {
-  padding-left: 24px;
-  position: relative;
-  font-size: 14px;
-}
-
-.pub-entry .pub-num {
-  position: absolute;
-  left: 0;
-  font-size: 13px;
-  color: #666;
-  top: 2px;
-}
-
-.pub-entry .pub-title {
-  font-family: 'EB Garamond', Georgia, serif;
-  font-style: italic;
+.essay:hover { background: #fff; color: var(--ink); transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+.essay:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
+.essay h3 { font-size: 25px; font-weight: 500; line-height: 1.15; margin: 10px 0; }
+.essay p { font-size: 16px; color: var(--ink-soft); margin: 0; line-height: 1.5; }
+.essay .meta {
+  margin-top: auto;
+  padding-top: 14px;
+  display: flex;
+  justify-content: space-between;
   font-size: 15px;
-}
-
-.pub-entry .pub-venue {
-  font-size: 13px;
-  color: #555;
-  display: block;
-  margin-top: 2px;
-}
-
-/* ── Repo table ── */
-.repo-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 14px;
-  border: 1px solid #000;
-}
-
-.repo-table thead {
-  background: #000;
-  color: #fff;
-}
-
-.repo-table th {
-  text-align: left;
-  font-size: 12px;
-  font-weight: bold;
-  padding: 4px 8px;
-  font-family: Geneva, Helvetica, sans-serif;
-}
-
-.repo-table td {
-  padding: 4px 8px;
-  border-bottom: 1px solid #ccc;
-  vertical-align: top;
-}
-
-.repo-table tbody tr:hover {
-  background: #000;
-  color: #fff;
-}
-
-.repo-table tbody tr:hover a {
-  color: #fff;
-}
-
-.repo-table tbody tr:hover .rdesc,
-.repo-table tbody tr:hover .rlang,
-.repo-table tbody tr:hover .rstars {
-  color: #fff;
-}
-
-.repo-table .rname {
-  font-size: 13px;
-}
-
-.repo-table .rname a {
-  color: #000;
-}
-
-.repo-table .rdesc {
-  color: #333;
-  font-size: 13px;
-}
-
-.repo-table .rlang {
-  font-size: 12px;
-  color: #555;
-  white-space: nowrap;
   font-style: italic;
+  color: var(--muted);
+  border-top: 1px dotted var(--rule);
+}
+.essay .meta span:last-child { font-style: normal; color: var(--ink); }
+.essay.more { background: var(--paper-2); border-style: dashed; box-shadow: none; justify-content: center; text-align: center; }
+.essay.more::after { display: none; }
+.essay.more:hover { box-shadow: 3px 3px 0 var(--ink); }
+
+/* Working classic horizontal scrollbar */
+.hscroll { display: flex; height: 18px; border-top: 2px solid var(--ink); background: var(--paper); }
+.hscroll button {
+  width: 18px; padding: 0;
+  border: 0; border-right: 1px solid var(--ink);
+  background: var(--paper); color: var(--ink);
+  font-size: 8px; cursor: pointer;
+}
+.hscroll button.r { border-right: 0; border-left: 1px solid var(--ink); }
+.hscroll button:active { background: var(--ink); color: var(--paper); }
+.track {
+  flex: 1;
+  position: relative;
+  background: repeating-linear-gradient(45deg, var(--paper) 0, var(--paper) 1px, #c9c0ae 1px, #c9c0ae 2px);
+  cursor: pointer;
+}
+.thumb {
+  position: absolute;
+  top: 1px; bottom: 1px; left: 0;
+  width: 60px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  cursor: grab;
+}
+.size-box {
+  width: 18px;
+  border-left: 1px solid var(--ink);
+  background: linear-gradient(135deg, transparent 60%, var(--ink) 60%, var(--ink) 65%, transparent 65%, transparent 72%, var(--ink) 72%, var(--ink) 77%, transparent 77%, transparent 84%, var(--ink) 84%, var(--ink) 89%, transparent 89%);
 }
 
-.repo-table .rstars {
-  font-size: 13px;
-  text-align: right;
-  color: #333;
+/* ── Projects (Finder icon view + Get Info panel) ── */
+.finder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  min-height: 300px;
 }
+.icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  align-content: start;
+  gap: 12px 6px;
+  padding: 20px 16px;
+  margin: 0;
+  list-style: none;
+}
+.icons a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: var(--ink);
+  padding: 6px 2px;
+  text-align: center;
+}
+.icons a:hover, .icons a:focus-visible { background: none; color: var(--ink); }
+.icons svg { width: 52px; height: 45px; }
+.icons .label {
+  font-family: var(--chicago);
+  font-size: 12px;
+  line-height: 1.25;
+  padding: 1px 4px;
+  -webkit-font-smoothing: none;
+}
+.icons a:hover .label, .icons a:focus-visible .label, .icons a.sel .label { background: var(--ink); color: var(--paper); }
+.icons a:hover .fill, .icons a:focus-visible .fill, .icons a.sel .fill { fill: var(--ink); }
+.get-info {
+  border-left: 2px solid var(--ink);
+  background: var(--paper-2);
+  padding: 20px 22px;
+}
+.get-info .kicker { margin-bottom: 6px; }
+.get-info h3 { font-size: 26px; font-weight: 500; line-height: 1.15; margin: 0 0 8px; }
+.get-info p { margin: 0 0 12px; font-size: 16px; line-height: 1.55; color: var(--ink-soft); }
+.get-info .go { font-size: 15px; }
 
-.see-more {
-  font-size: 13px;
-  color: #555;
-  margin-top: 6px;
+/* ── Say hi ── */
+.say p { margin: 0 0 4px; }
+.links { list-style: none; padding: 0; margin: 10px 0 0; }
+.links li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 0;
+  border-bottom: 1px dotted var(--rule);
 }
+.links li:last-child { border-bottom: 0; }
+.links li span { font-style: italic; color: var(--muted); }
 
 /* ── Footer ── */
-.page-footer {
-  margin-top: 16px;
-  padding-top: 12px;
-  border-top: 2px solid #000;
-}
-
-.page-footer .quote {
-  font-family: 'EB Garamond', Georgia, serif;
-  font-style: italic;
-  font-size: 15px;
-  color: #333;
-  margin-bottom: 8px;
-  padding-left: 12px;
-  border-left: 3px solid #000;
-  line-height: 1.6;
-}
-
-.page-footer .quote cite {
-  font-style: normal;
-  font-size: 13px;
-  color: #777;
-  display: block;
-  margin-top: 3px;
-}
-
-.page-footer .sign-off {
-  font-size: 13px;
-  color: #777;
-  margin-top: 8px;
-}
-
-/* ── Bottom scrollbar decoration ── */
-.bottom-scroll {
-  background: #fff;
-  border-top: 1px solid #000;
-  height: 16px;
-  position: relative;
+.footer {
+  max-width: 1180px;
+  margin: 40px auto 0;
   display: flex;
-  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--chicago);
+  font-size: 11px;
+  color: #a9b394;
+  -webkit-font-smoothing: none;
 }
+.footer em { font-family: var(--serif); font-size: 16px; -webkit-font-smoothing: auto; }
 
-.scroll-track {
-  flex: 1;
-  height: 100%;
-  background:
-    repeating-linear-gradient(
-      45deg,
-      #fff 0px, #fff 1px,
-      #bbb 1px, #bbb 2px
-    );
-  border-left: 1px solid #000;
-  border-right: 1px solid #000;
-  position: relative;
-}
-
-.scroll-thumb {
-  position: absolute;
-  left: 10px;
-  top: 1px;
-  bottom: 1px;
-  width: 60px;
-  background: #fff;
-  border: 1px solid #000;
-}
-
-.scroll-arrow {
-  width: 16px;
-  height: 100%;
-  border-left: 1px solid #000;
-  background: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 8px;
-  color: #000;
-  cursor: default;
-}
-
-.scroll-arrow-l {
-  border-right: 1px solid #000;
-  border-left: none;
-}
-
-/* Size box in corner */
-.size-box {
-  width: 16px;
-  height: 16px;
-  border-left: 1px solid #000;
-  background:
-    linear-gradient(135deg,
-      transparent 60%,
-      #000 60%, #000 65%,
-      transparent 65%, transparent 72%,
-      #000 72%, #000 77%,
-      transparent 77%, transparent 84%,
-      #000 84%, #000 89%,
-      transparent 89%
-    );
-}
-
-/* ── Close box: X appears on hover (authentic Mac behavior) ── */
-.close-box:hover::before,
-.close-box:hover::after {
-  content: '';
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 9px;
-  height: 9px;
-  background: transparent;
-}
-.close-box:hover::before {
-  border-top: 1.5px solid #000;
-  transform: rotate(45deg);
-  top: 5px;
-  left: 1px;
-  width: 10px;
-  height: 0;
-}
-.close-box:hover::after {
-  border-top: 1.5px solid #000;
-  transform: rotate(-45deg);
-  top: 5px;
-  left: 1px;
-  width: 10px;
-  height: 0;
-}
-
-/* ── Active/pressed states (instant, no transitions) ── */
-.close-box:active {
-  background: #000;
-}
-.close-box:active:hover::before,
-.close-box:active:hover::after {
-  border-color: #fff;
-}
-
-.menubar a:active {
-  background: #000 !important;
-  color: #fff !important;
-}
-
-/* ── Repo rows: click-to-select feel ── */
-.repo-table tbody tr {
-  cursor: default;
-}
-
-/* ── Project items: inset on click like a Mac button ── */
-.project-item:active {
-  border-color: #000;
-}
-
-/* ── "About this Mac" dialog ── */
+/* ── About dialog ── */
+.about-overlay { display: none; position: fixed; inset: 0; z-index: 99; }
 .about-dialog {
   display: none;
   position: fixed;
-  top: 50%;
-  left: 50%;
+  top: 50%; left: 50%;
   transform: translate(-50%, -50%);
-  background: #fff;
-  border: 2px solid #000;
-  box-shadow: 4px 4px 0 rgba(0,0,0,0.4);
-  padding: 0;
-  z-index: 1000;
-  width: 340px;
-  font-family: Geneva, 'Helvetica Neue', Helvetica, sans-serif;
-}
-
-.about-dialog .about-titlebar {
-  background: #fff;
-  border-bottom: 2px solid #000;
-  padding: 3px 8px;
-  height: 20px;
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.about-dialog .about-titlebar::before {
-  content: '';
-  position: absolute;
-  left: 8px;
-  right: 8px;
-  top: 3px;
-  bottom: 3px;
-  background: repeating-linear-gradient(0deg, #000 0px, #000 1px, #fff 1px, #fff 3px);
-}
-
-.about-dialog .about-titlebar span {
-  position: relative;
-  z-index: 1;
-  background: #fff;
-  padding: 0 6px;
-  margin: 0 auto;
-  font-size: 11px;
-  font-weight: bold;
-}
-
-.about-dialog .about-body {
-  padding: 16px 20px;
+  z-index: 100;
+  width: min(340px, calc(100vw - 32px));
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--shadow);
+  font-family: var(--chicago);
   text-align: center;
-  font-size: 12px;
-  line-height: 1.6;
 }
-
-.about-dialog .about-body .about-logo {
-  font-size: 32px;
-  margin-bottom: 8px;
-  display: block;
-}
-
-.about-dialog .about-body .about-name {
-  font-family: 'EB Garamond', Georgia, serif;
-  font-size: 18px;
-  font-weight: 500;
-  margin-bottom: 2px;
-}
-
-.about-dialog .about-body .about-version {
-  font-size: 10px;
-  color: #666;
-  margin-bottom: 10px;
-}
-
-.about-dialog .about-body p {
-  font-size: 11px;
-  color: #444;
-  margin: 4px 0;
-}
-
-.about-dialog .about-ok {
-  display: inline-block;
-  margin-top: 12px;
-  padding: 3px 24px;
-  border: 2px solid #000;
+.about-dialog.open, .about-overlay.open { display: block; }
+.about-dialog .body { padding: 16px 20px 18px; font-size: 12px; line-height: 1.6; }
+.about-dialog .name { font-family: var(--serif); font-size: 20px; }
+.about-dialog .ver { font-size: 10px; color: var(--muted); margin-bottom: 8px; }
+.about-dialog p { margin: 2px 0; color: var(--ink-soft); font-size: 11px; }
+.about-ok {
+  margin-top: 14px;
+  padding: 3px 26px;
+  border: 2px solid var(--ink);
   border-radius: 8px;
-  background: #fff;
-  font-family: Geneva, Helvetica, sans-serif;
-  font-size: 12px;
-  font-weight: bold;
-  cursor: default;
-  box-shadow: 0 0 0 2px #fff, 0 0 0 4px #000;
-}
-
-.about-dialog .about-ok:active {
-  background: #000;
-  color: #fff;
-}
-
-.about-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 999;
-}
-
-/* ── Cursor: crosshair on desktop (like real Mac Finder) ── */
-.desktop {
-  cursor: crosshair;
-}
-.window, .window * {
-  cursor: default;
-}
-.window a,
-.window a * {
+  background: var(--paper);
+  font: bold 12px var(--chicago);
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink);
   cursor: pointer;
 }
+.about-ok:active { background: var(--ink); color: var(--paper); }
 
-/* ── Hidden hello (discoverable on titlebar icon hover) ── */
-.titlebar-icon {
-  position: relative;
-}
-.titlebar-icon::after {
-  content: 'hello';
-  position: absolute;
-  top: 20px;
-  left: -4px;
-  font-family: 'EB Garamond', Georgia, serif;
-  font-style: italic;
-  font-size: 13px;
-  color: #000;
-  background: #fff;
-  border: 1px solid #000;
-  padding: 2px 8px;
-  white-space: nowrap;
-  display: none;
-  z-index: 10;
-  box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
-}
-.titlebar-icon:hover::after {
-  display: block;
+/* On wide screens the Hello window fills its grid area. Core focus runs full width in two columns. */
+@media (min-width: 981px) {
+  #hello { display: flex; flex-direction: column; }
+  #hello .hello-body {
+    flex: 1;
+    grid-template-columns: 264px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    grid-template-areas: "side text" "focus focus";
+    row-gap: 0;
+    padding: 32px;
+  }
+  .hello-side { grid-area: side; }
+  .hello-text { grid-area: text; }
+  .focus-wrap { grid-area: focus; }
+  .focus { font-size: 15px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 30px; }
+  .focus li:nth-last-child(2) { border-bottom: 1px dotted var(--rule); }
+  .hello-text h1 { font-size: 56px; margin-bottom: 18px; }
+  .hello-text .lede { font-size: 22px; }
+  .hello-text p { font-size: 18px; margin-bottom: 16px; }
+  .hello-side .facts { margin-top: 26px; }
+  .focus-wrap { margin-top: 26px; }
 }
 
 /* ── Responsive ── */
-@media (max-width: 700px) {
-  .desktop { padding: 12px 8px; }
-  .content { padding: 14px 16px 20px; }
-  .research-grid { grid-template-columns: 1fr; }
-  .research-grid li { border-right: none; }
-  .research-grid li:nth-last-child(-n+2) { border-bottom: 1px solid #aaa; }
-  .research-grid li:last-child { border-bottom: none; }
-  .repo-table .rdesc { display: none; }
-  .page-header h1 { font-size: 28px; }
+@media (max-width: 980px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "hello" "now" "writing" "projects" "say";
+    grid-template-rows: none;
+    gap: 24px;
+  }
+  .finder { grid-template-columns: minmax(0, 1fr); }
+  .get-info { border-left: 0; border-top: 2px solid var(--ink); }
 }
-
-@media (max-width: 480px) {
-  .desktop { padding: 0; }
-  .window { border-width: 1px; box-shadow: none; }
-  .content { padding: 10px 12px 16px; }
-  .contact-links a { display: block; margin-bottom: 3px; }
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .desktop { padding: 18px 16px 40px; }
+  .menubar-inner { padding: 0 4px; }
+  .menubar .opt { display: none; }
+  .menubar a, .menubar button { padding: 0 7px; }
+  .hello-body { grid-template-columns: minmax(0, 1fr); padding: 24px 20px 22px; gap: 22px; }
+  .photo { max-width: 220px; }
+  .facts { max-width: 320px; }
+  .hello-text h1 { font-size: 38px; }
+  .hello-text .lede { font-size: 18px; }
+  .win-body { padding: 18px 18px 20px; }
+  .note { padding-left: 18px; padding-right: 18px; }
+  .writing-head { padding: 18px 18px 4px; }
+  .shelf { grid-auto-columns: 80%; padding: 14px 18px 22px; scroll-padding: 0 18px; gap: 16px; }
+  .icons { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 16px 8px; }
+  .window { box-shadow: 3px 3px 0 var(--shadow); }
+  .footer { flex-direction: column; align-items: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .essay:hover, .essay:active { transform: none; }
 }
 </style>
 </head>
 <body>
 
+<nav class="menubar" aria-label="Site">
+  <div class="menubar-inner">
+    <button class="apple" type="button" onclick="openAbout()" aria-label="About this site">&#x2318;</button>
+    <a class="me" href="#hello">Alan Orwick</a>
+    <span class="sep opt" aria-hidden="true"></span>
+    <a href="#now" data-spy>Now</a>
+    <a href="#writing" data-spy>Writing</a>
+    <a href="#projects" data-spy>Projects</a>
+    <a class="opt" href="#say" data-spy>Contact</a>
+    <span class="spacer"></span>
+    <span class="clock opt" id="clock" title="Local time in Austin">Austin</span>
+    <a class="mail opt" href="mailto:alan@dominantstrategies.io">Email me</a>
+  </div>
+</nav>
+
 <div class="desktop">
-<div class="window">
+<main class="layout">
 
-<!-- ── Classic Mac Titlebar ── -->
-<div class="titlebar">
-  <div class="close-box" onclick="showAbout()"></div>
-  <div class="titlebar-icon" title="About Alan Orwick"></div>
-  <span class="title-text">Alan Orwick / Personal Homepage</span>
+  <!-- ════ HELLO ════ -->
+  <section class="window" id="hello" aria-labelledby="hello-title">
+    <div class="titlebar"><div class="close-box"></div><span class="title-text">Hello</span></div>
+    <div class="hello-body">
+      <div class="hello-side">
+        <figure class="photo">
+          <img src="images/alan-headshot.jpg" width="613" height="613" alt="Headshot of Alan Orwick, smiling, in a light blue checked shirt.">
+        </figure>
+        <dl class="facts">
+          <div><dt>Based in</dt><dd>Austin, Texas</dd></div>
+          <div><dt>Building</dt><dd>Quai Network &middot; x402 Work &middot; Hashference &middot; Quainance</dd></div>
+          <div><dt>Role</dt><dd>Co-founder &amp; CEO, Dominant Strategies</dd></div>
+          <div><dt>Background</dt><dd>Computer science, UT Austin &middot; ex-Apple</dd></div>
+        </dl>
+      </div>
+      <div class="hello-text">
+        <h1 id="hello-title">Hi, I&rsquo;m Alan.</h1>
+        <p class="lede">
+          I co-founded <a href="https://qu.ai">Quai Network</a> and run
+          <a href="https://dominantstrategies.io">Dominant Strategies</a> in Austin, Texas.
+        </p>
+        <p>
+          I work on the architecture of decentralized money and markets: proof-of-work
+          consensus that scales, currencies tied to physical energy costs, and cryptographic
+          coordination for both on-chain finance and machine compute.
+        </p>
+        <p>
+          I started coding at 12. At UT Austin, I studied computer science, founded Texas
+          Blockchain, taught blockchain courses, and researched distributed ledgers with
+          <a href="https://www.ece.utexas.edu/people/faculty/sriram-vishwanath">Sriram&nbsp;Vishwanath</a>.
+          At Apple, I built data pipelines for the Americas supply chain.
+        </p>
+      </div>
+      <div class="mind-wrap focus-wrap">
+        <span class="kicker">Core focus</span>
+        <ul class="focus">
+          <li><strong>Thermoeconomic money:</strong> Qi energy dollars and QUAI</li>
+          <li><strong>Keyless machine commerce:</strong> HTTP 402 proof-of-work settlement</li>
+          <li><strong>High-throughput PoW:</strong> PoEM consensus and AuxPoW merge-mining</li>
+          <li><strong>Compute arbitrage:</strong> switching GPUs between mining and AI inference</li>
+          <li><strong>Privacy:</strong> cryptographic privacy and verifiable state</li>
+          <li><strong>Open-source agent tooling</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ NOW ════ -->
+  <section class="window inactive" id="now" aria-labelledby="now-title">
+    <div class="titlebar"><div class="close-box"></div><span class="title-text">now.txt</span></div>
+    <div class="note">
+      <h2 id="now-title">November 2026</h2>
+      <ul>
+        <li><strong><a href="https://x402.qu.ai">x402 Work</a>.</strong> Pay for any HTTP API with a few seconds of proof of work instead of a stablecoin. No account, no KYC, and no hot-wallet keys. Proposed upstream as the x402 <a href="https://github.com/x402-foundation/x402/pull/4057">work scheme</a>.</li>
+        <li><strong><a href="https://hashference.com">Hashference</a>.</strong> 50+ models behind one OpenAI- and Anthropic-compatible API. Fund inference by mining, staking QUAI, paying in Qi, or solving x402 work per request.</li>
+        <li><strong><a href="https://quainance.com">Quainance</a>.</strong> The native DeFi and liquidity engine for Quai: swaps, liquidity, LP staking, and bridging.</li>
+        <li><strong><a href="https://qu.ai">Quai Network</a>.</strong> I co-designed the protocol and lead core development at Dominant Strategies. Bitcoin Cash, Litecoin, Dogecoin, and Ravencoin miners merge-mine into Quai through <a href="https://soap.qu.ai">SOAP</a>, which turns external hashrate into open-market QUAI buybacks and burns.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ════ SAY HI ════ -->
+  <section class="window inactive say" id="say" aria-label="Contact">
+    <div class="titlebar"><div class="close-box"></div><span class="title-text">Contact</span></div>
+    <div class="win-body">
+      <p id="say-title">Email is the fastest way to reach me.</p>
+      <ul class="links">
+        <li><a href="mailto:alan@dominantstrategies.io">alan@dominantstrategies.io</a><span>email</span></li>
+        <li><a href="https://x.com/0xalank">@0xalank</a><span>X</span></li>
+        <li><a href="https://github.com/0xalank">0xalank</a><span>GitHub</span></li>
+        <li><a href="https://linkedin.com/in/alanorwick">alanorwick</a><span>LinkedIn</span></li>
+        <li><a href="https://medium.com/@0xalank">@0xalank</a><span>Medium</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ════ WRITING ════ -->
+  <section class="window inactive" id="writing" aria-labelledby="writing-title">
+    <div class="titlebar"><div class="close-box"></div><span class="title-text">Writing</span></div>
+    <div class="writing-head">
+      <h2 class="win-h" id="writing-title">Essays</h2>
+      <p>On money, energy, and machines.</p>
+    </div>
+    <div class="shelf" id="shelf" tabindex="0" aria-label="Essays, scroll sideways">
+      <a class="essay" href="writing/energy-dollar-for-ai.html">
+        <span class="kicker">Agents &middot; Money</span>
+        <h3>The Currency for the AI Economy</h3>
+        <p>Why fiat rails and custodial stablecoins fail for autonomous agents, and the case for energy-denominated units of account.</p>
+        <div class="meta"><span>5 min read</span><span>Read &rarr;</span></div>
+      </a>
+      <a class="essay" href="writing/understanding-soap.html">
+        <span class="kicker">Mining &middot; Quai</span>
+        <h3>Understanding SOAP, Pt.&nbsp;1</h3>
+        <p>How Quai converts external SHA-256 and Scrypt merge-mining into automated open-market QUAI buybacks and burns.</p>
+        <div class="meta"><span>4 min read</span><span>Read &rarr;</span></div>
+      </a>
+      <a class="essay" href="writing/bitcoin-as-energy-dollar.html">
+        <span class="kicker">Energy &middot; Bitcoin</span>
+        <h3>Considering Bitcoin as an Energy Dollar</h3>
+        <p>Bitcoin pioneered energy-secured scarcity. Here is why a single deflationary asset still cannot be an energy-pegged medium of exchange.</p>
+        <div class="meta"><span>7 min read</span><span>Read &rarr;</span></div>
+      </a>
+      <a class="essay" href="writing/paradox-of-stablecoins.html">
+        <span class="kicker">Money</span>
+        <h3>The Paradox of Stablecoins</h3>
+        <p>How centralized blacklist dependencies undermine blockchain autonomy and reintroduce systemic banking risk.</p>
+        <div class="meta"><span>3 min read</span><span>Read &rarr;</span></div>
+      </a>
+      <a class="essay" href="writing/proof-of-stake-is-slow.html">
+        <span class="kicker">Consensus</span>
+        <h3>Proof of Stake is Slow</h3>
+        <p>Why PoS signature verification and coordination overhead limit real-world throughput, with data from Ethereum, Solana, and Sui.</p>
+        <div class="meta"><span>3 min read</span><span>Read &rarr;</span></div>
+      </a>
+      <a class="essay more" href="https://medium.com/@0xalank">
+        <span class="kicker">Archive</span>
+        <h3>Older posts on Medium</h3>
+        <p>Subnets, energy dollars, and earlier essays.</p>
+      </a>
+    </div>
+    <div class="hscroll" aria-hidden="true">
+      <button type="button" data-dir="-1" tabindex="-1">&#x25C0;</button>
+      <div class="track" id="track"><div class="thumb" id="thumb"></div></div>
+      <button type="button" class="r" data-dir="1" tabindex="-1">&#x25B6;</button>
+      <div class="size-box"></div>
+    </div>
+  </section>
+
+  <!-- ════ PROJECTS ════ -->
+  <section class="window inactive" id="projects" aria-labelledby="projects-title">
+    <div class="titlebar"><div class="close-box"></div><span class="title-text">Projects</span></div>
+    <div class="infobar"><span>11 items</span><span>Click to open</span></div>
+    <div class="finder">
+      <ul class="icons" id="icons"></ul>
+      <aside class="get-info" id="info" aria-live="polite"></aside>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span>Alan Orwick &middot; Austin, Texas</span>
+  <em>Per aspera ad astra.</em>
+</footer>
 </div>
 
-<!-- ── Menu bar ── -->
-<div class="menubar">
-  <a href="#about">About</a>
-  <a href="#research">Research</a>
-  <a href="#projects">Projects</a>
-  <a href="#publications">Publication</a>
-  <a href="#writing">Writing</a>
-  <a href="#code">Open&nbsp;Source</a>
-</div>
-
-<!-- ── Content ── -->
-<div class="scroll-area">
-<div class="content">
-
-<!-- ════ HEADER ════ -->
-<div class="page-header">
-  <h1>Alan Orwick</h1>
-  <p class="subtitle">Blockchain, cryptocurrency, and smart contracts researcher.</p>
-  <div class="contact-links">
-    <a href="https://x.com/0xalank">X/@0xalank</a>
-    <a href="https://github.com/0xalank">GitHub</a>
-    <a href="https://linkedin.com/in/alanorwick">LinkedIn</a>
-    <a href="mailto:alan@dominantstrategies.io">alan@dominantstrategies.io</a>
-  </div>
-</div>
-
-<!-- ════ ABOUT ════ -->
-<section id="about">
-  <h2><span class="snum">I.</span> About</h2>
-  <div class="bio-panel">
-    <p class="lead">
-      Things I care about: energy-backed money, proof-of-work scaling, open source
-      infrastructure, and the future of technology.
-    </p>
-    <p>
-      Started coding at 12. Studied computer science at UT Austin, founded
-      Texas Blockchain in 2017, taught blockchain and emerging tech courses.
-      Did research on distributed ledger scalability, zero-knowledge, prediction markets, hash functions, cryptography, and more under
-      <a href="https://www.ece.utexas.edu/people/faculty/sriram-vishwanath">Dr.&nbsp;Sriram&nbsp;Vishwanath</a>
-      in the ECE department. That's where I met the people that came together to start Quai Network.
-    </p>
-    <p>
-      After graduation, I was full time at Apple working on supply chain ETL pipelines,
-      analytics, and internal tooling for the Americas org. Started as an intern in
-      Operations Research and stayed on to build systems that people across the org
-      relied on every day. Great training for building infrastructure that actually
-      has to work.
-    </p>
-    <p>
-      Left in 2021 to co-found <a href="https://qu.ai">Quai Network</a> and run
-      <a href="https://dominantstrategies.io">Dominant Strategies</a>. Raised $15M+ from
-      Polychain Capital and Alumni Ventures. Built and validated the only scalable Proof-of-Work blockchain with smart contracts. Visiting scholar work at McCombs,
-      researching blockchain economics under
-      <a href="https://www.mccombs.utexas.edu/faculty-and-research/faculty-directory/cesare-fracassi/">Prof.&nbsp;Fracassi</a>.
-    </p>
-    <p>
-      More recently: building out the Quai ecosystem, decentralized AI inference,
-      Qi (an energy-backed flatcoin),
-      agent payment infrastructure, and a desktop AI assistant called Entropic.
-      Interested in the overlap between adversarial distributed systems and
-      autonomous agents.
-    </p>
-  </div>
-</section>
-
-<!-- ════ RESEARCH ════ -->
-<section id="research">
-  <h2><span class="snum">II.</span> Things I think about</h2>
-  <ul class="research-grid">
-    <li>
-      <strong>Energy-Backed Monetary Systems</strong>
-      <span class="detail">Thermodynamic money &middot; currency tied to energy expenditure &middot; flatcoins &middot; the QI model</span>
-    </li>
-    <li>
-      <strong>Scalable Proof-of-Work Consensus</strong>
-      <span class="detail">Merged mining &middot; hierarchical chains &middot; multi-algorithm PoW &middot; workshare validation</span>
-    </li>
-    <li>
-      <strong>Proof of Entropy Minima (PoEM)</strong>
-      <span class="detail">Intrinsic block weight &middot; objective fork choice &middot; instant consensus &middot; orphan reduction</span>
-    </li>
-    <li>
-      <strong>Privacy-Preserving Transactions</strong>
-      <span class="detail">UTXO models &middot; Schnorr signatures &middot; transaction parallelization &middot; minimal disclosure</span>
-    </li>
-    <li>
-      <strong>Distributed AI Inference</strong>
-      <span class="detail">Agent coordination &middot; on-device models &middot; multi-provider orchestration &middot; skill security</span>
-    </li>
-    <li>
-      <strong>Blockchain Economics &amp; Tokenomics</strong>
-      <span class="detail">Dual-token systems &middot; deflationary emission &middot; game-theoretic rewards &middot; SOAP buybacks</span>
-    </li>
-    <li>
-      <strong>Decentralized Identity &amp; Naming</strong>
-      <span class="detail">On-chain name services &middot; wallet identity &middot; cross-chain address resolution</span>
-    </li>
-    <li>
-      <strong>Mining Infrastructure</strong>
-      <span class="detail">Stratum protocols &middot; non-custodial pools &middot; KawPoW, SHA-256, Scrypt support</span>
-    </li>
-  </ul>
-</section>
-
-<!-- ════ PROJECTS ════ -->
-<section id="projects">
-  <h2><span class="snum">III.</span> Some of the things I work on</h2>
-
-  <div class="project-item">
-    <h3>Quai Network <a href="https://qu.ai">qu.ai</a></h3>
-    <p>
-      Hierarchical proof-of-work blockchain. 50,000+&nbsp;TPS through merged mining and
-      <a href="https://arxiv.org/abs/2303.04305">PoEM</a> consensus. Two tokens: <b>QUAI</b>
-      saves like gold, <b>QI</b> spends like cash. Live since January&nbsp;2025.
-    </p>
-    <span class="tech-line">Go &middot; Solidity &middot; PoW &middot; EVM &middot; 2,400+ stars on GitHub</span>
-  </div>
-
-  <div class="project-item">
-    <h3>SOAP <a href="https://soap.qu.ai">soap.qu.ai</a></h3>
-    <p>
-      Merge-mining protocol that unifies Bitcoin, Litecoin, Dogecoin, and Ravencoin miners.
-      Point existing hardware at SOAP, earn QUAI. Proceeds flow into buybacks and burns.
-    </p>
-    <span class="tech-line">Go &middot; Multi-algorithm merge-mining &middot; Buyback/burn mechanism</span>
-  </div>
-
-  <div class="project-item">
-    <h3>StratumX <a href="https://stratumx.org">stratumx.org</a></h3>
-    <p>
-      Non-custodial mining pool infrastructure for Quai. Multi-node aggregation,
-      real-time dashboard, per-algorithm hashrate tracking. Built from scratch.
-    </p>
-    <span class="tech-line">Go &middot; PostgreSQL &middot; React &middot; WebSocket &middot; Stratum Protocol</span>
-  </div>
-
-  <div class="project-item">
-    <h3>Quai Intelligence <a href="https://github.com/0xnovabyte/quai-intelligence">github</a></h3>
-    <p>
-      Decentralized inference network. GPU miners running Llama&nbsp;70B, DeepSeek&nbsp;V3,
-      Mixtral. Coordinator handles load balancing and model distribution across nodes.
-    </p>
-    <span class="tech-line">C++ &middot; CUDA &middot; Go &middot; Distributed LLM inference</span>
-  </div>
-
-  <div class="project-item">
-    <h3>Qi Agent SDK <a href="https://github.com/0xnovabyte/qi-agent-sdk">github</a></h3>
-    <p>
-      SDK for AI agents to manage wallets and execute payments on Quai autonomously.
-    </p>
-    <span class="tech-line">TypeScript &middot; Agent SDK &middot; Wallet automation</span>
-  </div>
-
-  <div class="project-item">
-    <h3>Entropic <a href="https://entropic.qu.ai">entropic.qu.ai</a></h3>
-    <p>
-      One-click desktop AI agent. Browses, manages files, messages, remembers things,
-      runs code. Multi-provider. Skills security-scanned via
-      <a href="https://github.com/0xalank/skill-scanner">Skill Scanner</a>.
-    </p>
-    <span class="tech-line">TypeScript &middot; Electron &middot; Multi-provider LLM &middot; 241+ stars</span>
-  </div>
-
-  <div class="project-item">
-    <h3>Kipper Money <a href="https://kipper.money">kipper.money</a></h3>
-    <p>
-      Crypto tipping on X. Reply to a post, send QUAI, SOL, or USDC. No wallet popups.
-      15,000+&nbsp;tips sent.
-    </p>
-    <span class="tech-line">TypeScript &middot; QUAI / SOL / USDC &middot; X/Twitter Integration</span>
-  </div>
-
-  <div class="project-item">
-    <h3>Pelagus Wallet <a href="https://github.com/0xalank/pelagus-extension">github</a></h3>
-    <p>
-      Browser wallet for Quai. Nine-chain network, one simple interface.
-    </p>
-    <span class="tech-line">TypeScript &middot; Browser Extension &middot; Multi-chain</span>
-  </div>
-</section>
-
-<!-- ════ PUBLICATION ════ -->
-<section id="publications">
-  <h2><span class="snum">IV.</span> Publication</h2>
-  <div class="pub-entry">
-    <span class="pub-num">[1]</span>
-    <span class="pub-title">Scalable Multi-Chain Coordination via the Hierarchical Longest Chain Rule</span>
-    <span class="pub-venue">Georghiades, Kreder, Downing, <b>Orwick</b>, Vishwanath</span>
-    <span class="pub-venue">IEEE International Conference on Blockchain, 2022 &middot; <a href="https://arxiv.org/abs/2112.11072">arXiv:2112.11072</a></span>
-  </div>
-</section>
-
-<!-- ════ WRITING ════ -->
-<section id="writing">
-  <h2><span class="snum">V.</span> Writing</h2>
-  <ul style="list-style:none;padding:0;margin:0">
-    <li style="padding:4px 0;border-bottom:1px solid #ccc;font-size:13px">
-      <a href="writing/understanding-soap.html"><b>Understanding SOAP Pt. 1</b></a>
-      <span style="font-family:Monaco,'Courier New',monospace;font-size:9px;color:#666;display:block;margin-top:1px">How Quai turns merge-mining into token buybacks via AuxPoW and multi-algorithm workshares</span>
-    </li>
-    <li style="padding:4px 0;border-bottom:1px solid #ccc;font-size:13px">
-      <a href="writing/energy-dollar-for-ai.html"><b>The Currency for the AI Economy</b></a>
-      <span style="font-family:Monaco,'Courier New',monospace;font-size:9px;color:#666;display:block;margin-top:1px">Why traditional crypto fails for AI agents and the case for energy-denominated units of account</span>
-    </li>
-    <li style="padding:4px 0;border-bottom:1px solid #ccc;font-size:13px">
-      <a href="writing/paradox-of-stablecoins.html"><b>The Paradox of Stablecoins</b></a>
-      <span style="font-family:Monaco,'Courier New',monospace;font-size:9px;color:#666;display:block;margin-top:1px">How centralized dependencies undermine blockchain autonomy and create systemic risk</span>
-    </li>
-    <li style="padding:4px 0;border-bottom:1px solid #ccc;font-size:13px">
-      <a href="writing/bitcoin-as-energy-dollar.html"><b>Considering Bitcoin as an Energy Dollar</b></a>
-      <span style="font-family:Monaco,'Courier New',monospace;font-size:9px;color:#666;display:block;margin-top:1px">Why Bitcoin pioneered energy-secured currency but can't be an energy-denominated medium of exchange</span>
-    </li>
-    <li style="padding:4px 0;font-size:13px">
-      <a href="writing/proof-of-stake-is-slow.html"><b>Proof of Stake is Slow</b></a>
-      <span style="font-family:Monaco,'Courier New',monospace;font-size:9px;color:#666;display:block;margin-top:1px">Why PoS consensus overhead limits throughput &mdash; with data from Ethereum, Solana, and Sui</span>
-    </li>
-  </ul>
-</section>
-
-<!-- ════ OPEN SOURCE ════ -->
-<section id="code">
-  <h2><span class="snum">VI.</span> Open Source</h2>
-  <table class="repo-table">
-    <thead>
-      <tr>
-        <th>Repository</th>
-        <th>Description</th>
-        <th>Lang</th>
-        <th style="text-align:right">Stars</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td class="rname"><a href="https://github.com/dominant-strategies/go-quai">dominant-strategies/go-quai</a></td>
-        <td class="rdesc">Official Go implementation of the Quai protocol</td>
-        <td class="rlang">Go</td>
-        <td class="rstars">2,400</td>
-      </tr>
-      <tr>
-        <td class="rname"><a href="https://github.com/dominant-strategies/entropic">dominant-strategies/entropic</a></td>
-        <td class="rdesc">One-click desktop AI agent (OpenClaw runtime)</td>
-        <td class="rlang">TypeScript</td>
-        <td class="rstars">241</td>
-      </tr>
-      <tr>
-        <td class="rname"><a href="https://github.com/0xnovabyte/quai-intelligence">0xnovabyte/quai-intelligence</a></td>
-        <td class="rdesc">Decentralized LLM inference across GPU miners</td>
-        <td class="rlang">C++/CUDA/Go</td>
-        <td class="rstars">&mdash;</td>
-      </tr>
-      <tr>
-        <td class="rname"><a href="https://github.com/0xnovabyte/qi-agent-sdk">0xnovabyte/qi-agent-sdk</a></td>
-        <td class="rdesc">Agent-native wallet and payment automation</td>
-        <td class="rlang">TypeScript</td>
-        <td class="rstars">&mdash;</td>
-      </tr>
-      <tr>
-        <td class="rname"><a href="https://github.com/dominant-strategies/quai-gpu-miner">dominant-strategies/quai-gpu-miner</a></td>
-        <td class="rdesc">GPU mining implementation for ProgPow/KawPoW</td>
-        <td class="rlang">C++</td>
-        <td class="rstars">26</td>
-      </tr>
-      <tr>
-        <td class="rname"><a href="https://github.com/dominant-strategies/go-quai-stratum">dominant-strategies/go-quai-stratum</a></td>
-        <td class="rdesc">Stratum proxy for mining pool infrastructure</td>
-        <td class="rlang">Go</td>
-        <td class="rstars">25</td>
-      </tr>
-      <tr>
-        <td class="rname"><a href="https://github.com/dominant-strategies/quais.js">dominant-strategies/quais.js</a></td>
-        <td class="rdesc">JavaScript SDK for Quai Network interactions</td>
-        <td class="rlang">TypeScript</td>
-        <td class="rstars">6</td>
-      </tr>
-      <tr>
-        <td class="rname"><a href="https://github.com/dominant-strategies/quai-cpu-miner">dominant-strategies/quai-cpu-miner</a></td>
-        <td class="rdesc">CPU miner for Quai Network</td>
-        <td class="rlang">Go</td>
-        <td class="rstars">13</td>
-      </tr>
-      <tr>
-        <td class="rname"><a href="https://github.com/0xalank/skill-scanner">0xalank/skill-scanner</a></td>
-        <td class="rdesc">Security scanner for AI agent skills</td>
-        <td class="rlang">Python</td>
-        <td class="rstars">&mdash;</td>
-      </tr>
-      <tr>
-        <td class="rname"><a href="https://github.com/dominant-strategies/quai-docs">dominant-strategies/quai-docs</a></td>
-        <td class="rdesc">Open-source protocol documentation</td>
-        <td class="rlang">MDX</td>
-        <td class="rstars">2</td>
-      </tr>
-      <tr>
-        <td class="rname"><a href="https://github.com/dominant-strategies/Quai-Macro-Model">dominant-strategies/Quai-Macro-Model</a></td>
-        <td class="rdesc">Macroeconomic modeling for Quai tokenomics</td>
-        <td class="rlang">Jupyter</td>
-        <td class="rstars">2</td>
-      </tr>
-    </tbody>
-  </table>
-  <p class="see-more">
-    See more at <a href="https://github.com/dominant-strategies">github.com/dominant-strategies</a>,
-    <a href="https://github.com/0xalank">github.com/0xalank</a>, and
-    <a href="https://github.com/0xnovabyte">github.com/0xnovabyte</a>
-  </p>
-</section>
-
-<hr>
-
-<!-- ════ FOOTER ════ -->
-<div class="page-footer">
-  <div class="quote">
-    Per aspera ad astra.
-  </div>
-  <p class="sign-off">
-    Alan Orwick &middot; Austin, TX &middot;
-    <a href="mailto:alan@dominantstrategies.io">alan@dominantstrategies.io</a>
-  </p>
-</div>
-
-</div><!-- /.content -->
-</div><!-- /.scroll-area -->
-
-<!-- ── Bottom scrollbar ── -->
-<div class="bottom-scroll">
-  <div class="scroll-arrow scroll-arrow-l">&#x25C0;</div>
-  <div class="scroll-track">
-    <div class="scroll-thumb"></div>
-  </div>
-  <div class="scroll-arrow">&#x25B6;</div>
-  <div class="size-box"></div>
-</div>
-
-</div><!-- /.window -->
-
-<!-- ── "About this Macintosh" dialog ── -->
-<div class="about-overlay" id="aboutOverlay" onclick="hideAbout()"></div>
-<div class="about-dialog" id="aboutDialog">
-  <div class="about-titlebar"><span>About Alan Orwick</span></div>
-  <div class="about-body">
-    <span class="about-logo">&#x2318;</span>
-    <div class="about-name">Alan Orwick</div>
-    <div class="about-version">Personal Homepage v1.0 &middot; System 6.0.8</div>
+<!-- About dialog -->
+<div class="about-overlay" id="aboutOverlay" onclick="closeAbout()"></div>
+<div class="about-dialog" id="aboutDialog" role="dialog" aria-modal="true" aria-labelledby="about-name">
+  <div class="titlebar"><span class="title-text">About Alan Orwick</span></div>
+  <div class="body">
+    <div style="font-size:30px">&#x2318;</div>
+    <div class="name" id="about-name">Alan Orwick</div>
+    <div class="ver">Personal Homepage v2.0 &middot; System 6.0.8</div>
     <p>Built-in Memory: 128K of ambition</p>
     <p>Total Memory: Several bear markets worth</p>
     <p>Largest Unused Block: Sleep</p>
-    <p style="font-size:10px;color:#888;font-style:italic">"The people who are crazy enough to think<br>they can change the world are the ones who do."</p>
-    <div class="about-ok" onclick="hideAbout()">OK</div>
+    <button class="about-ok" type="button" onclick="closeAbout()">OK</button>
   </div>
 </div>
 
-</div><!-- /.desktop -->
-
 <script>
-// About dialog
-function showAbout() {
-  document.getElementById('aboutDialog').style.display = 'block';
-  document.getElementById('aboutOverlay').style.display = 'block';
-}
-function hideAbout() {
-  document.getElementById('aboutDialog').style.display = 'none';
-  document.getElementById('aboutOverlay').style.display = 'none';
-}
+// Projects data: one place to edit
+var PROJECTS = [
+  { name: 'x402 Work', kind: 'Agent payments', url: 'https://x402.qu.ai', go: 'x402.qu.ai',
+    desc: 'An open compute-payment scheme for HTTP 402 Payment Required. Instead of loading an autonomous agent with private keys and stablecoins, the client pays per request with bounded proof of work on any supported hashing algorithm. Proposed upstream to the x402 specification.' },
+  { name: 'Hashference', kind: 'Inference', url: 'https://hashference.com', go: 'hashference.com',
+    desc: '50+ models through one OpenAI- and Anthropic-compatible API. Fund inference by pointing a CPU, GPU, or ASIC at it, staking QUAI, paying in Qi or other crypto, or per request with x402 work. No email or KYC.' },
+  { name: 'Quainance', kind: 'DeFi', url: 'https://quainance.com', go: 'quainance.com',
+    desc: 'The native DeFi and liquidity engine for Quai. Swap Quai assets, provide liquidity, stake LP tokens, and bridge supported assets.' },
+  { name: 'Quai Network', kind: 'Blockchain', url: 'https://qu.ai', go: 'qu.ai',
+    desc: 'A hierarchical proof-of-work blockchain, live since January 2025. Merged mining and PoEM consensus. Two tokens: QUAI saves like gold, Qi spends like cash. I co-designed the protocol and lead core development at Dominant Strategies.' },
+  { name: 'SOAP', kind: 'Mining', url: 'https://soap.qu.ai', go: 'soap.qu.ai',
+    desc: 'Point Bitcoin Cash, Litecoin, Dogecoin, or Ravencoin hardware at Quai and earn QUAI. Proceeds flow into buybacks.' },
+  { name: 'StratumX', kind: 'Mining', url: 'https://stratumx.org', go: 'stratumx.org',
+    desc: 'A non-custodial mining pool for Quai, built from scratch: multi-node aggregation, a live dashboard, and per-algorithm hashrate.' },
+  { name: 'Quai Intelligence', kind: 'Inference', url: 'https://github.com/0xalank/quai-intelligence', go: 'GitHub',
+    desc: 'GPU miners that also serve LLMs. A coordinator spreads models like Llama 70B and DeepSeek V3 across commodity GPUs.' },
+  { name: 'Entropic', kind: 'Agents', url: 'https://entropic.qu.ai', go: 'entropic.qu.ai',
+    desc: 'A one-click desktop AI agent that browses, manages files, remembers things, and runs code inside a sandboxed runtime.' },
+  { name: 'Kipper Money', kind: 'Payments', url: 'https://kipper.money', go: 'kipper.money',
+    desc: 'Tip anyone on X by replying to a post. QUAI, SOL, or USDC, with no wallet popups. 15,000+ tips sent.' },
+  { name: 'Qi Agent SDK', kind: 'Agent payments', url: 'https://github.com/0xnovabyte/qi-agent-sdk', go: 'GitHub',
+    desc: 'Lets AI agents hold a wallet and make payments on Quai by themselves.' },
+  { name: 'IEEE paper.pdf', kind: 'Research', url: 'https://arxiv.org/abs/2112.11072', go: 'arXiv',
+    title: 'Scalable Multi-Chain Coordination',
+    desc: '"Scalable Multi-Chain Coordination via the Hierarchical Longest Chain Rule." IEEE Blockchain 2022, with Georghiades, Kreder, Downing, and Vishwanath.', doc: true }
+];
 
-// Statusbar updates on section scroll
-(function() {
-  var messages = {
-    'about': 'Reading bio\u2026 Started coding at 12.',
-    'research': '8 items \u2014 Energy, PoW, PoEM, Privacy, AI, Economics, Identity, Mining',
-    'projects': '8 projects \u2014 Quai Network, SOAP, StratumX, and more',
-    'publications': '1 item \u2014 IEEE International Conference on Blockchain, 2022',
-    'writing': '5 essays \u2014 Energy dollars, stablecoins, subnets',
-    'code': '11 repositories \u2014 2,400+ stars on go-quai'
-  };
-  var statusEl = document.querySelector('.bottom-scroll .scroll-arrow-l');
-  // Use Intersection Observer for authentic "loading" feel
-  if (!statusEl) return;
-  var statusSpan = document.createElement('span');
-  statusSpan.id = 'statusMsg';
-  statusSpan.style.cssText = 'position:absolute;bottom:20px;left:4px;font-family:Geneva,Helvetica,sans-serif;font-size:10px;color:#666;background:#fff;border:1px solid #000;padding:1px 6px;display:none;white-space:nowrap;box-shadow:2px 2px 0 rgba(0,0,0,0.2);z-index:5';
-  document.querySelector('.window').appendChild(statusSpan);
+var FOLDER = '<svg viewBox="0 0 44 38" aria-hidden="true"><path class="fill" d="M2 7h14l3 4h23v25H2z" fill="#fff" stroke="#1f1b16" stroke-width="2"/><path d="M2 14h40" stroke="#1f1b16" stroke-width="2"/></svg>';
+var DOC = '<svg viewBox="0 0 44 38" aria-hidden="true"><path class="fill" d="M10 2h18l8 8v26H10z" fill="#fff" stroke="#1f1b16" stroke-width="2"/><path d="M28 2v8h8M15 17h16M15 22h16M15 27h11" stroke="#1f1b16" stroke-width="1.6" fill="none"/></svg>';
 
-  var sections = document.querySelectorAll('section[id]');
-  var observer = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-      if (entry.isIntersecting && messages[entry.target.id]) {
-        statusSpan.textContent = messages[entry.target.id];
-        statusSpan.style.display = 'block';
-        clearTimeout(statusSpan._hide);
-        statusSpan._hide = setTimeout(function() {
-          statusSpan.style.display = 'none';
-        }, 2500);
-      }
-    });
-  }, { threshold: 0.3 });
-
-  sections.forEach(function(s) { observer.observe(s); });
+(function () {
+  var list = document.getElementById('icons');
+  var info = document.getElementById('info');
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  PROJECTS.forEach(function (p, i) {
+    var li = document.createElement('li');
+    li.innerHTML = '<a href="' + p.url + '" data-i="' + i + '">' + (p.doc ? DOC : FOLDER) + '<span class="label">' + esc(p.name) + '</span></a>';
+    list.appendChild(li);
+  });
+  var links = list.querySelectorAll('a');
+  function show(i, kicker) {
+    var p = PROJECTS[i];
+    links.forEach(function (a) { a.classList.toggle('sel', Number(a.dataset.i) === i); });
+    info.innerHTML = '<span class="kicker">' + esc(kicker || p.kind) + '</span><h3>' + esc(p.title || p.name) + '</h3><p>' + esc(p.desc) + '</p><a class="go" href="' + p.url + '">' + esc(p.go) + ' &rarr;</a>';
+  }
+  links.forEach(function (a) {
+    var i = Number(a.dataset.i);
+    a.addEventListener('mouseenter', function () { show(i); });
+    a.addEventListener('focus', function () { show(i); });
+  });
+  show(0, 'Spotlight');
 })();
 
-// Konami code Easter egg: ↑↑↓↓←→←→BA
-(function() {
-  var code = [38,38,40,40,37,39,37,39,66,65];
-  var pos = 0;
-  document.addEventListener('keydown', function(e) {
-    if (e.keyCode === code[pos]) {
-      pos++;
-      if (pos === code.length) {
-        pos = 0;
-        // Invert everything like a Mac screen flash
-        document.body.style.filter = 'invert(1)';
-        setTimeout(function() { document.body.style.filter = ''; }, 1500);
-        // Show a special message in title
-        var title = document.querySelector('.title-text');
-        var orig = title.textContent;
-        title.textContent = 'The Crazy Ones / Think Different';
-        setTimeout(function() { title.textContent = orig; }, 3000);
+// About dialog
+function openAbout() {
+  document.getElementById('aboutDialog').classList.add('open');
+  document.getElementById('aboutOverlay').classList.add('open');
+  document.querySelector('.about-ok').focus();
+}
+function closeAbout() {
+  document.getElementById('aboutDialog').classList.remove('open');
+  document.getElementById('aboutOverlay').classList.remove('open');
+}
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAbout(); });
+
+// Austin clock
+(function () {
+  var el = document.getElementById('clock');
+  function tick() {
+    try {
+      el.textContent = 'Austin ' + new Date().toLocaleTimeString('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit' });
+    } catch (e) { el.textContent = 'Austin, TX'; }
+  }
+  tick();
+  setInterval(tick, 30000);
+})();
+
+// Active window and menu highlight
+(function () {
+  var wins = Array.prototype.slice.call(document.querySelectorAll('.layout > .window'));
+  var navLinks = document.querySelectorAll('.menubar a[data-spy]');
+  function activate(w) {
+    wins.forEach(function (x) { x.classList.toggle('inactive', x !== w); });
+    navLinks.forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('href') === '#' + w.id ? 'true' : 'false'); });
+  }
+  wins.forEach(function (w) {
+    w.addEventListener('pointerdown', function () { activate(w); });
+    w.addEventListener('focusin', function () { activate(w); });
+  });
+  document.querySelectorAll('.menubar a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function () { var w = document.querySelector(a.getAttribute('href')); if (w) activate(w); });
+  });
+  // Scroll spy: the window nearest the top of the screen becomes active
+  var ticking = false;
+  function spy() {
+    ticking = false;
+    var y = 80, best = null, bestTop = -Infinity;
+    wins.forEach(function (w) {
+      var t = w.getBoundingClientRect().top;
+      if (t <= y + 40 && t > bestTop) { best = w; bestTop = t; }
+    });
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) best = document.getElementById('projects');
+    activate(best || wins[0]);
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+})();
+
+// Writing shelf: a classic scrollbar that actually scrolls
+(function () {
+  var shelf = document.getElementById('shelf');
+  var track = document.getElementById('track');
+  var thumb = document.getElementById('thumb');
+  function step() { var card = shelf.querySelector('.essay'); return card ? card.offsetWidth + 22 : 300; }
+  function sync() {
+    var max = shelf.scrollWidth - shelf.clientWidth;
+    var tw = track.clientWidth;
+    var w = Math.max(40, tw * shelf.clientWidth / shelf.scrollWidth);
+    thumb.style.width = w + 'px';
+    thumb.style.left = (max > 0 ? (shelf.scrollLeft / max) * (tw - w) : 0) + 'px';
+  }
+  shelf.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+  document.querySelectorAll('.hscroll button').forEach(function (b) {
+    b.addEventListener('click', function () { shelf.scrollBy({ left: step() * Number(b.dataset.dir), behavior: 'smooth' }); });
+  });
+  track.addEventListener('click', function (e) {
+    if (e.target === thumb) return;
+    var r = thumb.getBoundingClientRect();
+    shelf.scrollBy({ left: (e.clientX < r.left ? -1 : 1) * shelf.clientWidth, behavior: 'smooth' });
+  });
+  var dragging = false, startX = 0, startScroll = 0;
+  thumb.addEventListener('pointerdown', function (e) { dragging = true; startX = e.clientX; startScroll = shelf.scrollLeft; thumb.setPointerCapture(e.pointerId); shelf.style.scrollSnapType = 'none'; });
+  thumb.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    var ratio = (shelf.scrollWidth - shelf.clientWidth) / ((track.clientWidth - thumb.offsetWidth) || 1);
+    shelf.scrollLeft = startScroll + (e.clientX - startX) * ratio;
+  });
+  function end() { dragging = false; shelf.style.scrollSnapType = ''; }
+  thumb.addEventListener('pointerup', end);
+  thumb.addEventListener('pointercancel', end);
+  shelf.addEventListener('wheel', function (e) {
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+      var max = shelf.scrollWidth - shelf.clientWidth;
+      if ((e.deltaY > 0 && shelf.scrollLeft < max - 1) || (e.deltaY < 0 && shelf.scrollLeft > 0)) {
+        e.preventDefault();
+        shelf.scrollLeft += e.deltaY;
       }
-    } else {
+    }
+  }, { passive: false });
+  sync();
+  window.addEventListener('load', sync);
+})();
+
+// Konami code: invert the screen like an old Mac
+(function () {
+  var code = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65], pos = 0;
+  document.addEventListener('keydown', function (e) {
+    pos = e.keyCode === code[pos] ? pos + 1 : 0;
+    if (pos === code.length) {
       pos = 0;
+      document.body.style.filter = 'invert(1)';
+      setTimeout(function () { document.body.style.filter = ''; }, 1500);
     }
   });
 })();
 
-// Console message for developers who inspect
-console.log('%c\u2318 Alan Orwick — Personal Homepage', 'font-size:16px;font-weight:bold;font-family:Georgia,serif');
-console.log('%cBuilt like it\'s 1984. Shipped like it\'s 2026.', 'font-size:12px;color:#666;font-family:Geneva,Helvetica,sans-serif');
-console.log('%c"The people who are crazy enough to think they can change the world are the ones who do."', 'font-size:11px;font-style:italic;color:#888');
-console.log('%cCurious? → github.com/dominant-strategies', 'font-size:11px;color:#0066CC');
+console.log('%c⌘ Alan Orwick', 'font-size:16px;font-weight:bold;font-family:Georgia,serif');
+console.log('%cCurious? github.com/0xalank', 'font-size:11px;color:#2c3a1e');
 </script>
-
 </body>
 </html>
