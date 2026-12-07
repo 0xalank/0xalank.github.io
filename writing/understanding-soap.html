@@ -3,311 +3,75 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Understanding SOAP Pt. 1 — Alan Orwick</title>
+<title>Understanding SOAP, Pt. 1 — Alan Orwick</title>
 <meta name="description" content="How Quai turns merge-mining into token buybacks through the SOAP subsidy model.">
-<style>
-@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
-
-body {
-  margin: 0;
-  padding: 0;
-  font-family: Geneva, 'Helvetica Neue', Helvetica, sans-serif;
-  font-size: 13px;
-  line-height: 1.6;
-  color: #000;
-  background: #2c3a1e;
-  -webkit-font-smoothing: none;
-}
-
-.desktop {
-  min-height: 100vh;
-  padding: 24px 20px 40px;
-  background:
-    url("data:image/svg+xml,%3Csvg width='4' height='4' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='4' height='4' fill='%23313f23'/%3E%3Crect x='0' y='0' width='2' height='2' fill='%232d3a1f' opacity='0.5'/%3E%3Crect x='2' y='2' width='2' height='2' fill='%232d3a1f' opacity='0.5'/%3E%3C/svg%3E"),
-    linear-gradient(170deg, #2e3e1e 0%, #2c3a1e 50%, #263218 100%);
-  position: relative;
-  cursor: crosshair;
-}
-
-.desktop::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 200px 200px;
-  pointer-events: none;
-}
-
-.window {
-  max-width: 760px;
-  margin: 0 auto;
-  background: #fff;
-  border: 2px solid #000;
-  box-shadow: 4px 4px 0 rgba(0,0,0,0.4);
-  cursor: default;
-}
-
-.window a { cursor: pointer; }
-
-.titlebar {
-  background: #fff;
-  border-bottom: 2px solid #000;
-  padding: 3px 8px 3px 6px;
-  display: flex;
-  align-items: center;
-  height: 20px;
-  position: relative;
-}
-
-.titlebar::before {
-  content: '';
-  position: absolute;
-  left: 28px;
-  right: 8px;
-  top: 3px;
-  bottom: 3px;
-  background: repeating-linear-gradient(0deg, #000 0px, #000 1px, #fff 1px, #fff 3px);
-}
-
-.close-box {
-  width: 13px;
-  height: 13px;
-  border: 1px solid #000;
-  background: #fff;
-  flex-shrink: 0;
-  position: relative;
-  z-index: 1;
-  cursor: default;
-}
-
-.close-box:hover::before,
-.close-box:hover::after {
-  content: '';
-  position: absolute;
-}
-.close-box:hover::before {
-  border-top: 1.5px solid #000;
-  transform: rotate(45deg);
-  top: 5px; left: 1px; width: 10px; height: 0;
-}
-.close-box:hover::after {
-  border-top: 1.5px solid #000;
-  transform: rotate(-45deg);
-  top: 5px; left: 1px; width: 10px; height: 0;
-}
-.close-box:active { background: #000; }
-.close-box:active:hover::before,
-.close-box:active:hover::after { border-color: #fff; }
-
-.title-text {
-  position: relative;
-  z-index: 1;
-  background: #fff;
-  padding: 0 8px;
-  margin: 0 auto;
-  font-size: 12px;
-  font-weight: bold;
-  white-space: nowrap;
-  letter-spacing: 0.02em;
-}
-
-.menubar {
-  background: #fff;
-  border-bottom: 1px solid #000;
-  padding: 2px 10px;
-  display: flex;
-  gap: 16px;
-  font-size: 12px;
-  font-family: Geneva, 'Helvetica Neue', Helvetica, sans-serif;
-  -webkit-font-smoothing: none;
-}
-
-.menubar a {
-  color: #000;
-  text-decoration: none;
-  padding: 1px 4px;
-}
-.menubar a:hover { background: #000; color: #fff; }
-.menubar a:active { background: #000 !important; color: #fff !important; }
-
-.content {
-  padding: 20px 28px 28px;
-  background: #fff;
-  font-family: 'EB Garamond', Georgia, serif;
-  font-size: 15px;
-  line-height: 1.6;
-  -webkit-font-smoothing: auto;
-}
-
-a { color: #000; text-decoration: underline; }
-a:hover { background: #000; color: #fff; text-decoration: none; }
-
-.article-header {
-  margin-bottom: 20px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid #000;
-}
-
-.article-header h1 {
-  font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
-  font-size: 30px;
-  font-weight: 500;
-  color: #000;
-  margin: 0 0 4px 0;
-  line-height: 1.2;
-}
-
-.article-meta {
-  font-size: 14px;
-  color: #555;
-}
-
-.article-body {
-  font-family: 'EB Garamond', Georgia, serif;
-  font-size: 17px;
-  line-height: 1.75;
-  color: #111;
-}
-
-.article-body p {
-  margin: 0 0 16px 0;
-}
-
-.article-body h2 {
-  font-family: 'EB Garamond', Georgia, serif;
-  font-size: 22px;
-  font-weight: 600;
-  color: #000;
-  margin: 28px 0 10px 0;
-  padding-bottom: 4px;
-  border-bottom: 1px solid #000;
-}
-
-.article-body ul {
-  margin: 0 0 16px 0;
-  padding-left: 24px;
-  font-size: 17px;
-}
-
-.article-body li {
-  margin-bottom: 6px;
-  line-height: 1.7;
-}
-
-.article-body strong {
-  color: #000;
-}
-
-.article-body code {
-  font-family: Monaco, 'Courier New', monospace;
-  font-size: 14px;
-  background: #f0f0f0;
-  padding: 2px 5px;
-  border: 1px solid #ccc;
-}
-
-.back-link {
-  display: inline-block;
-  margin-top: 20px;
-  padding-top: 12px;
-  border-top: 2px solid #000;
-  font-size: 14px;
-}
-
-.bottom-scroll {
-  background: #fff;
-  border-top: 1px solid #000;
-  height: 16px;
-  display: flex;
-  align-items: center;
-}
-
-.scroll-track {
-  flex: 1;
-  height: 100%;
-  background: repeating-linear-gradient(45deg, #fff 0px, #fff 1px, #bbb 1px, #bbb 2px);
-  border-left: 1px solid #000;
-  border-right: 1px solid #000;
-  position: relative;
-}
-
-.scroll-thumb {
-  position: absolute;
-  left: 10px; top: 1px; bottom: 1px;
-  width: 60px;
-  background: #fff;
-  border: 1px solid #000;
-}
-
-.scroll-arrow {
-  width: 16px;
-  height: 100%;
-  border-left: 1px solid #000;
-  background: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 8px;
-  color: #000;
-  cursor: default;
-}
-
-.scroll-arrow-l {
-  border-right: 1px solid #000;
-  border-left: none;
-}
-
-.size-box {
-  width: 16px;
-  height: 16px;
-  border-left: 1px solid #000;
-  background: linear-gradient(135deg,
-    transparent 60%, #000 60%, #000 65%,
-    transparent 65%, transparent 72%,
-    #000 72%, #000 77%,
-    transparent 77%, transparent 84%,
-    #000 84%, #000 89%,
-    transparent 89%);
-}
-
-@media (max-width: 700px) {
-  .desktop { padding: 12px 8px; }
-  .content { padding: 14px 16px 20px; }
-  .article-header h1 { font-size: 24px; }
-}
-
-@media (max-width: 480px) {
-  .desktop { padding: 0; }
-  .window { border-width: 1px; box-shadow: none; }
-  .content { padding: 10px 12px 16px; }
-}
-</style>
+<meta name="theme-color" content="#f2f1ea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f2f1ea'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23f2f1ea' stroke='%230b7a3b' stroke-width='3.5'/%3E%3C/svg%3E">
+<script>(function(d){d.classList.add('js');try{if(localStorage.getItem('ao-theme')==='dark')d.setAttribute('data-theme','dark');var s=localStorage.getItem('ao-signal');if(s&&s!=='phosphor')d.setAttribute('data-signal',s);}catch(e){}})(document.documentElement);</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,300..700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles/site.css">
+<link rel="stylesheet" href="../styles/article.css">
 </head>
 <body>
 
-<div class="desktop">
-<div class="window">
+<a class="skip" href="#essay">Skip to the essay</a>
+<canvas id="field" data-dim-top="0.85" data-dim-rest="0.5" aria-hidden="true"></canvas>
 
-<div class="titlebar">
-  <a href="../index.html" style="text-decoration:none"><div class="close-box"></div></a>
-  <span class="title-text">Understanding SOAP Pt. 1</span>
-</div>
+<header class="bar">
+  <a class="bar-id" href="../index.html"><span class="sigil" aria-hidden="true"></span>alan orwick</a>
+  <nav class="bar-nav" aria-label="Site">
+    <a href="../index.html#writing" aria-current="true">writing</a>
+    <a href="../index.html#video">video</a>
+    <a href="../index.html#work">work</a>
+    <a href="../index.html#about">about</a>
+  </nav>
+  <span class="bar-space"></span>
+  <div class="signals" role="group" aria-label="Signal color">
+    <button type="button" data-signal="phosphor" style="--c:var(--s-phosphor)" aria-pressed="true" aria-label="Phosphor green" title="phosphor"></button>
+    <button type="button" data-signal="amber" style="--c:var(--s-amber)" aria-pressed="false" aria-label="Amber" title="amber"></button>
+    <button type="button" data-signal="ultraviolet" style="--c:var(--s-ultraviolet)" aria-pressed="false" aria-label="Ultraviolet" title="ultraviolet"></button>
+    <button type="button" data-signal="ice" style="--c:var(--s-ice)" aria-pressed="false" aria-label="Ice blue" title="ice"></button>
+    <button type="button" data-signal="rose" style="--c:var(--s-rose)" aria-pressed="false" aria-label="Rose" title="rose"></button>
+  </div>
+  <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch to dark theme"><span></span></button>
+  <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+</header>
 
-<div class="menubar">
-  <a href="../index.html">Home</a>
-  <a href="../index.html#writing">All Writing</a>
-</div>
+<main id="essay" data-tint="phosphor">
 
-<div class="content">
+  <div class="article-top">
+    <div class="eclipse" data-field-star aria-hidden="true"></div>
+    <div class="article-top-in" data-field-quiet>
+        <header class="article-header">
+          <span class="kicker">Mining &middot; Quai</span>
+          <h1>Understanding SOAP, Pt. 1</h1>
+          <p class="article-subtitle">How Quai converts external SHA-256 and Scrypt merge-mining into automated open-market QUAI buybacks and burns.</p>
+          <div class="article-meta">
+            <span>Alan Orwick</span>
+            <span>&middot;</span>
+            <span>4 min read</span>
+          </div>
+        </header>
+    </div>
+  </div>
 
-<div class="article-header">
-  <h1>Understanding SOAP Pt. 1</h1>
-  <div class="article-meta">How Quai turns merge-mining into token buybacks &middot; Alan Orwick</div>
-</div>
+  <div class="slab">
+    <div class="article-grid">
 
-<div class="article-body">
+      <aside class="rail" aria-label="Sections">
+        <a class="rail-back" href="../index.html#writing">&larr; all writing</a>
+        <ol class="toc-list" id="tocList"></ol>
+        <span class="rail-meta">4 min read</span>
+      </aside>
 
+      <article class="sheet">
+        <figure class="article-cover">
+          <img src="../images/understanding-soap/04_soap_loop.png" alt="SOAP Economic Loop: parent-chain merge-mining rewards route to QADDR for open-market QUAI buybacks and burns.">
+        </figure>
+
+        <div class="article-body">
 <p>Bitcoin miners point their hardware at a single chain, competing to solve blocks and earn rewards. But what if you could point that same hardware at multiple chains simultaneously, earning rewards from both? This is the core insight behind merge-mining, a technique that lets miners work on two or more blockchains at once without splitting their computational power.</p>
 
 <p>The most famous example is Namecoin, which was merge-mined with Bitcoin starting in 2011. The idea is elegant: when mining Bitcoin, you include a reference to a Namecoin block in your Bitcoin block's coinbase transaction. If your Bitcoin block is valid, you can also claim the Namecoin block reward. You're doing one proof-of-work computation, but getting credit on two chains.</p>
@@ -354,6 +118,11 @@ a:hover { background: #000; color: #fff; text-decoration: none; }
 
 <p>Workshares contribute to block weight and economic finality through entropy measurement via PoEM and Proportional Reward Splitting (PRS). A block with workshares has measurably more weight, making it harder to reorg and contributing to faster economic finality.</p>
 
+<figure>
+  <img src="../images/understanding-soap/04-workshare-pipeline.png" alt="Workshare pipeline showing how workshares batch, distribute, validate, and cache transaction verification before block arrival." loading="lazy">
+  <figcaption>Workshares distribute and validate transaction batches between blocks, contributing weight and amortization before block arrival.</figcaption>
+</figure>
+
 <h2>Why Miners Participate</h2>
 
 <p>Parent chain miners receive QUAI rewards proportional to workshare submissions. KAWPOW block producers receive standard QUAI block rewards plus benefit from SOAP buy pressure.</p>
@@ -369,24 +138,31 @@ a:hover { background: #000; color: #fff; text-decoration: none; }
 <h2>Summary</h2>
 
 <p>SOAP transforms traditional merge-mining into a protocol subsidy mechanism. Technically it uses AuxPoW structures with commitments in coinbase scriptSigs. Quai blocks are KAWPOW-only but workshares from other algorithms can be included. SOAP's success depends on market mechanics &mdash; but the architecture is designed so the protocol always comes out ahead.</p>
+        </div>
 
-</div>
+        <nav class="article-nav" aria-label="Adjacent essays">
+          <a class="prev" href="energy-dollar-for-ai.html"><span class="nav-dir">&larr; Newer</span><span class="nav-title">The Currency for the AI Economy</span></a>
+          <a class="next" href="bitcoin-as-energy-dollar.html"><span class="nav-dir">Older &rarr;</span><span class="nav-title">Considering Bitcoin as an Energy Dollar</span></a>
+        </nav>
+      </article>
 
-<div class="back-link">
-  <a href="../index.html#writing">&larr; Back to homepage</a>
-</div>
+    </div>
+  </div>
 
-</div><!-- /.content -->
+  <div class="window" aria-hidden="true"></div>
 
-<div class="bottom-scroll">
-  <div class="scroll-arrow scroll-arrow-l">&#x25C0;</div>
-  <div class="scroll-track"><div class="scroll-thumb"></div></div>
-  <div class="scroll-arrow">&#x25B6;</div>
-  <div class="size-box"></div>
-</div>
+</main>
 
-</div><!-- /.window -->
-</div><!-- /.desktop -->
+<footer class="foot">
+  <em>Per aspera ad astra.</em>
+  <span>alan orwick, austin, texas</span>
+  <span class="foot-links">
+    <a href="../index.html#writing">all writing</a>
+    <a href="#essay">back to top</a>
+  </span>
+</footer>
 
+<script src="../scripts/field.js"></script>
+<script src="../scripts/site.js"></script>
 </body>
 </html>

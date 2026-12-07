@@ -4,102 +4,74 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Considering Bitcoin as an Energy Dollar — Alan Orwick</title>
-<meta name="description" content="Why Bitcoin's design limitations prevent it from being an energy-denominated medium of exchange.">
-<style>
-@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
-
-body {
-  margin: 0; padding: 0;
-  font-family: Geneva, 'Helvetica Neue', Helvetica, sans-serif;
-  font-size: 13px; line-height: 1.6; color: #000; background: #2c3a1e;
-  -webkit-font-smoothing: none;
-}
-
-.desktop {
-  min-height: 100vh; padding: 24px 20px 40px;
-  background:
-    url("data:image/svg+xml,%3Csvg width='4' height='4' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='4' height='4' fill='%23313f23'/%3E%3Crect x='0' y='0' width='2' height='2' fill='%232d3a1f' opacity='0.5'/%3E%3Crect x='2' y='2' width='2' height='2' fill='%232d3a1f' opacity='0.5'/%3E%3C/svg%3E"),
-    linear-gradient(170deg, #2e3e1e 0%, #2c3a1e 50%, #263218 100%);
-  position: relative; cursor: crosshair;
-}
-
-.desktop::before {
-  content: ''; position: fixed; inset: 0; opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 200px 200px; pointer-events: none;
-}
-
-.window { max-width: 760px; margin: 0 auto; background: #fff; border: 2px solid #000; box-shadow: 4px 4px 0 rgba(0,0,0,0.4); cursor: default; }
-.window a { cursor: pointer; }
-
-.titlebar { background: #fff; border-bottom: 2px solid #000; padding: 3px 8px 3px 6px; display: flex; align-items: center; height: 20px; position: relative; }
-.titlebar::before { content: ''; position: absolute; left: 28px; right: 8px; top: 3px; bottom: 3px; background: repeating-linear-gradient(0deg, #000 0px, #000 1px, #fff 1px, #fff 3px); }
-
-.close-box { width: 13px; height: 13px; border: 1px solid #000; background: #fff; flex-shrink: 0; position: relative; z-index: 1; cursor: default; }
-.close-box:hover::before { content: ''; border-top: 1.5px solid #000; transform: rotate(45deg); position: absolute; top: 5px; left: 1px; width: 10px; height: 0; }
-.close-box:hover::after { content: ''; border-top: 1.5px solid #000; transform: rotate(-45deg); position: absolute; top: 5px; left: 1px; width: 10px; height: 0; }
-.close-box:active { background: #000; }
-.close-box:active:hover::before, .close-box:active:hover::after { border-color: #fff; }
-
-.title-text { position: relative; z-index: 1; background: #fff; padding: 0 8px; margin: 0 auto; font-size: 12px; font-weight: bold; white-space: nowrap; letter-spacing: 0.02em; }
-
-.menubar { background: #fff; border-bottom: 1px solid #000; padding: 2px 10px; display: flex; gap: 16px; font-size: 12px; font-family: Geneva, 'Helvetica Neue', Helvetica, sans-serif; -webkit-font-smoothing: none; }
-.menubar a { color: #000; text-decoration: none; padding: 1px 4px; }
-.menubar a:hover { background: #000; color: #fff; }
-
-.content { padding: 20px 28px 28px; background: #fff; font-family: 'EB Garamond', Georgia, serif; font-size: 15px; line-height: 1.6; -webkit-font-smoothing: auto; }
-
-a { color: #000; text-decoration: underline; }
-a:hover { background: #000; color: #fff; text-decoration: none; }
-
-.article-header { margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid #000; }
-.article-header h1 { font-family: 'EB Garamond', Georgia, 'Times New Roman', serif; font-size: 30px; font-weight: 500; color: #000; margin: 0 0 4px 0; line-height: 1.2; }
-.article-meta { font-size: 14px; color: #555; }
-
-.article-body { font-family: 'EB Garamond', Georgia, serif; font-size: 17px; line-height: 1.75; color: #111; }
-.article-body p { margin: 0 0 16px 0; }
-.article-body h2 { font-family: 'EB Garamond', Georgia, serif; font-size: 22px; font-weight: 600; color: #000; margin: 28px 0 10px 0; padding-bottom: 4px; border-bottom: 1px solid #000; }
-.article-body ul { margin: 0 0 16px 0; padding-left: 24px; font-size: 17px; }
-.article-body li { margin-bottom: 6px; line-height: 1.7; }
-.article-body strong { color: #000; }
-
-.back-link { display: inline-block; margin-top: 20px; padding-top: 12px; border-top: 2px solid #000; font-size: 14px; }
-
-.bottom-scroll { background: #fff; border-top: 1px solid #000; height: 16px; display: flex; align-items: center; }
-.scroll-track { flex: 1; height: 100%; background: repeating-linear-gradient(45deg, #fff 0px, #fff 1px, #bbb 1px, #bbb 2px); border-left: 1px solid #000; border-right: 1px solid #000; position: relative; }
-.scroll-thumb { position: absolute; left: 10px; top: 1px; bottom: 1px; width: 60px; background: #fff; border: 1px solid #000; }
-.scroll-arrow { width: 16px; height: 100%; border-left: 1px solid #000; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 8px; color: #000; cursor: default; }
-.scroll-arrow-l { border-right: 1px solid #000; border-left: none; }
-.size-box { width: 16px; height: 16px; border-left: 1px solid #000; background: linear-gradient(135deg, transparent 60%, #000 60%, #000 65%, transparent 65%, transparent 72%, #000 72%, #000 77%, transparent 77%, transparent 84%, #000 84%, #000 89%, transparent 89%); }
-
-@media (max-width: 700px) { .desktop { padding: 12px 8px; } .content { padding: 14px 16px 20px; } .article-header h1 { font-size: 24px; } }
-@media (max-width: 480px) { .desktop { padding: 0; } .window { border-width: 1px; box-shadow: none; } .content { padding: 10px 12px 16px; } }
-</style>
+<meta name="description" content="Why Bitcoin&#x27;s design limitations prevent it from being an energy-denominated medium of exchange.">
+<meta name="theme-color" content="#f2f1ea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f2f1ea'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23f2f1ea' stroke='%230b7a3b' stroke-width='3.5'/%3E%3C/svg%3E">
+<script>(function(d){d.classList.add('js');try{if(localStorage.getItem('ao-theme')==='dark')d.setAttribute('data-theme','dark');var s=localStorage.getItem('ao-signal');if(s&&s!=='phosphor')d.setAttribute('data-signal',s);}catch(e){}})(document.documentElement);</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,300..700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles/site.css">
+<link rel="stylesheet" href="../styles/article.css">
 </head>
 <body>
 
-<div class="desktop">
-<div class="window">
+<a class="skip" href="#essay">Skip to the essay</a>
+<canvas id="field" data-dim-top="0.85" data-dim-rest="0.5" aria-hidden="true"></canvas>
 
-<div class="titlebar">
-  <a href="../index.html" style="text-decoration:none"><div class="close-box"></div></a>
-  <span class="title-text">Considering Bitcoin as an Energy Dollar</span>
-</div>
+<header class="bar">
+  <a class="bar-id" href="../index.html"><span class="sigil" aria-hidden="true"></span>alan orwick</a>
+  <nav class="bar-nav" aria-label="Site">
+    <a href="../index.html#writing" aria-current="true">writing</a>
+    <a href="../index.html#video">video</a>
+    <a href="../index.html#work">work</a>
+    <a href="../index.html#about">about</a>
+  </nav>
+  <span class="bar-space"></span>
+  <div class="signals" role="group" aria-label="Signal color">
+    <button type="button" data-signal="phosphor" style="--c:var(--s-phosphor)" aria-pressed="true" aria-label="Phosphor green" title="phosphor"></button>
+    <button type="button" data-signal="amber" style="--c:var(--s-amber)" aria-pressed="false" aria-label="Amber" title="amber"></button>
+    <button type="button" data-signal="ultraviolet" style="--c:var(--s-ultraviolet)" aria-pressed="false" aria-label="Ultraviolet" title="ultraviolet"></button>
+    <button type="button" data-signal="ice" style="--c:var(--s-ice)" aria-pressed="false" aria-label="Ice blue" title="ice"></button>
+    <button type="button" data-signal="rose" style="--c:var(--s-rose)" aria-pressed="false" aria-label="Rose" title="rose"></button>
+  </div>
+  <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch to dark theme"><span></span></button>
+  <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+</header>
 
-<div class="menubar">
-  <a href="../index.html">Home</a>
-  <a href="../index.html#writing">All Writing</a>
-</div>
+<main id="essay" data-tint="amber">
 
-<div class="content">
+  <div class="article-top">
+    <div class="eclipse" data-field-star aria-hidden="true"></div>
+    <div class="article-top-in" data-field-quiet>
+        <header class="article-header">
+          <span class="kicker">Energy &middot; Bitcoin</span>
+          <h1>Considering Bitcoin as an Energy Dollar</h1>
+          <p class="article-subtitle">Why Bitcoin pioneered energy-secured currency yet still cannot act as an energy-denominated medium of exchange.</p>
+          <div class="article-meta">
+            <span>Alan Orwick</span>
+            <span>&middot;</span>
+            <span>7 min read</span>
+          </div>
+        </header>
+    </div>
+  </div>
 
-<div class="article-header">
-  <h1>Considering Bitcoin as an Energy Dollar</h1>
-  <div class="article-meta">Why Bitcoin pioneered energy-secured currency but can't be an energy-denominated medium of exchange &middot; Alan Orwick</div>
-</div>
+  <div class="slab">
+    <div class="article-grid">
 
-<div class="article-body">
+      <aside class="rail" aria-label="Sections">
+        <a class="rail-back" href="../index.html#writing">&larr; all writing</a>
+        <ol class="toc-list" id="tocList"></ol>
+        <span class="rail-meta">7 min read</span>
+      </aside>
 
+      <article class="sheet">
+        <figure class="article-cover">
+          <img src="../images/bitcoin-as-energy-dollar/cover.jpg" alt="A translucent glass coin enclosing a glowing lightning filament.">
+        </figure>
+
+        <div class="article-body">
 <p>In response to my prior article, "The Case for an Energy Dollar," I received numerous questions about how this concept relates to Bitcoin. Many readers were intrigued by the similarities between the two systems, as both recognize the fundamental role of energy in creating economic value. In fact, other writings have directly equated Bitcoin to being an "Energy Dollar" in the same sense of the hypothetical Energy Dollar proposed in my prior work.</p>
 
 <p>It's important to note that this comparison is not intended to be anti-Bitcoin. Bitcoin has undeniably paved the way for cryptocurrency adoption and has valuable properties as a Store of Value. The Energy Dollar concept doesn't negate Bitcoin's importance or potential; rather, it represents an exploration of alternative approaches within the cryptocurrency design space.</p>
@@ -126,6 +98,11 @@ a:hover { background: #000; color: #fff; text-decoration: none; }
 
 <p>The Bitcoin halving events, occurring approximately every four years, create potential points of instability in the network's economic model. As the rate of new Bitcoin emission decreases with each halving, the Bitcoin price must significantly appreciate to maintain consistent mining revenue in dollar terms. This relationship between diminishing block rewards and the need for price appreciation is well-recognized within the Bitcoin community and presents an ongoing challenge for the long-term sustainability of the network's security model. Fundamentally, the parabolic price cycles, as well as the subsequent shocks, are a symptom of an inefficient market incapable of adjusting supply with demand.</p>
 
+<figure>
+  <img src="../images/bitcoin-as-energy-dollar/emission-response.png" alt="Illustrative reward index as mining difficulty repeatedly doubles: Qi rises linearly with energy cost while scarce Quai grows logarithmically." loading="lazy">
+  <figcaption>Dynamic difficulty-linked emission expands linearly with energy cost (Qi), separating stable purchasing power from scarce store-of-value issuance (QUAI).</figcaption>
+</figure>
+
 <p><strong>Store of Value vs. Medium of Exchange</strong> &mdash; The Energy Dollar and Bitcoin embody fundamentally different approaches to price dynamics and economic functions. The Energy Dollar aims for price stability by tying its value to the global energy market, positioning it as a potential medium of exchange for daily transactions, similar to stablecoins. Conversely, with its fixed supply and deflationary nature, Bitcoin has evolved primarily as a store of value, often likened to "digital gold." Its tendency to appreciate over time due to scarcity makes it attractive for long-term investment but potentially less practical for everyday transactions.</p>
 
 <p>This stark contrast highlights a crucial economic principle: the most effective unit of account tends to be the best medium of exchange. A stable unit of account, like the Energy Dollar, allows for consistent pricing. When a currency maintains relatively stable purchasing power, it becomes more efficient for transactions as both buyers and sellers can confidently assess value without constantly adjusting for price fluctuations. This stability encourages its use in everyday transactions, something the Energy Dollar excels in over Bitcoin.</p>
@@ -142,6 +119,11 @@ a:hover { background: #000; color: #fff; text-decoration: none; }
 
 <p><strong>Latency</strong> &mdash; Bitcoin's 10-minute average block time can result in slow transaction confirmations, limiting its usefulness for rapid or high-frequency transactions. This latency could hinder Bitcoin's adoption for certain use cases, particularly in fast-paced economic activities. As a workaround, many users have opted for platforms such as Lightning although Lightning and other Layer-2 scaling solutions for Bitcoin have yet to gain traction.</p>
 
+<figure>
+  <img src="../images/bitcoin-as-energy-dollar/blockchain-scalability-claims.png" alt="Comparison of energy per transaction and throughput capacity between Bitcoin and Quai Network." loading="lazy">
+  <figcaption>Energy per transaction and throughput capacity: Bitcoin versus sharded Proof-of-Work on Quai Network.</figcaption>
+</figure>
+
 <p><strong>Programmability</strong> &mdash; Bitcoin's limited programmability, often seen as a drawback, actually preserves its fungibility &mdash; a critical feature for any effective medium of exchange. The introduction of more advanced programmability through protocols like BRC-20s, Ordinals, and Runes risks creating a hierarchy among bitcoins, where some become more valuable or useful based on their associated data or functions. This undermines the principle that every bitcoin should be interchangeable with another. As coins potentially become distinct or "tainted" by programmed features, Bitcoin's utility as a medium of exchange could be compromised. While innovations like OP_CAT, drivechains, and ZK proving offer new possibilities, they also introduce complexities that might further challenge Bitcoin's fungibility. Thus, Bitcoin's resistance to extensive programmability may be crucial in maintaining its core value proposition.</p>
 
 <p><strong>Ossification</strong> &mdash; Bitcoin, once a beacon of innovation, now stands as a fossilized relic in the ever-evolving blockchain landscape. Its diminishing ability to adapt to technological advancements is a slow death sentence, masked as stability. This rigidity, ironically, acts as a siren song to conservative investors, luring them with the promise of "digital gold" &mdash; an immutable store of value. Yet, this very immutability could be Bitcoin's downfall. As the blockchain world races forward, Bitcoin remains trapped in amber, a foundational but increasingly obsolete platform. Its stubborn resistance to change may well relegate it to the annals of history, while more nimble, adaptive platforms seize the future.</p>
@@ -151,24 +133,31 @@ a:hover { background: #000; color: #fff; text-decoration: none; }
 <h2>Conclusion</h2>
 
 <p>Bitcoin has undeniably pioneered the concept of an energy-secured digital currency and established itself as a robust store of value. However, its design limitations, particularly its fixed supply, hinder it from being considered an Energy Dollar. Furthermore, it is worthwhile to consider the challenges facing Bitcoin as it contends with emerging innovations in the blockchain industry.</p>
+        </div>
 
-</div>
+        <nav class="article-nav" aria-label="Adjacent essays">
+          <a class="prev" href="understanding-soap.html"><span class="nav-dir">&larr; Newer</span><span class="nav-title">Understanding SOAP, Pt. 1</span></a>
+          <a class="next" href="paradox-of-stablecoins.html"><span class="nav-dir">Older &rarr;</span><span class="nav-title">The Paradox of Stablecoins</span></a>
+        </nav>
+      </article>
 
-<div class="back-link">
-  <a href="../index.html#writing">&larr; Back to homepage</a>
-</div>
+    </div>
+  </div>
 
-</div>
+  <div class="window" aria-hidden="true"></div>
 
-<div class="bottom-scroll">
-  <div class="scroll-arrow scroll-arrow-l">&#x25C0;</div>
-  <div class="scroll-track"><div class="scroll-thumb"></div></div>
-  <div class="scroll-arrow">&#x25B6;</div>
-  <div class="size-box"></div>
-</div>
+</main>
 
-</div>
-</div>
+<footer class="foot">
+  <em>Per aspera ad astra.</em>
+  <span>alan orwick, austin, texas</span>
+  <span class="foot-links">
+    <a href="../index.html#writing">all writing</a>
+    <a href="#essay">back to top</a>
+  </span>
+</footer>
 
+<script src="../scripts/field.js"></script>
+<script src="../scripts/site.js"></script>
 </body>
 </html>

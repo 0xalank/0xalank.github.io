@@ -4,895 +4,322 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Alan Orwick</title>
-<meta name="description" content="Alan Orwick: essays on money, energy, and machines, and the things I'm building. Austin, TX.">
+<meta name="description" content="Alan Orwick — Co-founder of Quai Network. Essays and research on proof-of-work, energy money, and cryptography.">
+<meta name="theme-color" content="#f2f1ea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f2f1ea'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23f2f1ea' stroke='%230b7a3b' stroke-width='3.5'/%3E%3C/svg%3E">
+<script>(function(d){d.classList.add('js');try{if(localStorage.getItem('ao-theme')==='dark')d.setAttribute('data-theme','dark');var s=localStorage.getItem('ao-signal');if(s&&s!=='phosphor')d.setAttribute('data-signal',s);}catch(e){}})(document.documentElement);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-<style>
-:root {
-  --paper: #fffcf4;
-  --paper-2: #f5efe1;
-  --ink: #1f1b16;
-  --ink-soft: #4a443a;
-  --muted: #7a7062;
-  --rule: #ddd3c0;
-  --line: #e6dcc8;
-  --moss: #2c3a1e;
-  --shadow: rgba(14, 18, 8, 0.5);
-  --serif: 'EB Garamond', Georgia, 'Times New Roman', serif;
-  --chicago: Geneva, 'Helvetica Neue', Helvetica, sans-serif;
-  --bar: 30px;
-}
-
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar) + 20px); }
-
-body {
-  margin: 0;
-  font-family: var(--serif);
-  font-size: 17px;
-  line-height: 1.6;
-  color: var(--ink);
-  background: var(--moss);
-}
-
-a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
-a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
-a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px dashed var(--ink); outline-offset: 2px; }
-
-/* ── Menu bar ── */
-.menubar {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  height: var(--bar);
-  background: var(--paper);
-  border-bottom: 2px solid var(--ink);
-  box-shadow: 0 2px 0 rgba(0,0,0,0.12);
-  font-family: var(--chicago);
-  font-size: 13px;
-  -webkit-font-smoothing: none;
-}
-.menubar-inner {
-  max-width: 1180px;
-  height: 100%;
-  margin: 0 auto;
-  padding: 0 12px;
-  display: flex;
-  align-items: center;
-  gap: 2px;
-}
-.menubar a, .menubar button {
-  display: inline-flex;
-  align-items: center;
-  height: calc(var(--bar) - 8px);
-  padding: 0 10px;
-  font: inherit;
-  color: var(--ink);
-  text-decoration: none;
-  background: none;
-  border: 0;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.menubar a:hover, .menubar button:hover,
-.menubar a[aria-current="true"] { background: var(--ink); color: var(--paper); }
-.menubar .apple { font-size: 16px; padding: 0 9px; }
-.menubar .me { font-weight: bold; margin-right: 6px; }
-.menubar .sep { width: 1px; height: 14px; background: var(--rule); margin: 0 6px; }
-.menubar .spacer { flex: 1; }
-.menubar .clock { color: var(--ink-soft); padding: 0 6px; white-space: nowrap; }
-.menubar .mail {
-  border: 1.5px solid var(--ink);
-  border-radius: 7px;
-  height: 21px;
-  margin-left: 6px;
-}
-
-/* ── Desktop ── */
-.desktop {
-  min-height: calc(100vh - var(--bar));
-  padding: 34px 24px 56px;
-  background:
-    url("data:image/svg+xml,%3Csvg width='4' height='4' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='4' height='4' fill='%23313f23'/%3E%3Crect x='0' y='0' width='2' height='2' fill='%232d3a1f' opacity='0.5'/%3E%3Crect x='2' y='2' width='2' height='2' fill='%232d3a1f' opacity='0.5'/%3E%3C/svg%3E"),
-    radial-gradient(ellipse at 20% 0%, #3a4c27 0%, transparent 60%),
-    linear-gradient(170deg, #2e3e1e 0%, #2c3a1e 50%, #263218 100%);
-  position: relative;
-  overflow-x: hidden;
-}
-.desktop::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 200px 200px;
-  pointer-events: none;
-}
-
-.layout {
-  max-width: 1180px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  grid-template-areas:
-    "hello now"
-    "hello say"
-    "writing writing"
-    "projects projects";
-  grid-template-rows: auto 1fr;
-  gap: 28px;
-  position: relative;
-}
-#hello    { grid-area: hello; }
-#now      { grid-area: now; }
-#say      { grid-area: say; align-self: start; }
-#writing  { grid-area: writing; }
-#projects { grid-area: projects; }
-
-/* ── Window chrome ── */
-.window {
-  background: var(--paper);
-  border: 2px solid var(--ink);
-  box-shadow: 5px 5px 0 var(--shadow);
-  position: relative;
-  min-width: 0;
-}
-.titlebar {
-  display: flex;
-  align-items: center;
-  height: 22px;
-  padding: 0 8px;
-  border-bottom: 2px solid var(--ink);
-  position: relative;
-  background: var(--paper);
-  font-family: var(--chicago);
-  -webkit-font-smoothing: none;
-}
-.titlebar::before {
-  content: '';
-  position: absolute;
-  left: 28px; right: 8px; top: 4px; bottom: 4px;
-  background: repeating-linear-gradient(0deg, var(--ink) 0, var(--ink) 1px, transparent 1px, transparent 3px);
-}
-.window.inactive .titlebar::before,
-.window.inactive .close-box { visibility: hidden; }
-.window.inactive .title-text { color: #8d8576; }
-.close-box {
-  width: 13px; height: 13px;
-  border: 1px solid var(--ink);
-  background: var(--paper);
-  position: relative;
-  z-index: 1;
-  flex-shrink: 0;
-}
-.title-text {
-  position: relative;
-  z-index: 1;
-  margin: 0 auto;
-  padding: 0 10px;
-  background: var(--paper);
-  font-size: 12px;
-  font-weight: bold;
-  white-space: nowrap;
-}
-.win-body { padding: 22px 26px 24px; }
-
-/* Shared window heading */
-.kicker {
-  display: block;
-  font-family: var(--chicago);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--muted);
-  -webkit-font-smoothing: none;
-}
-.win-h {
-  font-size: 30px;
-  font-weight: 400;
-  line-height: 1.1;
-  margin: 4px 0 0;
-}
-
-.infobar {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 3px 12px;
-  border-bottom: 1px solid var(--ink);
-  font-family: var(--chicago);
-  font-size: 11px;
-  color: var(--ink-soft);
-  -webkit-font-smoothing: none;
-}
-
-/* ── Hello ── */
-.hello-body {
-  display: grid;
-  grid-template-columns: 236px minmax(0, 1fr);
-  gap: 30px;
-  align-items: start;
-  padding: 28px 30px 30px;
-}
-.photo {
-  margin: 4px 0 0;
-  background: #fff;
-  padding: 10px;
-  border: 1.5px solid var(--ink);
-  box-shadow: 3px 3px 0 var(--ink);
-}
-.facts { margin: 22px 0 0; font-size: 15px; line-height: 1.45; }
-.facts div { padding: 7px 0; border-top: 1px dotted var(--rule); }
-.facts div:last-child { border-bottom: 1px dotted var(--rule); }
-.facts dt { font-family: var(--chicago); font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); -webkit-font-smoothing: none; }
-.facts dd { margin: 0; }
-.photo img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
-.hello-text h1 {
-  font-size: 48px;
-  font-weight: 400;
-  line-height: 1.05;
-  margin: 0 0 14px;
-  letter-spacing: -0.01em;
-}
-.hello-text p { margin: 0 0 12px; }
-.hello-text .lede { font-size: 20px; line-height: 1.5; }
-.mind-wrap { margin-top: 18px; }
-.focus { list-style: none; margin: 8px 0 0; padding: 0; font-size: 16px; line-height: 1.45; }
-.focus li { position: relative; padding: 6px 0 6px 18px; border-top: 1px dotted var(--rule); }
-.focus li:last-child { border-bottom: 1px dotted var(--rule); }
-.focus li::before { content: ''; position: absolute; left: 2px; top: 14px; width: 6px; height: 6px; background: var(--ink); }
-.focus strong { font-weight: 600; }
-
-/* ── Now: SimpleText note on ruled paper ──
-   Every line box in the note is exactly 28px, and the rule tile is 28px tall
-   and starts where the content starts, so each rule sits under a line of text. */
-.note {
-  --lh: 28px;
-  --pt: 18px;
-  padding: var(--pt) 24px 22px;
-  line-height: var(--lh);
-  background-image: linear-gradient(to bottom, transparent calc(var(--lh) - 1px), var(--line) calc(var(--lh) - 1px));
-  background-size: 100% var(--lh);
-  background-position: 0 var(--pt);
-  background-repeat: repeat-y;
-  background-clip: content-box;
-}
-.note > * { margin: 0; line-height: var(--lh); }
-.note .kicker { line-height: var(--lh); }
-.note h2 { font-size: 24px; font-weight: 500; }
-.note ul { padding-left: 18px; }
-.note li { line-height: var(--lh); }
-.note li::marker { content: '\2022\00a0\00a0'; color: var(--muted); }
-.note li strong { font-weight: 600; }
-
-/* ── Writing shelf (horizontal) ── */
-.writing-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 22px 26px 4px;
-  flex-wrap: wrap;
-}
-.writing-head p { margin: 0; font-style: italic; color: var(--ink-soft); }
-
-.shelf {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 290px;
-  gap: 22px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding: 0 26px;
-  padding: 18px 26px 26px;
-  scrollbar-width: none;
-}
-.shelf::-webkit-scrollbar { display: none; }
-
-.essay {
-  scroll-snap-align: start;
-  display: flex;
-  flex-direction: column;
-  min-height: 290px;
-  padding: 18px 20px 16px;
-  background: #fff;
-  border: 1.5px solid var(--ink);
-  box-shadow: 3px 3px 0 var(--ink);
-  text-decoration: none;
-  color: var(--ink);
-  position: relative;
-}
-.essay::after {
-  content: '';
-  position: absolute;
-  top: -1.5px; right: -1.5px;
-  width: 22px; height: 22px;
-  background: linear-gradient(225deg, var(--paper) 0 50%, var(--paper-2) 50% 100%);
-  border-left: 1.5px solid var(--ink);
-  border-bottom: 1.5px solid var(--ink);
-}
-.essay:hover { background: #fff; color: var(--ink); transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
-.essay:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--ink); }
-.essay h3 { font-size: 25px; font-weight: 500; line-height: 1.15; margin: 10px 0; }
-.essay p { font-size: 16px; color: var(--ink-soft); margin: 0; line-height: 1.5; }
-.essay .meta {
-  margin-top: auto;
-  padding-top: 14px;
-  display: flex;
-  justify-content: space-between;
-  font-size: 15px;
-  font-style: italic;
-  color: var(--muted);
-  border-top: 1px dotted var(--rule);
-}
-.essay .meta span:last-child { font-style: normal; color: var(--ink); }
-.essay.more { background: var(--paper-2); border-style: dashed; box-shadow: none; justify-content: center; text-align: center; }
-.essay.more::after { display: none; }
-.essay.more:hover { box-shadow: 3px 3px 0 var(--ink); }
-
-/* Working classic horizontal scrollbar */
-.hscroll { display: flex; height: 18px; border-top: 2px solid var(--ink); background: var(--paper); }
-.hscroll button {
-  width: 18px; padding: 0;
-  border: 0; border-right: 1px solid var(--ink);
-  background: var(--paper); color: var(--ink);
-  font-size: 8px; cursor: pointer;
-}
-.hscroll button.r { border-right: 0; border-left: 1px solid var(--ink); }
-.hscroll button:active { background: var(--ink); color: var(--paper); }
-.track {
-  flex: 1;
-  position: relative;
-  background: repeating-linear-gradient(45deg, var(--paper) 0, var(--paper) 1px, #c9c0ae 1px, #c9c0ae 2px);
-  cursor: pointer;
-}
-.thumb {
-  position: absolute;
-  top: 1px; bottom: 1px; left: 0;
-  width: 60px;
-  background: var(--paper);
-  border: 1px solid var(--ink);
-  cursor: grab;
-}
-.size-box {
-  width: 18px;
-  border-left: 1px solid var(--ink);
-  background: linear-gradient(135deg, transparent 60%, var(--ink) 60%, var(--ink) 65%, transparent 65%, transparent 72%, var(--ink) 72%, var(--ink) 77%, transparent 77%, transparent 84%, var(--ink) 84%, var(--ink) 89%, transparent 89%);
-}
-
-/* ── Projects (Finder icon view + Get Info panel) ── */
-.finder {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
-  min-height: 300px;
-}
-.icons {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
-  align-content: start;
-  gap: 12px 6px;
-  padding: 20px 16px;
-  margin: 0;
-  list-style: none;
-}
-.icons a {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  text-decoration: none;
-  color: var(--ink);
-  padding: 6px 2px;
-  text-align: center;
-}
-.icons a:hover, .icons a:focus-visible { background: none; color: var(--ink); }
-.icons svg { width: 52px; height: 45px; }
-.icons .label {
-  font-family: var(--chicago);
-  font-size: 12px;
-  line-height: 1.25;
-  padding: 1px 4px;
-  -webkit-font-smoothing: none;
-}
-.icons a:hover .label, .icons a:focus-visible .label, .icons a.sel .label { background: var(--ink); color: var(--paper); }
-.icons a:hover .fill, .icons a:focus-visible .fill, .icons a.sel .fill { fill: var(--ink); }
-.get-info {
-  border-left: 2px solid var(--ink);
-  background: var(--paper-2);
-  padding: 20px 22px;
-}
-.get-info .kicker { margin-bottom: 6px; }
-.get-info h3 { font-size: 26px; font-weight: 500; line-height: 1.15; margin: 0 0 8px; }
-.get-info p { margin: 0 0 12px; font-size: 16px; line-height: 1.55; color: var(--ink-soft); }
-.get-info .go { font-size: 15px; }
-
-/* ── Say hi ── */
-.say p { margin: 0 0 4px; }
-.links { list-style: none; padding: 0; margin: 10px 0 0; }
-.links li {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 5px 0;
-  border-bottom: 1px dotted var(--rule);
-}
-.links li:last-child { border-bottom: 0; }
-.links li span { font-style: italic; color: var(--muted); }
-
-/* ── Footer ── */
-.footer {
-  max-width: 1180px;
-  margin: 40px auto 0;
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  font-family: var(--chicago);
-  font-size: 11px;
-  color: #a9b394;
-  -webkit-font-smoothing: none;
-}
-.footer em { font-family: var(--serif); font-size: 16px; -webkit-font-smoothing: auto; }
-
-/* ── About dialog ── */
-.about-overlay { display: none; position: fixed; inset: 0; z-index: 99; }
-.about-dialog {
-  display: none;
-  position: fixed;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 100;
-  width: min(340px, calc(100vw - 32px));
-  background: var(--paper);
-  border: 2px solid var(--ink);
-  box-shadow: 5px 5px 0 var(--shadow);
-  font-family: var(--chicago);
-  text-align: center;
-}
-.about-dialog.open, .about-overlay.open { display: block; }
-.about-dialog .body { padding: 16px 20px 18px; font-size: 12px; line-height: 1.6; }
-.about-dialog .name { font-family: var(--serif); font-size: 20px; }
-.about-dialog .ver { font-size: 10px; color: var(--muted); margin-bottom: 8px; }
-.about-dialog p { margin: 2px 0; color: var(--ink-soft); font-size: 11px; }
-.about-ok {
-  margin-top: 14px;
-  padding: 3px 26px;
-  border: 2px solid var(--ink);
-  border-radius: 8px;
-  background: var(--paper);
-  font: bold 12px var(--chicago);
-  box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--ink);
-  cursor: pointer;
-}
-.about-ok:active { background: var(--ink); color: var(--paper); }
-
-/* On wide screens the Hello window fills its grid area. Core focus runs full width in two columns. */
-@media (min-width: 981px) {
-  #hello { display: flex; flex-direction: column; }
-  #hello .hello-body {
-    flex: 1;
-    grid-template-columns: 264px minmax(0, 1fr);
-    grid-template-rows: auto auto;
-    grid-template-areas: "side text" "focus focus";
-    row-gap: 0;
-    padding: 32px;
-  }
-  .hello-side { grid-area: side; }
-  .hello-text { grid-area: text; }
-  .focus-wrap { grid-area: focus; }
-  .focus { font-size: 15px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 30px; }
-  .focus li:nth-last-child(2) { border-bottom: 1px dotted var(--rule); }
-  .hello-text h1 { font-size: 56px; margin-bottom: 18px; }
-  .hello-text .lede { font-size: 22px; }
-  .hello-text p { font-size: 18px; margin-bottom: 16px; }
-  .hello-side .facts { margin-top: 26px; }
-  .focus-wrap { margin-top: 26px; }
-}
-
-/* ── Responsive ── */
-@media (max-width: 980px) {
-  .layout {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "hello" "now" "writing" "projects" "say";
-    grid-template-rows: none;
-    gap: 24px;
-  }
-  .finder { grid-template-columns: minmax(0, 1fr); }
-  .get-info { border-left: 0; border-top: 2px solid var(--ink); }
-}
-@media (max-width: 640px) {
-  body { font-size: 16px; }
-  .desktop { padding: 18px 16px 40px; }
-  .menubar-inner { padding: 0 4px; }
-  .menubar .opt { display: none; }
-  .menubar a, .menubar button { padding: 0 7px; }
-  .hello-body { grid-template-columns: minmax(0, 1fr); padding: 24px 20px 22px; gap: 22px; }
-  .photo { max-width: 220px; }
-  .facts { max-width: 320px; }
-  .hello-text h1 { font-size: 38px; }
-  .hello-text .lede { font-size: 18px; }
-  .win-body { padding: 18px 18px 20px; }
-  .note { padding-left: 18px; padding-right: 18px; }
-  .writing-head { padding: 18px 18px 4px; }
-  .shelf { grid-auto-columns: 80%; padding: 14px 18px 22px; scroll-padding: 0 18px; gap: 16px; }
-  .icons { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 16px 8px; }
-  .window { box-shadow: 3px 3px 0 var(--shadow); }
-  .footer { flex-direction: column; align-items: center; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .essay:hover, .essay:active { transform: none; }
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,300..700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/site.css">
 </head>
 <body>
 
-<nav class="menubar" aria-label="Site">
-  <div class="menubar-inner">
-    <button class="apple" type="button" onclick="openAbout()" aria-label="About this site">&#x2318;</button>
-    <a class="me" href="#hello">Alan Orwick</a>
-    <span class="sep opt" aria-hidden="true"></span>
-    <a href="#now" data-spy>Now</a>
-    <a href="#writing" data-spy>Writing</a>
-    <a href="#projects" data-spy>Projects</a>
-    <a class="opt" href="#say" data-spy>Contact</a>
-    <span class="spacer"></span>
-    <span class="clock opt" id="clock" title="Local time in Austin">Austin</span>
-    <a class="mail opt" href="mailto:alan@dominantstrategies.io">Email me</a>
+<a class="skip" href="#writing">Skip to the essays</a>
+<canvas id="field" data-dim-top="1" data-dim-rest="0.55" aria-hidden="true"></canvas>
+
+<header class="bar">
+  <a class="bar-id" href="#top"><span class="sigil" aria-hidden="true"></span>alan orwick</a>
+  <nav class="bar-nav" aria-label="Sections">
+    <a href="#writing">writing</a>
+    <a href="#video">video</a>
+    <a href="#work">work</a>
+    <a href="#about">about</a>
+    <a class="opt" href="#contact">contact</a>
+  </nav>
+  <span class="bar-space"></span>
+  <div class="signals" role="group" aria-label="Signal color">
+    <button type="button" data-signal="phosphor" style="--c:var(--s-phosphor)" aria-pressed="true" aria-label="Phosphor green" title="phosphor"></button>
+    <button type="button" data-signal="amber" style="--c:var(--s-amber)" aria-pressed="false" aria-label="Amber" title="amber"></button>
+    <button type="button" data-signal="ultraviolet" style="--c:var(--s-ultraviolet)" aria-pressed="false" aria-label="Ultraviolet" title="ultraviolet"></button>
+    <button type="button" data-signal="ice" style="--c:var(--s-ice)" aria-pressed="false" aria-label="Ice blue" title="ice"></button>
+    <button type="button" data-signal="rose" style="--c:var(--s-rose)" aria-pressed="false" aria-label="Rose" title="rose"></button>
   </div>
-</nav>
+  <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch to dark theme"><span></span></button>
+</header>
 
-<div class="desktop">
-<main class="layout">
+<main>
 
-  <!-- ════ HELLO ════ -->
-  <section class="window" id="hello" aria-labelledby="hello-title">
-    <div class="titlebar"><div class="close-box"></div><span class="title-text">Hello</span></div>
-    <div class="hello-body">
-      <div class="hello-side">
-        <figure class="photo">
-          <img src="images/alan-headshot.jpg" width="613" height="613" alt="Headshot of Alan Orwick, smiling, in a light blue checked shirt.">
-        </figure>
-        <dl class="facts">
-          <div><dt>Based in</dt><dd>Austin, Texas</dd></div>
-          <div><dt>Building</dt><dd>Quai Network &middot; x402 Work &middot; Hashference &middot; Quainance</dd></div>
-          <div><dt>Role</dt><dd>Co-founder &amp; CEO, Dominant Strategies</dd></div>
-          <div><dt>Background</dt><dd>Computer science, UT Austin &middot; ex-Apple</dd></div>
-        </dl>
-      </div>
-      <div class="hello-text">
-        <h1 id="hello-title">Hi, I&rsquo;m Alan.</h1>
-        <p class="lede">
-          I co-founded <a href="https://qu.ai">Quai Network</a> and run
-          <a href="https://dominantstrategies.io">Dominant Strategies</a> in Austin, Texas.
-        </p>
-        <p>
-          I work on the architecture of decentralized money and markets: proof-of-work
-          consensus that scales, currencies tied to physical energy costs, and cryptographic
-          coordination for both on-chain finance and machine compute.
-        </p>
-        <p>
-          I started coding at 12. At UT Austin, I studied computer science, founded Texas
-          Blockchain, taught blockchain courses, and researched distributed ledgers with
-          <a href="https://www.ece.utexas.edu/people/faculty/sriram-vishwanath">Sriram&nbsp;Vishwanath</a>.
-          At Apple, I built data pipelines for the Americas supply chain.
-        </p>
-      </div>
-      <div class="mind-wrap focus-wrap">
-        <span class="kicker">Core focus</span>
-        <ul class="focus">
-          <li><strong>Thermoeconomic money:</strong> Qi energy dollars and QUAI</li>
-          <li><strong>Keyless machine commerce:</strong> HTTP 402 proof-of-work settlement</li>
-          <li><strong>High-throughput PoW:</strong> PoEM consensus and AuxPoW merge-mining</li>
-          <li><strong>Compute arbitrage:</strong> switching GPUs between mining and AI inference</li>
-          <li><strong>Privacy:</strong> cryptographic privacy and verifiable state</li>
-          <li><strong>Open-source agent tooling</strong></li>
-        </ul>
-      </div>
+  <section class="hero" id="top">
+    <div class="hero-sky" aria-hidden="true"><div class="eclipse" data-field-star></div></div>
+    <p class="hero-role">co-founder of <a href="https://qu.ai">quai network</a>, austin, texas</p>
+    <h1 id="heroName">Alan Orwick</h1>
+    <div class="hero-foot" data-field-quiet>
+      <p class="hero-lead">Essays and research on proof-of-work, energy money, and cryptography.</p>
+      <a class="btn" href="#writing">Read the essays</a>
     </div>
   </section>
 
-  <!-- ════ NOW ════ -->
-  <section class="window inactive" id="now" aria-labelledby="now-title">
-    <div class="titlebar"><div class="close-box"></div><span class="title-text">now.txt</span></div>
-    <div class="note">
-      <h2 id="now-title">November 2026</h2>
-      <ul>
-        <li><strong><a href="https://x402.qu.ai">x402 Work</a>.</strong> Pay for any HTTP API with a few seconds of proof of work instead of a stablecoin. No account, no KYC, and no hot-wallet keys. Proposed upstream as the x402 <a href="https://github.com/x402-foundation/x402/pull/4057">work scheme</a>.</li>
-        <li><strong><a href="https://hashference.com">Hashference</a>.</strong> 50+ models behind one OpenAI- and Anthropic-compatible API. Fund inference by mining, staking QUAI, paying in Qi, or solving x402 work per request.</li>
-        <li><strong><a href="https://quainance.com">Quainance</a>.</strong> The native DeFi and liquidity engine for Quai: swaps, liquidity, LP staking, and bridging.</li>
-        <li><strong><a href="https://qu.ai">Quai Network</a>.</strong> I co-designed the protocol and lead core development at Dominant Strategies. Bitcoin Cash, Litecoin, Dogecoin, and Ravencoin miners merge-mine into Quai through <a href="https://soap.qu.ai">SOAP</a>, which turns external hashrate into open-market QUAI buybacks and burns.</li>
+  <section class="slab" id="writing" aria-labelledby="writing-h">
+    <div class="slab-in">
+      <div class="slab-head">
+        <h2 id="writing-h">Writing</h2>
+        <p>8 essays, newest first</p>
+      </div>
+
+      <ol class="essays" reversed>
+        <li class="essay" data-signal="ultraviolet" data-cover="images/cryptos-quantum-problem/cover.jpg">
+          <a href="writing/cryptos-quantum-problem.html">
+            <span class="e-no" aria-hidden="true">08</span>
+            <span class="e-title">Crypto&rsquo;s Quantum Problem Isn&rsquo;t What You Think It Is</span>
+            <span class="e-topic">quantum</span>
+            <span class="e-date">dec 2026</span>
+            <span class="e-min">15 min</span>
+          </a>
+        </li>
+        <li class="essay" data-signal="amber" data-cover="images/energy-money-prophecy/thumb.jpg">
+          <a href="writing/energy-money-prophecy.html">
+            <span class="e-no" aria-hidden="true">07</span>
+            <span class="e-title">Quai, Bitcoin, and the <span class="nb">100-Year</span> Prophecy of Energy Money</span>
+            <span class="e-topic">energy</span>
+            <span class="e-date">nov 2026</span>
+            <span class="e-min">10 min</span>
+          </a>
+        </li>
+        <li class="essay" data-signal="ice" data-cover="images/pow-endgame/01-cover.jpg">
+          <a href="writing/proof-of-work-endgame.html">
+            <span class="e-no" aria-hidden="true">06</span>
+            <span class="e-title">Quai Network is the Proof-of-Work Endgame</span>
+            <span class="e-topic">scaling</span>
+            <span class="e-date">aug 2026</span>
+            <span class="e-min">11 min</span>
+          </a>
+        </li>
+        <li class="essay" data-signal="rose" data-cover="images/energy-dollar-for-ai/image.webp">
+          <a href="writing/energy-dollar-for-ai.html">
+            <span class="e-no" aria-hidden="true">05</span>
+            <span class="e-title">The Currency for the AI Economy</span>
+            <span class="e-topic">agents</span>
+            <span class="e-date"></span>
+            <span class="e-min">5 min</span>
+          </a>
+        </li>
+        <li class="essay" data-signal="phosphor" data-cover="images/understanding-soap/04_soap_loop.png">
+          <a href="writing/understanding-soap.html">
+            <span class="e-no" aria-hidden="true">04</span>
+            <span class="e-title">Understanding SOAP, Pt. 1</span>
+            <span class="e-topic">mining</span>
+            <span class="e-date"></span>
+            <span class="e-min">4 min</span>
+          </a>
+        </li>
+        <li class="essay" data-signal="amber" data-cover="images/bitcoin-as-energy-dollar/cover.jpg">
+          <a href="writing/bitcoin-as-energy-dollar.html">
+            <span class="e-no" aria-hidden="true">03</span>
+            <span class="e-title">Considering Bitcoin as an Energy Dollar</span>
+            <span class="e-topic">bitcoin</span>
+            <span class="e-date"></span>
+            <span class="e-min">7 min</span>
+          </a>
+        </li>
+        <li class="essay" data-signal="rose" data-cover="images/paradox-of-stablecoins/cover.jpg">
+          <a href="writing/paradox-of-stablecoins.html">
+            <span class="e-no" aria-hidden="true">02</span>
+            <span class="e-title">The Paradox of Stablecoins</span>
+            <span class="e-topic">money</span>
+            <span class="e-date"></span>
+            <span class="e-min">3 min</span>
+          </a>
+        </li>
+        <li class="essay" data-signal="ice" data-cover="images/proof-of-stake-is-slow/cover.jpg">
+          <a href="writing/proof-of-stake-is-slow.html">
+            <span class="e-no" aria-hidden="true">01</span>
+            <span class="e-title">Proof of Stake is Slow</span>
+            <span class="e-topic">consensus</span>
+            <span class="e-date"></span>
+            <span class="e-min">3 min</span>
+          </a>
+        </li>
+      </ol>
+
+      <p class="essays-foot">Older posts are in the <a href="https://medium.com/@0xalank">Medium archive</a>.</p>
+    </div>
+  </section>
+
+  <div class="window" aria-hidden="true"></div>
+
+  <section class="slab" id="video" aria-labelledby="video-h">
+    <div class="slab-in">
+      <div class="slab-head">
+        <h2 id="video-h">Hear from Alan</h2>
+        <p>4 videos, from Quai Network on YouTube</p>
+      </div>
+
+      <ul class="videos">
+        <li class="video">
+          <a class="v-frame" href="https://www.youtube.com/watch?v=gq5tEeOZhn8&amp;t=148s" data-id="gq5tEeOZhn8" data-start="148" aria-label="Play video: FOX News Trump&rsquo;s Bitcoin Reserve Order w/ Quai Network Founder">
+            <img src="images/talks/gq5tEeOZhn8.jpg" width="1280" height="720" alt="" loading="lazy">
+            <span class="v-play"><span class="v-tri" aria-hidden="true"></span>play from 2:28</span>
+          </a>
+          <h3><a href="https://www.youtube.com/watch?v=gq5tEeOZhn8&amp;t=148s">FOX News Trump&rsquo;s Bitcoin Reserve Order w/ Quai Network Founder</a></h3>
+        </li>
+        <li class="video">
+          <a class="v-frame" href="https://www.youtube.com/watch?v=UERxD0MCLY4&amp;t=2402s" data-id="UERxD0MCLY4" data-start="2402" aria-label="Play video: Is Bitcoin Energy Money? w/ Alan Orwick &amp; Steph McCurdy from Wolfram Research">
+            <img src="images/talks/UERxD0MCLY4.jpg" width="1280" height="720" alt="" loading="lazy">
+            <span class="v-play"><span class="v-tri" aria-hidden="true"></span>play from 40:02</span>
+          </a>
+          <h3><a href="https://www.youtube.com/watch?v=UERxD0MCLY4&amp;t=2402s">Is Bitcoin Energy Money? w/ Alan Orwick &amp; Steph McCurdy from Wolfram Research</a></h3>
+        </li>
+        <li class="video">
+          <a class="v-frame" href="https://www.youtube.com/watch?v=k_XZ6EpHvAM&amp;t=122s" data-id="k_XZ6EpHvAM" data-start="122" aria-label="Play video: Interview with Alan Orwick, Co-Founder of Quai Network &amp; CEO of Dominant Strategies">
+            <img src="images/talks/k_XZ6EpHvAM.jpg" width="1280" height="720" alt="" loading="lazy">
+            <span class="v-play"><span class="v-tri" aria-hidden="true"></span>play from 2:02</span>
+          </a>
+          <h3><a href="https://www.youtube.com/watch?v=k_XZ6EpHvAM&amp;t=122s">Interview with Alan Orwick, Co-Founder of Quai Network &amp; CEO of Dominant Strategies</a></h3>
+        </li>
+        <li class="video">
+          <a class="v-frame" href="https://www.youtube.com/watch?v=J8KKvw2zapM" data-id="J8KKvw2zapM" data-start="0" aria-label="Play video: Rethinking Crypto &amp; Web3: The Rise of Web 2.5">
+            <img src="images/talks/J8KKvw2zapM.jpg" width="1280" height="720" alt="" loading="lazy">
+            <span class="v-play"><span class="v-tri" aria-hidden="true"></span>play</span>
+          </a>
+          <h3><a href="https://www.youtube.com/watch?v=J8KKvw2zapM">Rethinking Crypto &amp; Web3: The Rise of Web 2.5</a></h3>
+        </li>
       </ul>
     </div>
   </section>
 
-  <!-- ════ SAY HI ════ -->
-  <section class="window inactive say" id="say" aria-label="Contact">
-    <div class="titlebar"><div class="close-box"></div><span class="title-text">Contact</span></div>
-    <div class="win-body">
-      <p id="say-title">Email is the fastest way to reach me.</p>
-      <ul class="links">
-        <li><a href="mailto:alan@dominantstrategies.io">alan@dominantstrategies.io</a><span>email</span></li>
-        <li><a href="https://x.com/0xalank">@0xalank</a><span>X</span></li>
-        <li><a href="https://github.com/0xalank">0xalank</a><span>GitHub</span></li>
-        <li><a href="https://linkedin.com/in/alanorwick">alanorwick</a><span>LinkedIn</span></li>
-        <li><a href="https://medium.com/@0xalank">@0xalank</a><span>Medium</span></li>
+  <div class="window" aria-hidden="true"></div>
+
+  <section class="slab" id="work" aria-labelledby="work-h">
+    <div class="slab-in">
+      <div class="slab-head">
+        <h2 id="work-h">Work</h2>
+        <p>10 projects, 2 papers</p>
+      </div>
+
+      <ul class="work">
+        <li><a href="https://qu.ai">
+          <span class="w-kind">l1 proof-of-work</span>
+          <span class="w-name">Quai Network</span>
+          <span class="w-desc">Hierarchical proof-of-work blockchain with PoEM consensus, QUAI, and Qi.</span>
+          <span class="w-host">qu.ai</span>
+        </a></li>
+        <li><a href="https://x402.qu.ai">
+          <span class="w-kind">http 402</span>
+          <span class="w-name">x402 Work</span>
+          <span class="w-desc">Pay for any HTTP API with bounded proof of work &mdash; no keys, no KYC.</span>
+          <span class="w-host">x402.qu.ai</span>
+        </a></li>
+        <li><a href="https://hashference.com">
+          <span class="w-kind">inference</span>
+          <span class="w-name">Hashference</span>
+          <span class="w-desc">50+ AI models funded by mining, Qi, QUAI, or per-request x402 work.</span>
+          <span class="w-host">hashference.com</span>
+        </a></li>
+        <li><a href="https://quainance.com">
+          <span class="w-kind">defi</span>
+          <span class="w-name">Quainance</span>
+          <span class="w-desc">Native swaps, liquidity, LP staking, and bridging on Quai.</span>
+          <span class="w-host">quainance.com</span>
+        </a></li>
+        <li><a href="https://soap.qu.ai">
+          <span class="w-kind">mining</span>
+          <span class="w-name">SOAP</span>
+          <span class="w-desc">Merge-mine BCH, LTC, DOGE, and RVN into automated QUAI buybacks and burns.</span>
+          <span class="w-host">soap.qu.ai</span>
+        </a></li>
+        <li><a href="https://stratumx.org">
+          <span class="w-kind">pool</span>
+          <span class="w-name">StratumX</span>
+          <span class="w-desc">Non-custodial multi-algorithm mining pool built from scratch.</span>
+          <span class="w-host">stratumx.org</span>
+        </a></li>
+        <li><a href="https://github.com/0xalank/quai-intelligence">
+          <span class="w-kind">llm</span>
+          <span class="w-name">Quai Intel</span>
+          <span class="w-desc">Switch commodity mining GPUs directly into distributed LLM inference.</span>
+          <span class="w-host">github.com/0xalank</span>
+        </a></li>
+        <li><a href="https://entropic.qu.ai">
+          <span class="w-kind">agent</span>
+          <span class="w-name">Entropic</span>
+          <span class="w-desc">Sandboxed desktop AI agent for browsing, files, memory, and code.</span>
+          <span class="w-host">entropic.qu.ai</span>
+        </a></li>
+        <li><a href="https://kipper.money">
+          <span class="w-kind">payments</span>
+          <span class="w-name">Kipper</span>
+          <span class="w-desc">Tip anyone on X in QUAI, SOL, or USDC by replying.</span>
+          <span class="w-host">kipper.money</span>
+        </a></li>
+        <li><a href="https://github.com/0xnovabyte/qi-agent-sdk">
+          <span class="w-kind">sdk</span>
+          <span class="w-name">Qi SDK</span>
+          <span class="w-desc">Autonomous agent wallets and native payments on Quai.</span>
+          <span class="w-host">github.com/0xnovabyte</span>
+        </a></li>
+        <li><a href="https://arxiv.org/abs/2112.11072">
+          <span class="w-kind">paper, ieee 2022</span>
+          <span class="w-name">HLCR</span>
+          <span class="w-desc">Scalable Multi-Chain Coordination via the Hierarchical Longest Chain Rule.</span>
+          <span class="w-host">arxiv.org/abs/2112.11072</span>
+        </a></li>
+        <li><a href="https://arxiv.org/abs/2303.04305">
+          <span class="w-kind">paper, arxiv</span>
+          <span class="w-name">PoEM</span>
+          <span class="w-desc">Proof of Entropy Minima.</span>
+          <span class="w-host">arxiv.org/abs/2303.04305</span>
+        </a></li>
       </ul>
     </div>
   </section>
 
-  <!-- ════ WRITING ════ -->
-  <section class="window inactive" id="writing" aria-labelledby="writing-title">
-    <div class="titlebar"><div class="close-box"></div><span class="title-text">Writing</span></div>
-    <div class="writing-head">
-      <h2 class="win-h" id="writing-title">Essays</h2>
-      <p>On money, energy, and machines.</p>
-    </div>
-    <div class="shelf" id="shelf" tabindex="0" aria-label="Essays, scroll sideways">
-      <a class="essay" href="writing/cryptos-quantum-problem.html">
-        <span class="kicker">Quantum &middot; Consensus</span>
-        <h3>Crypto&rsquo;s Quantum Problem Isn&rsquo;t What You Think It Is</h3>
-        <p>Quantum computing breaks Proof-of-Stake consensus by killing vote compression, while PoW keeps consensus out of public-key math.</p>
-        <div class="meta"><span>15 min read</span><span>Read &rarr;</span></div>
-      </a>
-      <a class="essay" href="writing/energy-money-prophecy.html">
-        <span class="kicker">Energy &middot; Money</span>
-        <h3>Quai, Bitcoin, and the 100-Year Prophecy of Energy Money</h3>
-        <p>In 1921 Henry Ford proposed a dollar backed by energy. Bitcoin solved half the problem. Quai finishes it, just as the world needs it.</p>
-        <div class="meta"><span>10 min read</span><span>Read &rarr;</span></div>
-      </a>
-      <a class="essay" href="writing/proof-of-work-endgame.html">
-        <span class="kicker">Scaling &middot; PoW</span>
-        <h3>Quai Network is the Proof-of-Work Endgame</h3>
-        <p>How state sharding via the Hierarchical Longest Chain Rule dissolves the blockchain trilemma, and how HLCR compares to GHOSTDAG.</p>
-        <div class="meta"><span>11 min read</span><span>Read &rarr;</span></div>
-      </a>
-      <a class="essay" href="writing/energy-dollar-for-ai.html">
-        <span class="kicker">Agents &middot; Money</span>
-        <h3>The Currency for the AI Economy</h3>
-        <p>Why fiat rails and custodial stablecoins fail for autonomous agents, and the case for energy-denominated units of account.</p>
-        <div class="meta"><span>5 min read</span><span>Read &rarr;</span></div>
-      </a>
-      <a class="essay" href="writing/understanding-soap.html">
-        <span class="kicker">Mining &middot; Quai</span>
-        <h3>Understanding SOAP, Pt.&nbsp;1</h3>
-        <p>How Quai converts external SHA-256 and Scrypt merge-mining into automated open-market QUAI buybacks and burns.</p>
-        <div class="meta"><span>4 min read</span><span>Read &rarr;</span></div>
-      </a>
-      <a class="essay" href="writing/bitcoin-as-energy-dollar.html">
-        <span class="kicker">Energy &middot; Bitcoin</span>
-        <h3>Considering Bitcoin as an Energy Dollar</h3>
-        <p>Bitcoin pioneered energy-secured scarcity. Here is why a single deflationary asset still cannot be an energy-pegged medium of exchange.</p>
-        <div class="meta"><span>7 min read</span><span>Read &rarr;</span></div>
-      </a>
-      <a class="essay" href="writing/paradox-of-stablecoins.html">
-        <span class="kicker">Money</span>
-        <h3>The Paradox of Stablecoins</h3>
-        <p>How centralized blacklist dependencies undermine blockchain autonomy and reintroduce systemic banking risk.</p>
-        <div class="meta"><span>3 min read</span><span>Read &rarr;</span></div>
-      </a>
-      <a class="essay" href="writing/proof-of-stake-is-slow.html">
-        <span class="kicker">Consensus</span>
-        <h3>Proof of Stake is Slow</h3>
-        <p>Why PoS signature verification and coordination overhead limit real-world throughput, with data from Ethereum, Solana, and Sui.</p>
-        <div class="meta"><span>3 min read</span><span>Read &rarr;</span></div>
-      </a>
-      <a class="essay more" href="https://medium.com/@0xalank">
-        <span class="kicker">Archive</span>
-        <h3>Older posts on Medium</h3>
-        <p>Subnets, energy dollars, and earlier essays.</p>
-      </a>
-    </div>
-    <div class="hscroll" aria-hidden="true">
-      <button type="button" data-dir="-1" tabindex="-1">&#x25C0;</button>
-      <div class="track" id="track"><div class="thumb" id="thumb"></div></div>
-      <button type="button" class="r" data-dir="1" tabindex="-1">&#x25B6;</button>
-      <div class="size-box"></div>
+  <div class="window" aria-hidden="true"></div>
+
+  <section class="slab" id="about" aria-labelledby="about-h">
+    <div class="slab-in">
+      <div class="slab-head">
+        <h2 id="about-h">About</h2>
+      </div>
+
+      <div class="about">
+        <div class="about-bio">
+          <figure class="portrait">
+            <img src="images/alan-headshot.jpg" width="613" height="613" alt="Alan Orwick">
+          </figure>
+          <div>
+            <p>Co-founder &amp; CEO of <a href="https://dominantstrategies.io">Dominant Strategies</a>. Designing scalable proof-of-work consensus (PoEM), energy-pegged currency (Qi), and keyless machine commerce.</p>
+            <p>CS at UT Austin (founded Texas Blockchain, researched distributed ledgers with <a href="https://www.ece.utexas.edu/people/faculty/sriram-vishwanath">Sriram Vishwanath</a>). Previously supply-chain engineering at Apple.</p>
+          </div>
+        </div>
+
+        <div class="about-side">
+          <h3>now</h3>
+          <ul class="rows">
+            <li><a href="https://x402.qu.ai">x402 Work</a><span>HTTP 402 proof-of-work settlement</span></li>
+            <li><a href="https://hashference.com">Hashference</a><span>AI inference funded by hashpower or Qi</span></li>
+            <li><a href="https://quainance.com">Quainance</a><span>Native DeFi &amp; liquidity on Quai</span></li>
+            <li><a href="https://soap.qu.ai">Quai &amp; SOAP</a><span>Merge-mined buybacks &amp; burns</span></li>
+          </ul>
+
+          <h3 id="contact">contact</h3>
+          <ul class="rows">
+            <li><a href="mailto:alan@dominantstrategies.io">alan@dominantstrategies.io</a><button type="button" class="copy" id="copyEmail" data-copy="alan@dominantstrategies.io">copy</button></li>
+            <li><a href="https://x.com/0xalank">X</a><span>@0xalank</span></li>
+            <li><a href="https://github.com/0xalank">GitHub</a><span>0xalank</span></li>
+            <li><a href="https://linkedin.com/in/alanorwick">LinkedIn</a><span>alanorwick</span></li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- ════ PROJECTS ════ -->
-  <section class="window inactive" id="projects" aria-labelledby="projects-title">
-    <div class="titlebar"><div class="close-box"></div><span class="title-text">Projects</span></div>
-    <div class="infobar"><span>11 items</span><span>Click to open</span></div>
-    <div class="finder">
-      <ul class="icons" id="icons"></ul>
-      <aside class="get-info" id="info" aria-live="polite"></aside>
-    </div>
-  </section>
+  <div class="window" aria-hidden="true"></div>
 
 </main>
 
-<footer class="footer">
-  <span>Alan Orwick &middot; Austin, Texas</span>
+<footer class="foot">
   <em>Per aspera ad astra.</em>
+  <span>alan orwick, austin, texas</span>
+  <span class="foot-links">
+    <a href="https://github.com/0xalank/scaling-proof-of-work">scaling-proof-of-work</a>
+    <a href="#top">back to top</a>
+  </span>
 </footer>
-</div>
 
-<!-- About dialog -->
-<div class="about-overlay" id="aboutOverlay" onclick="closeAbout()"></div>
-<div class="about-dialog" id="aboutDialog" role="dialog" aria-modal="true" aria-labelledby="about-name">
-  <div class="titlebar"><span class="title-text">About Alan Orwick</span></div>
-  <div class="body">
-    <div style="font-size:30px">&#x2318;</div>
-    <div class="name" id="about-name">Alan Orwick</div>
-    <div class="ver">Personal Homepage v2.0 &middot; System 6.0.8</div>
-    <p>Built-in Memory: 128K of ambition</p>
-    <p>Total Memory: Several bear markets worth</p>
-    <p>Largest Unused Block: Sleep</p>
-    <button class="about-ok" type="button" onclick="closeAbout()">OK</button>
-  </div>
-</div>
+<figure class="peek" id="peek" aria-hidden="true"><img alt=""></figure>
 
-<script>
-// Projects data: one place to edit
-var PROJECTS = [
-  { name: 'x402 Work', kind: 'Agent payments', url: 'https://x402.qu.ai', go: 'x402.qu.ai',
-    desc: 'An open compute-payment scheme for HTTP 402 Payment Required. Instead of loading an autonomous agent with private keys and stablecoins, the client pays per request with bounded proof of work on any supported hashing algorithm. Proposed upstream to the x402 specification.' },
-  { name: 'Hashference', kind: 'Inference', url: 'https://hashference.com', go: 'hashference.com',
-    desc: '50+ models through one OpenAI- and Anthropic-compatible API. Fund inference by pointing a CPU, GPU, or ASIC at it, staking QUAI, paying in Qi or other crypto, or per request with x402 work. No email or KYC.' },
-  { name: 'Quainance', kind: 'DeFi', url: 'https://quainance.com', go: 'quainance.com',
-    desc: 'The native DeFi and liquidity engine for Quai. Swap Quai assets, provide liquidity, stake LP tokens, and bridge supported assets.' },
-  { name: 'Quai Network', kind: 'Blockchain', url: 'https://qu.ai', go: 'qu.ai',
-    desc: 'A hierarchical proof-of-work blockchain, live since January 2025. Merged mining and PoEM consensus. Two tokens: QUAI saves like gold, Qi spends like cash. I co-designed the protocol and lead core development at Dominant Strategies.' },
-  { name: 'SOAP', kind: 'Mining', url: 'https://soap.qu.ai', go: 'soap.qu.ai',
-    desc: 'Point Bitcoin Cash, Litecoin, Dogecoin, or Ravencoin hardware at Quai and earn QUAI. Proceeds flow into buybacks.' },
-  { name: 'StratumX', kind: 'Mining', url: 'https://stratumx.org', go: 'stratumx.org',
-    desc: 'A non-custodial mining pool for Quai, built from scratch: multi-node aggregation, a live dashboard, and per-algorithm hashrate.' },
-  { name: 'Quai Intelligence', kind: 'Inference', url: 'https://github.com/0xalank/quai-intelligence', go: 'GitHub',
-    desc: 'GPU miners that also serve LLMs. A coordinator spreads models like Llama 70B and DeepSeek V3 across commodity GPUs.' },
-  { name: 'Entropic', kind: 'Agents', url: 'https://entropic.qu.ai', go: 'entropic.qu.ai',
-    desc: 'A one-click desktop AI agent that browses, manages files, remembers things, and runs code inside a sandboxed runtime.' },
-  { name: 'Kipper Money', kind: 'Payments', url: 'https://kipper.money', go: 'kipper.money',
-    desc: 'Tip anyone on X by replying to a post. QUAI, SOL, or USDC, with no wallet popups. 15,000+ tips sent.' },
-  { name: 'Qi Agent SDK', kind: 'Agent payments', url: 'https://github.com/0xnovabyte/qi-agent-sdk', go: 'GitHub',
-    desc: 'Lets AI agents hold a wallet and make payments on Quai by themselves.' },
-  { name: 'IEEE paper.pdf', kind: 'Research', url: 'https://arxiv.org/abs/2112.11072', go: 'arXiv',
-    title: 'Scalable Multi-Chain Coordination',
-    desc: '"Scalable Multi-Chain Coordination via the Hierarchical Longest Chain Rule." IEEE Blockchain 2022, with Georghiades, Kreder, Downing, and Vishwanath.', doc: true }
-];
-
-var FOLDER = '<svg viewBox="0 0 44 38" aria-hidden="true"><path class="fill" d="M2 7h14l3 4h23v25H2z" fill="#fff" stroke="#1f1b16" stroke-width="2"/><path d="M2 14h40" stroke="#1f1b16" stroke-width="2"/></svg>';
-var DOC = '<svg viewBox="0 0 44 38" aria-hidden="true"><path class="fill" d="M10 2h18l8 8v26H10z" fill="#fff" stroke="#1f1b16" stroke-width="2"/><path d="M28 2v8h8M15 17h16M15 22h16M15 27h11" stroke="#1f1b16" stroke-width="1.6" fill="none"/></svg>';
-
-(function () {
-  var list = document.getElementById('icons');
-  var info = document.getElementById('info');
-  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  PROJECTS.forEach(function (p, i) {
-    var li = document.createElement('li');
-    li.innerHTML = '<a href="' + p.url + '" data-i="' + i + '">' + (p.doc ? DOC : FOLDER) + '<span class="label">' + esc(p.name) + '</span></a>';
-    list.appendChild(li);
-  });
-  var links = list.querySelectorAll('a');
-  function show(i, kicker) {
-    var p = PROJECTS[i];
-    links.forEach(function (a) { a.classList.toggle('sel', Number(a.dataset.i) === i); });
-    info.innerHTML = '<span class="kicker">' + esc(kicker || p.kind) + '</span><h3>' + esc(p.title || p.name) + '</h3><p>' + esc(p.desc) + '</p><a class="go" href="' + p.url + '">' + esc(p.go) + ' &rarr;</a>';
-  }
-  links.forEach(function (a) {
-    var i = Number(a.dataset.i);
-    a.addEventListener('mouseenter', function () { show(i); });
-    a.addEventListener('focus', function () { show(i); });
-  });
-  show(0, 'Spotlight');
-})();
-
-// About dialog
-function openAbout() {
-  document.getElementById('aboutDialog').classList.add('open');
-  document.getElementById('aboutOverlay').classList.add('open');
-  document.querySelector('.about-ok').focus();
-}
-function closeAbout() {
-  document.getElementById('aboutDialog').classList.remove('open');
-  document.getElementById('aboutOverlay').classList.remove('open');
-}
-document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAbout(); });
-
-// Austin clock
-(function () {
-  var el = document.getElementById('clock');
-  function tick() {
-    try {
-      el.textContent = 'Austin ' + new Date().toLocaleTimeString('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit' });
-    } catch (e) { el.textContent = 'Austin, TX'; }
-  }
-  tick();
-  setInterval(tick, 30000);
-})();
-
-// Active window and menu highlight
-(function () {
-  var wins = Array.prototype.slice.call(document.querySelectorAll('.layout > .window'));
-  var navLinks = document.querySelectorAll('.menubar a[data-spy]');
-  function activate(w) {
-    wins.forEach(function (x) { x.classList.toggle('inactive', x !== w); });
-    navLinks.forEach(function (a) { a.setAttribute('aria-current', a.getAttribute('href') === '#' + w.id ? 'true' : 'false'); });
-  }
-  wins.forEach(function (w) {
-    w.addEventListener('pointerdown', function () { activate(w); });
-    w.addEventListener('focusin', function () { activate(w); });
-  });
-  document.querySelectorAll('.menubar a[href^="#"]').forEach(function (a) {
-    a.addEventListener('click', function () { var w = document.querySelector(a.getAttribute('href')); if (w) activate(w); });
-  });
-  // Scroll spy: the window nearest the top of the screen becomes active
-  var ticking = false;
-  function spy() {
-    ticking = false;
-    var y = 80, best = null, bestTop = -Infinity;
-    wins.forEach(function (w) {
-      var t = w.getBoundingClientRect().top;
-      if (t <= y + 40 && t > bestTop) { best = w; bestTop = t; }
-    });
-    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) best = document.getElementById('projects');
-    activate(best || wins[0]);
-  }
-  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
-})();
-
-// Writing shelf: a classic scrollbar that actually scrolls
-(function () {
-  var shelf = document.getElementById('shelf');
-  var track = document.getElementById('track');
-  var thumb = document.getElementById('thumb');
-  function step() { var card = shelf.querySelector('.essay'); return card ? card.offsetWidth + 22 : 300; }
-  function sync() {
-    var max = shelf.scrollWidth - shelf.clientWidth;
-    var tw = track.clientWidth;
-    var w = Math.max(40, tw * shelf.clientWidth / shelf.scrollWidth);
-    thumb.style.width = w + 'px';
-    thumb.style.left = (max > 0 ? (shelf.scrollLeft / max) * (tw - w) : 0) + 'px';
-  }
-  shelf.addEventListener('scroll', sync, { passive: true });
-  window.addEventListener('resize', sync);
-  document.querySelectorAll('.hscroll button').forEach(function (b) {
-    b.addEventListener('click', function () { shelf.scrollBy({ left: step() * Number(b.dataset.dir), behavior: 'smooth' }); });
-  });
-  track.addEventListener('click', function (e) {
-    if (e.target === thumb) return;
-    var r = thumb.getBoundingClientRect();
-    shelf.scrollBy({ left: (e.clientX < r.left ? -1 : 1) * shelf.clientWidth, behavior: 'smooth' });
-  });
-  var dragging = false, startX = 0, startScroll = 0;
-  thumb.addEventListener('pointerdown', function (e) { dragging = true; startX = e.clientX; startScroll = shelf.scrollLeft; thumb.setPointerCapture(e.pointerId); shelf.style.scrollSnapType = 'none'; });
-  thumb.addEventListener('pointermove', function (e) {
-    if (!dragging) return;
-    var ratio = (shelf.scrollWidth - shelf.clientWidth) / ((track.clientWidth - thumb.offsetWidth) || 1);
-    shelf.scrollLeft = startScroll + (e.clientX - startX) * ratio;
-  });
-  function end() { dragging = false; shelf.style.scrollSnapType = ''; }
-  thumb.addEventListener('pointerup', end);
-  thumb.addEventListener('pointercancel', end);
-  shelf.addEventListener('wheel', function (e) {
-    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-      var max = shelf.scrollWidth - shelf.clientWidth;
-      if ((e.deltaY > 0 && shelf.scrollLeft < max - 1) || (e.deltaY < 0 && shelf.scrollLeft > 0)) {
-        e.preventDefault();
-        shelf.scrollLeft += e.deltaY;
-      }
-    }
-  }, { passive: false });
-  sync();
-  window.addEventListener('load', sync);
-})();
-
-// Konami code: invert the screen like an old Mac
-(function () {
-  var code = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65], pos = 0;
-  document.addEventListener('keydown', function (e) {
-    pos = e.keyCode === code[pos] ? pos + 1 : 0;
-    if (pos === code.length) {
-      pos = 0;
-      document.body.style.filter = 'invert(1)';
-      setTimeout(function () { document.body.style.filter = ''; }, 1500);
-    }
-  });
-})();
-
-console.log('%c⌘ Alan Orwick', 'font-size:16px;font-weight:bold;font-family:Georgia,serif');
-console.log('%cCurious? github.com/0xalank', 'font-size:11px;color:#2c3a1e');
-</script>
+<script src="scripts/field.js"></script>
+<script src="scripts/site.js"></script>
 </body>
 </html>

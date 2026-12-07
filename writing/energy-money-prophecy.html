@@ -5,112 +5,75 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Quai, Bitcoin, and the 100-Year Prophecy of Energy Money — Alan Orwick</title>
 <meta name="description" content="In 1921 Henry Ford proposed a dollar backed by energy. Bitcoin solved half the problem. Quai finishes it, just as the world needs it.">
-<style>
-@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
-
-body {
-  margin: 0; padding: 0;
-  font-family: Geneva, 'Helvetica Neue', Helvetica, sans-serif;
-  font-size: 13px; line-height: 1.6; color: #000; background: #2c3a1e;
-  -webkit-font-smoothing: none;
-}
-
-.desktop {
-  min-height: 100vh; padding: 24px 20px 40px;
-  background:
-    url("data:image/svg+xml,%3Csvg width='4' height='4' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='4' height='4' fill='%23313f23'/%3E%3Crect x='0' y='0' width='2' height='2' fill='%232d3a1f' opacity='0.5'/%3E%3Crect x='2' y='2' width='2' height='2' fill='%232d3a1f' opacity='0.5'/%3E%3C/svg%3E"),
-    linear-gradient(170deg, #2e3e1e 0%, #2c3a1e 50%, #263218 100%);
-  position: relative; cursor: crosshair;
-}
-
-.desktop::before {
-  content: ''; position: fixed; inset: 0; opacity: 0.05;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 200px 200px; pointer-events: none;
-}
-
-.window { max-width: 760px; margin: 0 auto; background: #fff; border: 2px solid #000; box-shadow: 4px 4px 0 rgba(0,0,0,0.4); cursor: default; }
-.window a { cursor: pointer; }
-
-.titlebar { background: #fff; border-bottom: 2px solid #000; padding: 3px 8px 3px 6px; display: flex; align-items: center; height: 20px; position: relative; }
-.titlebar::before { content: ''; position: absolute; left: 28px; right: 8px; top: 3px; bottom: 3px; background: repeating-linear-gradient(0deg, #000 0px, #000 1px, #fff 1px, #fff 3px); }
-
-.close-box { width: 13px; height: 13px; border: 1px solid #000; background: #fff; flex-shrink: 0; position: relative; z-index: 1; cursor: default; }
-.close-box:hover::before { content: ''; border-top: 1.5px solid #000; transform: rotate(45deg); position: absolute; top: 5px; left: 1px; width: 10px; height: 0; }
-.close-box:hover::after { content: ''; border-top: 1.5px solid #000; transform: rotate(-45deg); position: absolute; top: 5px; left: 1px; width: 10px; height: 0; }
-.close-box:active { background: #000; }
-.close-box:active:hover::before, .close-box:active:hover::after { border-color: #fff; }
-
-.title-text { position: relative; z-index: 1; background: #fff; padding: 0 8px; margin: 0 auto; font-size: 12px; font-weight: bold; white-space: nowrap; letter-spacing: 0.02em; }
-
-.menubar { background: #fff; border-bottom: 1px solid #000; padding: 2px 10px; display: flex; gap: 16px; font-size: 12px; font-family: Geneva, 'Helvetica Neue', Helvetica, sans-serif; -webkit-font-smoothing: none; }
-.menubar a { color: #000; text-decoration: none; padding: 1px 4px; }
-.menubar a:hover { background: #000; color: #fff; }
-
-.content { padding: 20px 28px 28px; background: #fff; font-family: 'EB Garamond', Georgia, serif; font-size: 15px; line-height: 1.6; -webkit-font-smoothing: auto; }
-
-a { color: #000; text-decoration: underline; }
-a:hover { background: #000; color: #fff; text-decoration: none; }
-
-.article-header { margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid #000; }
-.article-header h1 { font-family: 'EB Garamond', Georgia, 'Times New Roman', serif; font-size: 30px; font-weight: 500; color: #000; margin: 0 0 6px 0; line-height: 1.2; }
-.article-meta { font-size: 14.5px; color: #555; }
-
-.article-cover { margin: 0 0 22px 0; }
-.article-cover img { display: block; width: 100%; height: auto; border: 1.5px solid #000; }
-
-.article-body { font-family: 'EB Garamond', Georgia, serif; font-size: 17px; line-height: 1.75; color: #111; }
-.article-body p { margin: 0 0 16px 0; }
-.article-body h2 { font-family: 'EB Garamond', Georgia, serif; font-size: 22px; font-weight: 600; color: #000; margin: 30px 0 12px 0; padding-bottom: 4px; border-bottom: 1px solid #000; }
-.article-body ul, .article-body ol { margin: 0 0 16px 0; padding-left: 24px; font-size: 17px; }
-.article-body li { margin-bottom: 8px; line-height: 1.7; }
-.article-body strong { color: #000; }
-
-.article-body figure { margin: 24px 0; }
-.article-body figure img { display: block; width: 100%; height: auto; border: 1.5px solid #000; }
-.article-body figcaption { margin-top: 8px; font-size: 14.5px; line-height: 1.5; font-style: italic; color: #555; }
-
-.back-link { display: inline-block; margin-top: 20px; padding-top: 12px; border-top: 2px solid #000; font-size: 14px; }
-
-.bottom-scroll { background: #fff; border-top: 1px solid #000; height: 16px; display: flex; align-items: center; }
-.scroll-track { flex: 1; height: 100%; background: repeating-linear-gradient(45deg, #fff 0px, #fff 1px, #bbb 1px, #bbb 2px); border-left: 1px solid #000; border-right: 1px solid #000; position: relative; }
-.scroll-thumb { position: absolute; left: 10px; top: 1px; bottom: 1px; width: 60px; background: #fff; border: 1px solid #000; }
-.scroll-arrow { width: 16px; height: 100%; border-left: 1px solid #000; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 8px; color: #000; cursor: default; }
-.scroll-arrow-l { border-right: 1px solid #000; border-left: none; }
-.size-box { width: 16px; height: 16px; border-left: 1px solid #000; background: linear-gradient(135deg, transparent 60%, #000 60%, #000 65%, transparent 65%, transparent 72%, #000 72%, #000 77%, transparent 77%, transparent 84%, #000 84%, #000 89%, transparent 89%); }
-
-@media (max-width: 700px) { .desktop { padding: 12px 8px; } .content { padding: 14px 16px 20px; } .article-header h1 { font-size: 24px; } }
-@media (max-width: 480px) { .desktop { padding: 0; } .window { border-width: 1px; box-shadow: none; } .content { padding: 10px 12px 16px; } }
-</style>
+<meta name="theme-color" content="#f2f1ea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f2f1ea'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23f2f1ea' stroke='%230b7a3b' stroke-width='3.5'/%3E%3C/svg%3E">
+<script>(function(d){d.classList.add('js');try{if(localStorage.getItem('ao-theme')==='dark')d.setAttribute('data-theme','dark');var s=localStorage.getItem('ao-signal');if(s&&s!=='phosphor')d.setAttribute('data-signal',s);}catch(e){}})(document.documentElement);</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wdth,wght@75..112.5,300..700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles/site.css">
+<link rel="stylesheet" href="../styles/article.css">
 </head>
 <body>
 
-<div class="desktop">
-<div class="window">
+<a class="skip" href="#essay">Skip to the essay</a>
+<canvas id="field" data-dim-top="0.85" data-dim-rest="0.5" aria-hidden="true"></canvas>
 
-<div class="titlebar">
-  <a href="../index.html" style="text-decoration:none"><div class="close-box"></div></a>
-  <span class="title-text">Quai, Bitcoin, and the 100-Year Prophecy of Energy Money</span>
-</div>
+<header class="bar">
+  <a class="bar-id" href="../index.html"><span class="sigil" aria-hidden="true"></span>alan orwick</a>
+  <nav class="bar-nav" aria-label="Site">
+    <a href="../index.html#writing" aria-current="true">writing</a>
+    <a href="../index.html#video">video</a>
+    <a href="../index.html#work">work</a>
+    <a href="../index.html#about">about</a>
+  </nav>
+  <span class="bar-space"></span>
+  <div class="signals" role="group" aria-label="Signal color">
+    <button type="button" data-signal="phosphor" style="--c:var(--s-phosphor)" aria-pressed="true" aria-label="Phosphor green" title="phosphor"></button>
+    <button type="button" data-signal="amber" style="--c:var(--s-amber)" aria-pressed="false" aria-label="Amber" title="amber"></button>
+    <button type="button" data-signal="ultraviolet" style="--c:var(--s-ultraviolet)" aria-pressed="false" aria-label="Ultraviolet" title="ultraviolet"></button>
+    <button type="button" data-signal="ice" style="--c:var(--s-ice)" aria-pressed="false" aria-label="Ice blue" title="ice"></button>
+    <button type="button" data-signal="rose" style="--c:var(--s-rose)" aria-pressed="false" aria-label="Rose" title="rose"></button>
+  </div>
+  <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch to dark theme"><span></span></button>
+  <div class="read-progress" id="readProgress" aria-hidden="true"></div>
+</header>
 
-<div class="menubar">
-  <a href="../index.html">Home</a>
-  <a href="../index.html#writing">All Writing</a>
-</div>
+<main id="essay" data-tint="amber">
 
-<div class="content">
+  <div class="article-top">
+    <div class="eclipse" data-field-star aria-hidden="true"></div>
+    <div class="article-top-in" data-field-quiet>
+        <header class="article-header">
+          <span class="kicker">Energy &middot; Money</span>
+          <h1>Quai, Bitcoin, and the 100-Year Prophecy of Energy Money</h1>
+          <p class="article-subtitle">In 1921 Henry Ford proposed a dollar backed by energy. Bitcoin solved half the problem. Quai finishes it, just as the world needs it.</p>
+          <div class="article-meta">
+            <span>Alan Orwick</span>
+            <span>&middot;</span>
+            <span>November 2026</span>
+            <span>&middot;</span>
+            <span>10 min read</span>
+          </div>
+        </header>
+    </div>
+  </div>
 
-<div class="article-header">
-  <h1>Quai, Bitcoin, and the 100-Year Prophecy of Energy Money</h1>
-  <div class="article-meta">In 1921 Henry Ford proposed a dollar backed by energy. Bitcoin solved half the problem. Quai finishes it, just as the world needs it &middot; Alan Orwick &middot; November 2026</div>
-</div>
+  <div class="slab">
+    <div class="article-grid">
 
-<figure class="article-cover">
-  <img src="../images/energy-money-prophecy/00-cover.jpg" alt="Quai, Bitcoin, and the 100-Year Prophecy of Energy Money">
-</figure>
+      <aside class="rail" aria-label="Sections">
+        <a class="rail-back" href="../index.html#writing">&larr; all writing</a>
+        <ol class="toc-list" id="tocList"></ol>
+        <span class="rail-meta">10 min read &middot; november 2026</span>
+      </aside>
 
-<div class="article-body">
+      <article class="sheet">
+        <figure class="article-cover">
+          <img src="../images/energy-money-prophecy/00-cover.jpg" alt="Quai, Bitcoin, and the 100-Year Prophecy of Energy Money">
+        </figure>
 
+        <div class="article-body">
 <p>I come presenting lore.</p>
 
 <p>On December 4, 1921, the front page of the <em>New-York Tribune</em> carried a headline that reads like a crypto whitepaper: &ldquo;Ford Would Replace Gold With Energy Currency.&rdquo;</p>
@@ -353,24 +316,31 @@ a:hover { background: #000; color: #fff; text-decoration: none; }
 <p>Bitcoin got tied down by the banks because it couldn&rsquo;t move.</p>
 
 <p>Quai and Qi were built to run.</p>
+        </div>
 
-</div>
+        <nav class="article-nav" aria-label="Adjacent essays">
+          <a class="prev" href="cryptos-quantum-problem.html"><span class="nav-dir">&larr; Newer</span><span class="nav-title">Crypto’s Quantum Problem</span></a>
+          <a class="next" href="proof-of-work-endgame.html"><span class="nav-dir">Older &rarr;</span><span class="nav-title">The Proof-of-Work Endgame</span></a>
+        </nav>
+      </article>
 
-<div class="back-link">
-  <a href="../index.html#writing">&larr; Back to homepage</a>
-</div>
+    </div>
+  </div>
 
-</div>
+  <div class="window" aria-hidden="true"></div>
 
-<div class="bottom-scroll">
-  <div class="scroll-arrow scroll-arrow-l">&#x25C0;</div>
-  <div class="scroll-track"><div class="scroll-thumb"></div></div>
-  <div class="scroll-arrow">&#x25B6;</div>
-  <div class="size-box"></div>
-</div>
+</main>
 
-</div>
-</div>
+<footer class="foot">
+  <em>Per aspera ad astra.</em>
+  <span>alan orwick, austin, texas</span>
+  <span class="foot-links">
+    <a href="../index.html#writing">all writing</a>
+    <a href="#essay">back to top</a>
+  </span>
+</footer>
 
+<script src="../scripts/field.js"></script>
+<script src="../scripts/site.js"></script>
 </body>
 </html>
