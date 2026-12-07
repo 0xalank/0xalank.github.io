@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quai, Bitcoin, and the 100-Year Prophecy of Energy Money — Alan Orwick</title>
+<meta name="description" content="In 1921 Henry Ford proposed a dollar backed by energy. Bitcoin solved half the problem. Quai finishes it, just as the world needs it.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+
+body {
+  margin: 0; padding: 0;
+  font-family: Geneva, 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 13px; line-height: 1.6; color: #000; background: #2c3a1e;
+  -webkit-font-smoothing: none;
+}
+
+.desktop {
+  min-height: 100vh; padding: 24px 20px 40px;
+  background:
+    url("data:image/svg+xml,%3Csvg width='4' height='4' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='4' height='4' fill='%23313f23'/%3E%3Crect x='0' y='0' width='2' height='2' fill='%232d3a1f' opacity='0.5'/%3E%3Crect x='2' y='2' width='2' height='2' fill='%232d3a1f' opacity='0.5'/%3E%3C/svg%3E"),
+    linear-gradient(170deg, #2e3e1e 0%, #2c3a1e 50%, #263218 100%);
+  position: relative; cursor: crosshair;
+}
+
+.desktop::before {
+  content: ''; position: fixed; inset: 0; opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px; pointer-events: none;
+}
+
+.window { max-width: 760px; margin: 0 auto; background: #fff; border: 2px solid #000; box-shadow: 4px 4px 0 rgba(0,0,0,0.4); cursor: default; }
+.window a { cursor: pointer; }
+
+.titlebar { background: #fff; border-bottom: 2px solid #000; padding: 3px 8px 3px 6px; display: flex; align-items: center; height: 20px; position: relative; }
+.titlebar::before { content: ''; position: absolute; left: 28px; right: 8px; top: 3px; bottom: 3px; background: repeating-linear-gradient(0deg, #000 0px, #000 1px, #fff 1px, #fff 3px); }
+
+.close-box { width: 13px; height: 13px; border: 1px solid #000; background: #fff; flex-shrink: 0; position: relative; z-index: 1; cursor: default; }
+.close-box:hover::before { content: ''; border-top: 1.5px solid #000; transform: rotate(45deg); position: absolute; top: 5px; left: 1px; width: 10px; height: 0; }
+.close-box:hover::after { content: ''; border-top: 1.5px solid #000; transform: rotate(-45deg); position: absolute; top: 5px; left: 1px; width: 10px; height: 0; }
+.close-box:active { background: #000; }
+.close-box:active:hover::before, .close-box:active:hover::after { border-color: #fff; }
+
+.title-text { position: relative; z-index: 1; background: #fff; padding: 0 8px; margin: 0 auto; font-size: 12px; font-weight: bold; white-space: nowrap; letter-spacing: 0.02em; }
+
+.menubar { background: #fff; border-bottom: 1px solid #000; padding: 2px 10px; display: flex; gap: 16px; font-size: 12px; font-family: Geneva, 'Helvetica Neue', Helvetica, sans-serif; -webkit-font-smoothing: none; }
+.menubar a { color: #000; text-decoration: none; padding: 1px 4px; }
+.menubar a:hover { background: #000; color: #fff; }
+
+.content { padding: 20px 28px 28px; background: #fff; font-family: 'EB Garamond', Georgia, serif; font-size: 15px; line-height: 1.6; -webkit-font-smoothing: auto; }
+
+a { color: #000; text-decoration: underline; }
+a:hover { background: #000; color: #fff; text-decoration: none; }
+
+.article-header { margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid #000; }
+.article-header h1 { font-family: 'EB Garamond', Georgia, 'Times New Roman', serif; font-size: 30px; font-weight: 500; color: #000; margin: 0 0 6px 0; line-height: 1.2; }
+.article-meta { font-size: 14.5px; color: #555; }
+
+.article-cover { margin: 0 0 22px 0; }
+.article-cover img { display: block; width: 100%; height: auto; border: 1.5px solid #000; }
+
+.article-body { font-family: 'EB Garamond', Georgia, serif; font-size: 17px; line-height: 1.75; color: #111; }
+.article-body p { margin: 0 0 16px 0; }
+.article-body h2 { font-family: 'EB Garamond', Georgia, serif; font-size: 22px; font-weight: 600; color: #000; margin: 30px 0 12px 0; padding-bottom: 4px; border-bottom: 1px solid #000; }
+.article-body ul, .article-body ol { margin: 0 0 16px 0; padding-left: 24px; font-size: 17px; }
+.article-body li { margin-bottom: 8px; line-height: 1.7; }
+.article-body strong { color: #000; }
+
+.article-body figure { margin: 24px 0; }
+.article-body figure img { display: block; width: 100%; height: auto; border: 1.5px solid #000; }
+.article-body figcaption { margin-top: 8px; font-size: 14.5px; line-height: 1.5; font-style: italic; color: #555; }
+
+.back-link { display: inline-block; margin-top: 20px; padding-top: 12px; border-top: 2px solid #000; font-size: 14px; }
+
+.bottom-scroll { background: #fff; border-top: 1px solid #000; height: 16px; display: flex; align-items: center; }
+.scroll-track { flex: 1; height: 100%; background: repeating-linear-gradient(45deg, #fff 0px, #fff 1px, #bbb 1px, #bbb 2px); border-left: 1px solid #000; border-right: 1px solid #000; position: relative; }
+.scroll-thumb { position: absolute; left: 10px; top: 1px; bottom: 1px; width: 60px; background: #fff; border: 1px solid #000; }
+.scroll-arrow { width: 16px; height: 100%; border-left: 1px solid #000; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 8px; color: #000; cursor: default; }
+.scroll-arrow-l { border-right: 1px solid #000; border-left: none; }
+.size-box { width: 16px; height: 16px; border-left: 1px solid #000; background: linear-gradient(135deg, transparent 60%, #000 60%, #000 65%, transparent 65%, transparent 72%, #000 72%, #000 77%, transparent 77%, transparent 84%, #000 84%, #000 89%, transparent 89%); }
+
+@media (max-width: 700px) { .desktop { padding: 12px 8px; } .content { padding: 14px 16px 20px; } .article-header h1 { font-size: 24px; } }
+@media (max-width: 480px) { .desktop { padding: 0; } .window { border-width: 1px; box-shadow: none; } .content { padding: 10px 12px 16px; } }
+</style>
+</head>
+<body>
+
+<div class="desktop">
+<div class="window">
+
+<div class="titlebar">
+  <a href="../index.html" style="text-decoration:none"><div class="close-box"></div></a>
+  <span class="title-text">Quai, Bitcoin, and the 100-Year Prophecy of Energy Money</span>
+</div>
+
+<div class="menubar">
+  <a href="../index.html">Home</a>
+  <a href="../index.html#writing">All Writing</a>
+</div>
+
+<div class="content">
+
+<div class="article-header">
+  <h1>Quai, Bitcoin, and the 100-Year Prophecy of Energy Money</h1>
+  <div class="article-meta">In 1921 Henry Ford proposed a dollar backed by energy. Bitcoin solved half the problem. Quai finishes it, just as the world needs it &middot; Alan Orwick &middot; November 2026</div>
+</div>
+
+<figure class="article-cover">
+  <img src="../images/energy-money-prophecy/00-cover.jpg" alt="Quai, Bitcoin, and the 100-Year Prophecy of Energy Money">
+</figure>
+
+<div class="article-body">
+
+<p>I come presenting lore.</p>
+
+<p>On December 4, 1921, the front page of the <em>New-York Tribune</em> carried a headline that reads like a crypto whitepaper: &ldquo;Ford Would Replace Gold With Energy Currency.&rdquo;</p>
+
+<p>Henry Ford had toured a dam site in Alabama with Thomas Edison the day before, and he dreamed of a dollar backed by &ldquo;a certain amount of energy exerted for one hour.&rdquo;</p>
+
+<p>He wanted to disrupt the banks: under his plan, no interest would go to &ldquo;the Wall Street money merchants who do nothing to build the dam.&rdquo;</p>
+
+<p>Over the next fifty years, the prized Nobel chemist Frederick Soddy, the Technocracy movement and Buckminster Fuller each tried to finish this idea.</p>
+
+<p>Every attempt stalled at the same point: someone had to measure the energy and issue the money, and everyone else had to trust them not to cheat.</p>
+
+<p>These visionaries did not have the tools then. But we do now.</p>
+
+<figure>
+  <img src="../images/energy-money-prophecy/01-energy-money-history.jpg" alt="A hundred years of energy money: from Tesla, Ford, Edison, Soddy, Technocracy, and Buckminster Fuller to Bitcoin and Quai." loading="lazy">
+  <figcaption>A hundred years of energy money.</figcaption>
+</figure>
+
+<h2>2008: Bitcoin builds the proof</h2>
+
+<p>Eighty-seven years later, Satoshi Nakamoto set out on the same path as Ford: disrupt the banks.</p>
+
+<p>He cryptographically inscribed Bitcoin&rsquo;s first block with a notorious headline, &ldquo;Chancellor on brink of second bailout for banks.&rdquo;</p>
+
+<p>His innovation to the problem that stumped Ford was to make the issuer verifiably consume energy through a hash function. By requiring the ledger to carry a public record of the work spent with hashes, every node can check it in milliseconds, and everyone knows that the energy was verifiably consumed.</p>
+
+<p>For the first time, a public ledger could prove energy was spent without a trusted issuer &#x1F4A1;</p>
+
+<p>But Bitcoin used that record only for security. Miners burn real megawatts to make the ledger immutable, yet new bitcoin follows a fixed 2009 schedule, halving every four years toward 21 million no matter how much power the network uses.</p>
+
+<p>So the security is anchored in physics, while the price floats on macro speculation. Ford still wouldn&rsquo;t be satisfied.</p>
+
+<h2>Bitcoin becomes captured</h2>
+
+<p>Satoshi&rsquo;s whitepaper opens with &ldquo;a purely peer-to-peer version of electronic cash&rdquo; that could move &ldquo;directly from one party to another without going through a financial institution.&rdquo;</p>
+
+<p>Within a decade, the industry had inverted that premise: get regulators to sign off, hand custody to Fidelity, and invite Ford&rsquo;s &ldquo;Wall Street money merchants&rdquo; to take over the ledger.</p>
+
+<p>Wall Street spent fifteen years building the plumbing to capture Bitcoin, while asking how to make money at each step.</p>
+
+<p>Can we trade it on paper?</p>
+<ul>
+  <li>The CME listed futures in December 2017.</li>
+</ul>
+
+<p>Can we lock it in bank vaults?</p>
+<ul>
+  <li>The OCC cleared national banks to custody crypto in July 2020.</li>
+</ul>
+
+<p>Can we wrap it for brokerage accounts and lend against it?</p>
+<ul>
+  <li>Spot ETFs launched in January 2024, JPMorgan began taking Bitcoin exposure as collateral in October 2025.</li>
+</ul>
+
+<p>And by late October 2026, U.S. ETFs held roughly $98 billion in BTC.</p>
+
+<p>The people who made that bet got rich.</p>
+
+<p>But have we accomplished the goal?</p>
+
+<figure>
+  <img src="../images/energy-money-prophecy/03-capture.png" alt="Log-scale Bitcoin price chart from 2009 to 2026 showing Wall Street capture milestones from CME futures and OCC custody to spot ETFs and JPMorgan collateral." loading="lazy">
+  <figcaption>Each step answered a revenue question. None of it helped Bitcoin settle a payment.</figcaption>
+</figure>
+
+<p>None of that infrastructure was built to help Bitcoin settle payments. Banks already issue the currency they want you to spend. Charging 25 basis points a year to hold an inert asset behind glass was a much better business.</p>
+
+<p>What other rabbits will Wall Street pull out of its hat and sell as Bitcoin &ldquo;adoption&rdquo;?</p>
+
+<h2>Energy is the bottleneck: from Bitcoin to AI</h2>
+
+<p>Wall Street&rsquo;s next bet is the AI buildout, and a growing share of it is built on credit. Amazon, Alphabet, Meta, Microsoft and Oracle have sold nearly $300 billion of bonds so far in 2026, and Goldman Sachs expects borrowed money to fund more than a third of their AI spending in 2027.</p>
+
+<p>Ford faced the same math with his dam. Financing the $30 million dam with 30-year bonds at 4% meant taxpayers would repay $66 million, $36 million of it interest, so he proposed paying for it with currency backed by the river&rsquo;s &ldquo;million horsepower,&rdquo; which he argued was better security than &ldquo;the few barrels of gold&rdquo; behind the dollar.</p>
+
+<p>Pull it all together. Unlike debt or fiat currency, compute is bound by physics and the bankers can&rsquo;t print it.</p>
+
+<p>To go even further, every unit of machine intelligence in this AI buildout is energy converted twice: from kilowatt-hours on the grid, to matrix math on silicon, to tokens in a model.</p>
+
+<figure>
+  <img src="../images/energy-money-prophecy/04-pipeline.png" alt="Pipeline from energy to compute to intelligence, showing energy as the base unit every layer is made of and Qi priced at this layer." loading="lazy">
+  <figcaption>Intelligence is energy, converted twice. Energy is the unit underneath.</figcaption>
+</figure>
+
+<p>The purpose of a large language model is to turn megawatt-hours into tokens and pricing those tokens in US dollars measures a physical output in a political unit that has nothing to do with the input.</p>
+
+<p>Pricing tokens in Bitcoin just replaces a political unit for a speculative one. Because Bitcoin&rsquo;s issuance follows a four-year calendar rather than the power the network consumes, its price can swing 10% in a week on macro headlines. Neither the dollar nor the satoshi tracks what the compute actually cost to produce.</p>
+
+<p>In fact, the power draw from the AI buildout is already showing up in everyday bills.</p>
+
+<p>On the grid 65 million Americans use, capacity prices hit a record $329 per megawatt-day for the year starting June 2026, adding an estimated $16 to $18 a month to household bills (ouch!) across parts of Maryland and Ohio due to data centers.</p>
+
+<figure>
+  <img src="../images/energy-money-prophecy/06-grid-cartoon.jpg" alt="Editorial cartoon showing rising US electricity prices alongside tech leaders plugging data centers into the shared grid while a household reads its electric bill by candlelight." loading="lazy">
+  <figcaption>Data centers plug into the same grid as everyone else, and households pick up part of the bill.</figcaption>
+</figure>
+
+<p>When GPU clusters bid against families for electricity, saving in a fiat dollar means losing purchasing power against the grid every time a new data center comes online.</p>
+
+<p>So my question to you is:</p>
+
+<p><strong>Do you want your exposure to the future economy in a dollar it keeps devaluing, or in a currency that cannot be devalued?</strong></p>
+
+<h2>The architecture of an energy dollar</h2>
+
+<p>Ford&rsquo;s energy dollar needed two things that did not exist in 1921: a verifiable measure of energy, and rails the money could move on. Both of these solved by blockchain technology invented by Satoshi.</p>
+
+<p>And Satoshi only missed one unique insight that Proof-of-Work and the difficulty controller can be the thing that supplies the value of the real world with no trusted party.</p>
+
+<figure>
+  <img src="../images/energy-money-prophecy/02-proof.png" alt="Ford's 1921 energy dollar plan stalled on needing a trusted issuer, whereas Bitcoin replaced the issuer with a hash function." loading="lazy">
+  <figcaption>Ford&rsquo;s plan needed a trusted issuer. Satoshi replaced it with a hash function.</figcaption>
+</figure>
+
+<p><a href="https://qu.ai">@QuaiNetwork</a> is the first protocol to accomplish this, wiring the difficulty adjustment directly into token issuance so the currency tracks the real-world cost of power.</p>
+
+<figure>
+  <img src="../images/energy-money-prophecy/02-energy-split.png" alt="Bitcoin used energy for security and a calendar for supply, whereas Qi uses energy for both security and supply." loading="lazy">
+  <figcaption>Bitcoin used energy for security and a calendar for supply. Qi uses energy for both.</figcaption>
+</figure>
+
+<p>The two token dynamic in Quai is like separating the bank vault from the shop register.</p>
+
+<p>Asking a token to act as both a savings account and spendable cash makes it difficult for consumers. Typically low velocity assets preferred to be hoarded while high velocity assets get spent on daily goods like coffee. When was the last time you spent BTC at a store?</p>
+
+<p>Quai separates the two jobs at the protocol level:</p>
+
+<ul>
+  <li><strong>QUAI</strong> is the store of value and gas token.</li>
+  <li><strong>Qi</strong> is the energy currency, the kilowatt-dollar Buckminster Fuller proposed.</li>
+</ul>
+
+<figure>
+  <img src="../images/energy-money-prophecy/08-vault-register.png" alt="QUAI acts as the vault to save while Qi acts as the register to spend, with miners choosing which token to take based on demand." loading="lazy">
+  <figcaption>QUAI holds value; Qi moves it. Miners&rsquo; choices decide how much of each gets minted.</figcaption>
+</figure>
+
+<p>Proof-of-Work protects Qi from pulling a Terra. Terra blew up because anyone could mint unlimited LUNA at a spot oracle price, and a run on UST hyperinflated it in about three days. Qi&rsquo;s controller does not read a market price. It reads mining difficulty and miner choices. Conversions pay a cubic discount that steepens with volume, counted flow can at most double per block, and converted balances lock for two weeks, which makes a reflexive death spiral prohibitively slow and expensive.</p>
+
+<p>Getting the issuance right is only the start; for a currency to actually get used, the base layer has to be capable of handling real-world traffic without pushing people into middlemen again.</p>
+
+<p>Quai is built for this demand from day one:</p>
+
+<ul>
+  <li><strong>No L2 bottlenecks:</strong> PoEM consensus coordinates merge-mined zones with five-second blocks and 50,000+ TPS capacity, giving every shard full network security so anyone can settle transactions directly on L1.</li>
+  <li><strong>No ASIC monopoly:</strong> GPUs author Quai blocks via KawPoW while SHA-256 and Scrypt rigs add merge-mined security through SOAP, letting operators switch the exact same silicon between AI workloads and mining money.</li>
+  <li><strong>No surveillance ledger:</strong> Pairing an EVM ledger (QUAI) with a UTXO ledger (Qi) under one proof-of-work consensus gives users programmable smart contracts alongside fixed-denomination cash that uses fresh addresses and BIP-47 payment codes to keep payments hard to trace.</li>
+</ul>
+
+<figure>
+  <img src="../images/energy-money-prophecy/09-scorecard.png" alt="Comparison scorecard of Fiat, Stablecoins, Bitcoin, and Qi across physical anchor, censorship resistance, stable unit, and machine-speed payments." loading="lazy">
+  <figcaption>Money for people and machines needs a physical anchor, censorship resistance, a stable unit and machine-speed payments. Only Qi was built for all four.</figcaption>
+</figure>
+
+<h2>Paying for security with outside work, not dilution</h2>
+
+<p>A proof-of-work chain has two ways to pay for security: tax holders through inflation, or bring in revenue from the outside.</p>
+
+<p>Except Bitcoin is running out of emissions and has minimal fee revenue.</p>
+
+<p>With transaction fees sitting near 0.5% of miner revenue and halvings cutting the block reward every four years, industrial miners are abandoning mining for AI.</p>
+
+<p>Quai captures external revenue at the protocol level instead. Through <a href="https://soap.qu.ai">SOAP</a>, live since December 2025, miners use the same hashes that secure Quai to simultaneously mine Bitcoin Cash, Litecoin, Dogecoin, and Ravencoin, and the protocol routes outside rewards to buy back and burn QUAI.</p>
+
+<p>Across 147,769 parent-chain blocks, SOAP has generated $7 million and burned 246.6 million QUAI, erasing roughly 75% of all miner emissions since launch (and 90% over the past 30 days &#x1F440;).</p>
+
+<figure>
+  <img src="../images/energy-money-prophecy/10-soap.png" alt="Comparison of miner revenue funded by outside fees vs new emissions for QUAI and Bitcoin, and projected SOAP revenue from merge-mining Bitcoin." loading="lazy">
+  <figcaption>Outside revenue already pays most of Quai&rsquo;s miners. Merge-mining Bitcoin could multiply it.</figcaption>
+</figure>
+
+<h2>Canceling 1.9 billion coins, including the founders&rsquo;</h2>
+
+<p>I&rsquo;ll be honest. Quai&rsquo;s original tokenomics had a flaw: a 3 billion QUAI genesis allocation plus mining projected QUAI supply heading past 8 billion coins by the late 2030s.</p>
+
+<p>Our intent was to dilute insiders in favor of miners and establish long term fair distribution, but in practice it diluted everyone.</p>
+
+<p>SOAP introduced a unique way to accomplish both. Because SOAP pays for security with outside revenue, Quai no longer needs excessive issuance to reach a mining majority distribution.</p>
+
+<p>This let us do two things:</p>
+
+<ol>
+  <li>In March 2026, the Singularity fork canceled 1.67 billion unvested genesis QUAI.</li>
+  <li>The upcoming Polaris fork cancels another 236 million in unvested founder and team tokens, including my own.</li>
+</ol>
+
+<p>All while miners are still on track to earn over half of all emitted QUAI by September 2028 with the total supply 80% below the original projection.</p>
+
+<figure>
+  <img src="../images/energy-money-prophecy/11-supply.png" alt="Projected total QUAI supply comparing legacy 8B trajectory against the 1.4B soft cap after SOAP and forks, plus annual inflation comparison against major blockchains." loading="lazy">
+  <figcaption>Legacy QUAI was headed past 8 billion. SOAP and two forks set a soft cap near 1.4 billion.</figcaption>
+</figure>
+
+<p>QUAI&rsquo;s annual inflation drops to roughly 8% in year three, lower than Bitcoin, Litecoin, Zcash, Monero, Kaspa and Solana at the same stage, and to roughly 4% by year five.</p>
+
+<p>And all of that is on top of 93% circulating supply as of today.</p>
+
+<h2>Closing the loop on energy money</h2>
+
+<p>A new currency does not win by asking people to switch their bank accounts. It wins by powering a market the old system cannot serve.</p>
+
+<p>Critics who dismiss Qi because non-dollar stablecoins hold under 1% of the market are making the same mistake: they judge a new monetary primitive through the lens of wrapped fiat.</p>
+
+<p>Tokenized euros fail because from within the system, USDC and EURC have the same external trust assumptions: bank reserves, political monetary policy, and compliance blacklists.</p>
+
+<p>If you are already accepting fiat counterparty risk, you pick the deepest liquidity pool and use the US dollar.</p>
+
+<p>Qi offers something no fiat stablecoin can: an unfreezable unit of account tied directly to the physical input of compute.</p>
+
+<p>And the rails to capture that demand are now live. We built native <a href="https://x402.qu.ai">x402</a> support for Qi and QUAI alongside a work scheme where agents pay for API calls with raw proof-of-work shares. On <a href="https://hashference.com">Hashference</a>, live today for miners, operators already convert those shares straight into AI inference credits, closing a loop no bank can freeze. Proof-of-work came first, and every machine that opts out of dollar rails will record that demand directly on-chain.</p>
+
+<figure>
+  <img src="../images/energy-money-prophecy/12-loop.png" alt="Diagram connecting people, shops, miners, data centers, AI agents, and robots on a single energy-money economy priced in Qi." loading="lazy">
+  <figcaption>People and machines, one economy, priced in the power they all use.</figcaption>
+</figure>
+
+<h2>The prophecy, fulfilled</h2>
+
+<p>Ford needed a trusted issuer, and Fuller needed a planet-wide grid.</p>
+
+<p>Qi needs neither.</p>
+
+<p>The mining difficulty is the decentralized oracle, the issuer is the protocol, and anyone can check both from a laptop. Crazy right?</p>
+
+<p>Bitcoin proved that electricity can secure a distributed ledger without a central bank, before its own throughput limits pushed it into Wall Street vaults and out of the hands of ordinary people.</p>
+
+<figure>
+  <img src="../images/energy-money-prophecy/13-finale.png" alt="Three-step timeline: 1921 Henry Ford (The idea), 2008 Bitcoin (The proof), 2025 Quai and Qi (The answer)." loading="lazy">
+  <figcaption>Ford had the idea. Bitcoin built the proof. Qi is the answer, and Quai is the network that runs it.</figcaption>
+</figure>
+
+<p>And as the world shifts around us in the AI age, the economy Ford imagined is arriving a century late and it is ran around the clock by people and software agents.</p>
+
+<p>This economy cannot operate on collateral locked in a vault or on stablecoins an issuer can freeze.</p>
+
+<p>It needs money that settles in seconds and is priced in the one input every machine consumes: energy.</p>
+
+<p>Bitcoin got tied down by the banks because it couldn&rsquo;t move.</p>
+
+<p>Quai and Qi were built to run.</p>
+
+</div>
+
+<div class="back-link">
+  <a href="../index.html#writing">&larr; Back to homepage</a>
+</div>
+
+</div>
+
+<div class="bottom-scroll">
+  <div class="scroll-arrow scroll-arrow-l">&#x25C0;</div>
+  <div class="scroll-track"><div class="scroll-thumb"></div></div>
+  <div class="scroll-arrow">&#x25B6;</div>
+  <div class="size-box"></div>
+</div>
+
+</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quai Network is the Proof-of-Work Endgame — Alan Orwick</title>
+<meta name="description" content="Why state sharding via the Hierarchical Longest Chain Rule dissolves the blockchain trilemma, and how HLCR compares to GHOSTDAG.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+
+body {
+  margin: 0; padding: 0;
+  font-family: Geneva, 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 13px; line-height: 1.6; color: #000; background: #2c3a1e;
+  -webkit-font-smoothing: none;
+}
+
+.desktop {
+  min-height: 100vh; padding: 24px 20px 40px;
+  background:
+    url("data:image/svg+xml,%3Csvg width='4' height='4' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='4' height='4' fill='%23313f23'/%3E%3Crect x='0' y='0' width='2' height='2' fill='%232d3a1f' opacity='0.5'/%3E%3Crect x='2' y='2' width='2' height='2' fill='%232d3a1f' opacity='0.5'/%3E%3C/svg%3E"),
+    linear-gradient(170deg, #2e3e1e 0%, #2c3a1e 50%, #263218 100%);
+  position: relative; cursor: crosshair;
+}
+
+.desktop::before {
+  content: ''; position: fixed; inset: 0; opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px; pointer-events: none;
+}
+
+.window { max-width: 760px; margin: 0 auto; background: #fff; border: 2px solid #000; box-shadow: 4px 4px 0 rgba(0,0,0,0.4); cursor: default; }
+.window a { cursor: pointer; }
+
+.titlebar { background: #fff; border-bottom: 2px solid #000; padding: 3px 8px 3px 6px; display: flex; align-items: center; height: 20px; position: relative; }
+.titlebar::before { content: ''; position: absolute; left: 28px; right: 8px; top: 3px; bottom: 3px; background: repeating-linear-gradient(0deg, #000 0px, #000 1px, #fff 1px, #fff 3px); }
+
+.close-box { width: 13px; height: 13px; border: 1px solid #000; background: #fff; flex-shrink: 0; position: relative; z-index: 1; cursor: default; }
+.close-box:hover::before { content: ''; border-top: 1.5px solid #000; transform: rotate(45deg); position: absolute; top: 5px; left: 1px; width: 10px; height: 0; }
+.close-box:hover::after { content: ''; border-top: 1.5px solid #000; transform: rotate(-45deg); position: absolute; top: 5px; left: 1px; width: 10px; height: 0; }
+.close-box:active { background: #000; }
+.close-box:active:hover::before, .close-box:active:hover::after { border-color: #fff; }
+
+.title-text { position: relative; z-index: 1; background: #fff; padding: 0 8px; margin: 0 auto; font-size: 12px; font-weight: bold; white-space: nowrap; letter-spacing: 0.02em; }
+
+.menubar { background: #fff; border-bottom: 1px solid #000; padding: 2px 10px; display: flex; gap: 16px; font-size: 12px; font-family: Geneva, 'Helvetica Neue', Helvetica, sans-serif; -webkit-font-smoothing: none; }
+.menubar a { color: #000; text-decoration: none; padding: 1px 4px; }
+.menubar a:hover { background: #000; color: #fff; }
+
+.content { padding: 20px 28px 28px; background: #fff; font-family: 'EB Garamond', Georgia, serif; font-size: 15px; line-height: 1.6; -webkit-font-smoothing: auto; }
+
+a { color: #000; text-decoration: underline; }
+a:hover { background: #000; color: #fff; text-decoration: none; }
+
+.article-header { margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid #000; }
+.article-header h1 { font-family: 'EB Garamond', Georgia, 'Times New Roman', serif; font-size: 30px; font-weight: 500; color: #000; margin: 0 0 6px 0; line-height: 1.2; }
+.article-meta { font-size: 14.5px; color: #555; }
+
+.article-cover { margin: 0 0 22px 0; }
+.article-cover img { display: block; width: 100%; height: auto; border: 1.5px solid #000; }
+
+.article-body { font-family: 'EB Garamond', Georgia, serif; font-size: 17px; line-height: 1.75; color: #111; }
+.article-body p { margin: 0 0 16px 0; }
+.article-body h2 { font-family: 'EB Garamond', Georgia, serif; font-size: 22px; font-weight: 600; color: #000; margin: 30px 0 12px 0; padding-bottom: 4px; border-bottom: 1px solid #000; }
+.article-body h3 { font-family: 'EB Garamond', Georgia, serif; font-size: 19px; font-weight: 600; color: #000; margin: 22px 0 8px 0; }
+.article-body ul, .article-body ol { margin: 0 0 16px 0; padding-left: 24px; font-size: 17px; }
+.article-body li { margin-bottom: 8px; line-height: 1.7; }
+.article-body strong { color: #000; }
+
+.article-body blockquote {
+  margin: 20px 0; padding: 12px 18px;
+  border-left: 3px solid #000; background: #f8f5ec;
+  font-style: italic; color: #222;
+}
+.article-body blockquote p:last-child { margin-bottom: 0; }
+
+.article-body .equation {
+  margin: 18px 0; padding: 10px 16px;
+  background: #f8f5ec; border: 1px solid #d5ccb8;
+  text-align: center; font-size: 19px; font-weight: 600; color: #000;
+}
+
+.article-body figure { margin: 24px 0; }
+.article-body figure img { display: block; width: 100%; height: auto; border: 1.5px solid #000; }
+.article-body figcaption { margin-top: 8px; font-size: 14.5px; line-height: 1.5; font-style: italic; color: #555; }
+
+.article-body hr { border: 0; border-top: 1px solid #ccc; margin: 26px 0; }
+.article-body .sources { font-size: 15.5px; }
+.article-body .sources li { margin-bottom: 6px; line-height: 1.55; }
+.article-body .colophon { font-size: 15px; font-style: italic; color: #555; }
+
+.back-link { display: inline-block; margin-top: 20px; padding-top: 12px; border-top: 2px solid #000; font-size: 14px; }
+
+.bottom-scroll { background: #fff; border-top: 1px solid #000; height: 16px; display: flex; align-items: center; }
+.scroll-track { flex: 1; height: 100%; background: repeating-linear-gradient(45deg, #fff 0px, #fff 1px, #bbb 1px, #bbb 2px); border-left: 1px solid #000; border-right: 1px solid #000; position: relative; }
+.scroll-thumb { position: absolute; left: 10px; top: 1px; bottom: 1px; width: 60px; background: #fff; border: 1px solid #000; }
+.scroll-arrow { width: 16px; height: 100%; border-left: 1px solid #000; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 8px; color: #000; cursor: default; }
+.scroll-arrow-l { border-right: 1px solid #000; border-left: none; }
+.size-box { width: 16px; height: 16px; border-left: 1px solid #000; background: linear-gradient(135deg, transparent 60%, #000 60%, #000 65%, transparent 65%, transparent 72%, #000 72%, #000 77%, transparent 77%, transparent 84%, #000 84%, #000 89%, transparent 89%); }
+
+@media (max-width: 700px) { .desktop { padding: 12px 8px; } .content { padding: 14px 16px 20px; } .article-header h1 { font-size: 24px; } }
+@media (max-width: 480px) { .desktop { padding: 0; } .window { border-width: 1px; box-shadow: none; } .content { padding: 10px 12px 16px; } }
+</style>
+</head>
+<body>
+
+<div class="desktop">
+<div class="window">
+
+<div class="titlebar">
+  <a href="../index.html" style="text-decoration:none"><div class="close-box"></div></a>
+  <span class="title-text">Quai Network is the Proof-of-Work Endgame</span>
+</div>
+
+<div class="menubar">
+  <a href="../index.html">Home</a>
+  <a href="../index.html#writing">All Writing</a>
+</div>
+
+<div class="content">
+
+<div class="article-header">
+  <h1>Quai Network is the Proof-of-Work Endgame</h1>
+  <div class="article-meta">State sharding, HLCR vs. GHOSTDAG, and how Proof of Work scales past a single global ledger &middot; Alan Orwick &middot; August 2026</div>
+</div>
+
+<figure class="article-cover">
+  <img src="../images/pow-endgame/01-cover.jpg" alt="Quai Network is the Proof-of-Work Endgame">
+</figure>
+
+<div class="article-body">
+
+<blockquote>
+  <p>&ldquo;Anyone who stops learning is old, whether at twenty or eighty. Anyone who keeps learning stays young.&rdquo; &mdash; Henry Ford</p>
+</blockquote>
+
+<p>It has come to my attention that there are blockchain enthusiasts who have knowingly or unknowingly overlooked the full scaling capabilities of <a href="https://qu.ai">@QuaiNetwork</a>.</p>
+
+<p>I have come to set the record straight.</p>
+
+<ol>
+  <li>Quai is the most scalable Proof-of-Work blockchain.</li>
+  <li>Quai has unique fundamental breakthroughs in Proof-of-Work consensus through sharding and Proof-of-Entropy-Minima (PoEM).</li>
+  <li>This post is not a personal attack or meant to question anyone&rsquo;s integrity. I will keep this argument on the technical points so each claim can stand on its merits.</li>
+</ol>
+
+<p>If you would like to refute any of the research, here is a GitHub repository backing the analysis. Feed it to your clanker if you think I&rsquo;m wrong:<br>
+<a href="https://github.com/0xalank/scaling-proof-of-work">https://github.com/0xalank/scaling-proof-of-work</a></p>
+
+<p>Anyways...</p>
+
+<p>Proof of Work <strong>must scale</strong> so that an open, permissionless system can carry global traffic without making every existing user absorb the cost of every new user.</p>
+
+<p>This is one of the most important challenges in the pursuit of usable, liberty-preserving, cryptographic currency systems.</p>
+
+<p>Prior attempts at solving scale have left a scattered landscape of Layer-2s, custodial payment channels, and architectural dead ends.</p>
+
+<p>Quai Network dissolves the blockchain trilemma by isolating transaction costs through <strong>state sharding.</strong></p>
+
+<p>The Hierarchical Longest Chain Rule, or HLCR, partitions the network state across a tree of chains.</p>
+
+<p>HLCR turns shared mining work into a horizontally scalable fabric where execution capacity can grow beyond one globally replicated state machine.</p>
+
+<p>That is the endgame for scaling Proof of Work.</p>
+
+<figure>
+  <img src="../images/pow-endgame/02-hlcr-scaleout-thesis.png" alt="A single globally replicated execution lane beside HLCR and BlockReduce local Zone state shards coordinated through Region and Prime chains." loading="lazy">
+  <figcaption>A single globally replicated execution lane beside HLCR and BlockReduce local Zone state shards coordinated through Region and Prime chains.</figcaption>
+</figure>
+
+<h2>The ceiling of globally replicated state</h2>
+
+<p>Traditional Nakamoto consensus requires nodes to receive, validate, store, and agree on all transactions. As block time approaches propagation speed, network latency can leave honest miners working on competing tips.</p>
+
+<p>Larger blocks also raise bandwidth and validation costs, which makes it harder for ordinary participants to keep up.</p>
+
+<p>Bitcoin&rsquo;s 2017 block size war highlighted this physical constraint. The BlockReduce paper expresses it with a simple Proof-of-Work efficiency model:</p>
+
+<div class="equation">E = 1 / (1 + &lambda;&Delta;)</div>
+
+<p>Here, &lambda; is the block-production rate and &Delta; is propagation delay. When &lambda; rises at fixed &Delta;, a smaller share of honest work reaches the canonical chain.</p>
+
+<p>High-rate multi-chain and DAG protocols recover work that a vanilla Nakamoto longest-chain system would discard.</p>
+
+<p><a href="https://doi.org/10.1145/3319535.3363213">Prism</a> separates transaction proposal from ordering and voting. OHIE composes parallel Nakamoto chains. Conflux and GHOSTDAG retain concurrent blocks before giving them an order.</p>
+
+<p>Each alternative still faces finite bandwidth, validation, and state growth inside a single execution environment.</p>
+
+<figure>
+  <img src="../images/pow-endgame/03-global-replication-ceiling.png" alt="A cell-division analogy showing one global state stretching every full node's resource envelope while partitioned state adds bounded Zone state cells." loading="lazy">
+  <figcaption>One global state stretches every full node&rsquo;s resource envelope, while partitioned state adds bounded Zone state cells.</figcaption>
+</figure>
+
+<p>So how do we break out of this?</p>
+
+<h2>A tree of chains</h2>
+
+<p>BlockReduce and HLCR organize blockchain state into a tree of chains. Prime sits at the root above Region chains and Zone leaves. Each chain owns a state partition whose transaction scope broadens as other shards reference it.</p>
+
+<figure>
+  <img src="../images/pow-endgame/04-hierarchical-pow.png" alt="A miner selecting one root-to-leaf slice as harder hashes become coincident across its levels." loading="lazy">
+  <figcaption>A miner selects one root-to-leaf slice as harder hashes become coincident across its levels.</figcaption>
+</figure>
+
+<p>A miner selects one vertical merge-mined slice through the tree:</p>
+
+<div class="equation">Prime &rarr; one Region &rarr; one Zone</div>
+
+<p>The candidate header commits to the chains on that slice. The resulting hash is tested against nested difficulty targets:</p>
+
+<div class="equation">T<sub>Prime</sub> &lt; T<sub>Region</sub> &lt; T<sub>Zone</sub></div>
+
+<p>The easier target accepts a Zone block. A hash that meets the Region target becomes coincident across Region and Zone. A hash that reaches the Prime target is valid across the full slice.</p>
+
+<p>One hash computation can therefore serve several nested targets tied to the same shared security. Each level reduces the validation, networking, storage, and global resource requirements that would come from running separate mining systems.</p>
+
+<p>Coincident blocks create objective hash-linked references between parent and child chain state. A cross-Zone interaction requires an initial coincidence block, followed by another coincidence block from the common ancestor to the destination. As those references arrive, broader work begins to apply cross-Zone state in a structured manner.</p>
+
+<p>User transactions are processed in Zones under Region coordination and a Prime root scope. Local activity stays within its Zone. Cross-Zone activity reaches the ancestor shared by the branches involved.</p>
+
+<h2>Scaling with shards &amp; subnets</h2>
+
+<p>Whenever Quai Network requires more transaction capacity, it can add another shard, execution lane, and mining subnetwork to the hierarchy. That new lane is a Zone.</p>
+
+<p>Shards also let Quai form geographic subnetworks. At one order of the tree, the BlockReduce model divides N nodes among q equal subnetworks. Those q chains process blocks in parallel while each smaller gossip domain receives a lower propagation-delay bound:</p>
+
+<div class="equation">&Delta;<sub>r</sub> &lt; &delta;<sub>r</sub> C<sub>d</sub> ln(N/q)</div>
+
+<p>This gives the aggregate-throughput heuristic:</p>
+
+<div class="equation">T(q) &prop; q / ln(N/q)</div>
+
+<p>In the first expression, &delta;<sub>r</sub> is the per-link delay and C<sub>d</sub> comes from the random-regular gossip model. The second expression shows the scale-out intuition. The numerator counts parallel execution shards. The denominator carries the smaller propagation domain assigned to each geographic subnetwork by the model.</p>
+
+<p>Miners have an incentive to reduce exposure to propagation races by choosing peers and a Zone with low latency. Region and Prime blocks travel across progressively wider scopes. As scale is introduced, the network begins to look like the map below:</p>
+
+<figure>
+  <img src="../images/pow-endgame/05-geographic-subnetworks.png" alt="Nine illustrative geographic Zone meshes place local gossip and state near participants across three broader Region groupings." loading="lazy">
+  <figcaption>Nine illustrative geographic Zone meshes place local gossip and state near participants across three broader Region groupings.</figcaption>
+</figure>
+
+<p>Quai&rsquo;s <a href="https://docs.qu.ai/learn/advanced-introduction/poem/sharding/dynamic-sharding">Dynamic Sharding documentation</a> shows how this topology connects to demand. Sustained high gas use and uncle rates in a Zone can trigger a balanced expansion of Regions and Zones. Each added Zone supplies another full execution pipeline.</p>
+
+<p>The Prime settlement schedule uses M = n<sub>z</sub> n<sub>r</sub> total Zones and Zone interval t<sub>z</sub>:</p>
+
+<div class="equation">TS<sub>p</sub> = n<sub>z</sub><sup>2</sup> n<sub>r</sub><sup>2</sup> t<sub>z</sub> = M<sup>2</sup>t<sub>z</sub></div>
+
+<p>A transaction that spans distant branches waits for the coincidence path through their common ancestor, so its settlement horizon grows with the scope of the state transition.</p>
+
+<figure>
+  <img src="../images/pow-endgame/06-scaling-model.png" alt="The BlockReduce model combines parallel execution and lower modeled subnetwork delay under a schedule that gives broader coordination a longer horizon." loading="lazy">
+  <figcaption>The BlockReduce model combines parallel execution and lower modeled subnetwork delay under a schedule that gives broader coordination a longer horizon.</figcaption>
+</figure>
+
+<h2>Cross-shard settlement time is the new vector that goes beyond the trilemma</h2>
+
+<p>HLCR carries work down the tree through canonical coincident blocks. Fork choice begins with the selected Prime history. At the Region level, a canonical child chain must contain the Prime-Region coincidences present in that Prime history and exclude coincidences absent from it. The same rule connects each Zone to its canonical Region chain.</p>
+
+<p>Once a Region-coincident block anchors its history, removing the anchored Zone segment requires a competing Region history that also changes the canonical coincidence. A later Prime coincidence binds that Region history to the root. Rewriting the descendant after that point means displacing the relevant work at each inherited scope.</p>
+
+<figure>
+  <img src="../images/pow-endgame/07-security-inherited-over-time.png" alt="A Zone history begins with local work, then becomes constrained by Region-coincident and Prime-coincident work as broader anchors arrive." loading="lazy">
+  <figcaption>A Zone history begins with local work, then becomes constrained by Region-coincident and Prime-coincident work as broader anchors arrive.</figcaption>
+</figure>
+
+<p>The timing follows the frequency of coincidences aimed at a particular branch. If a parent produces a coincidence every &tau;<sub>parent</sub> on average and distributes those events uniformly among q children, the expected wait for one child grows with q:</p>
+
+<div class="equation">E[W<sub>child</sub>] &approx; q&tau;<sub>parent</sub></div>
+
+<p>Local transactions settle on the Zone clock. A cross-Zone transaction waits for a coincidence at the Region or Prime chain shared by both branches, so broader transfers take longer to settle.</p>
+
+<p>This tradeoff of time <em>across</em> Zones dissolves the blockchain trilemma because it introduces a variable that single-state blockchains cannot adjust.</p>
+
+<h2>Comparisons</h2>
+
+<p>Now for the fun part.</p>
+
+<p>What does &ldquo;scaling&rdquo; really mean?</p>
+
+<p>Let&rsquo;s consider HLCR vs. GHOSTDAG since these are the two leading Proof-of-Work scaling designs.</p>
+
+<p>Both systems preserve Proof of Work that a linear chain would discard, then use it in different ways.</p>
+
+<p>GHOSTDAG lets many blocks be created concurrently and orders them into one ledger.</p>
+
+<p>HLCR spreads canonical execution across Zone chains, with Region and Prime coincidences connecting their histories.</p>
+
+<blockquote>
+  <p>Blocks per second measure how fast one ordering domain runs. They do not measure how many independent state shards the network can support. This is where HLCR and GHOSTDAG fundamentally differ.</p>
+</blockquote>
+
+<h3>Partitioning</h3>
+
+<p>Miners in GHOSTDAG take concurrent blocks and turn them into one deterministic order that every full node can follow. This lets the network raise its block rate while preserving work from blocks produced during the same delay window.</p>
+
+<p>A higher block rate improves timing and makes better use of concurrent blocks. Each full node receives and processes the resulting global transaction stream.</p>
+
+<p>HLCR gives each Zone a canonical transaction history and its own state. A miner constructs the Zone-to-Region-to-Prime slice, hashes the combined headers, and tests the result against the nested targets. Coincident blocks connect those chain lanes wherever their histories acquire shared order and inherited work.</p>
+
+<p>Contracts inside a Zone retain ordinary chain semantics because every canonical block advances from one predecessor state. A cross-Zone transition follows the coincidence path through the highest common ancestor, which orders the outgoing origin effect before the incoming destination effect.</p>
+
+<p>Consider a railroad analogy. HLCR lays separate local lines with hierarchy-defined interchanges. GHOSTDAG routes parallel arrivals through one terminal that assigns a shared departure order.</p>
+
+<figure>
+  <img src="../images/pow-endgame/08-hlcr-vs-ghostdag-architecture.png" alt="Matched block progression showing separate state-partition lanes under hierarchical ordering and concurrent blocks inside one replicated state plane under a general blockDAG." loading="lazy">
+  <figcaption>Separate state-partition lanes under hierarchical ordering versus concurrent blocks inside one replicated state plane under a general blockDAG.</figcaption>
+</figure>
+
+<h3>Capacity</h3>
+
+<p>The following figure shows each design as it grows. HLCR adds Zones with their own state and execution lanes. GHOSTDAG increases how often blocks arrive inside one shared ledger.</p>
+
+<p><strong>Going from five to 25 blocks per second does not automatically mean five times as many transactions.</strong> If the network carries the same amount of transaction data each second, it divides that data among more frequent, smaller blocks. Carrying more transactions requires every full node to receive, check, execute, and store more data.</p>
+
+<figure>
+  <img src="../images/pow-endgame/09-hlcr-scaling-lever.png" alt="A scaling-lever comparison where HLCR adds state and execution lanes while GHOSTDAG adds block concurrency inside one shared ordering domain." loading="lazy">
+  <figcaption>HLCR adds state and execution lanes, while GHOSTDAG adds block concurrency inside one shared ordering domain.</figcaption>
+</figure>
+
+<p>For GHOSTDAG, more blocks can occupy the network-delay window. The paper relates the concurrency parameter k to &lambda;D<sub>max</sub>. GHOSTDAG makes higher concurrency useful inside its shared ledger.</p>
+
+<p>HLCR adds state shards. Each new Zone can process another local transaction stream alongside the existing Zones. Activity assigned to that Zone uses its own state and execution lane.</p>
+
+<h3>The bottleneck</h3>
+
+<p>With HLCR, four Zones carry four independent mempools. Each Zone node receives its local transaction set, then follows the Region and Prime chains above it. A GHOSTDAG full node receives the entire ordered stream because the ledger has one shared state.</p>
+
+<figure>
+  <img src="../images/pow-endgame/10-node-burden.png" alt="At four times the aggregate transaction flow, the diagram gives one slice to each of four Zone nodes and all four slices to every shared-ledger full node." loading="lazy">
+  <figcaption>At four times the aggregate transaction flow, each Zone node handles one slice while every shared-ledger full node handles all four.</figcaption>
+</figure>
+
+<p>The same split applies to execution. A hypothetical EVM built on GHOSTDAG could maintain one virtual state from the block order. If that order changes near the tip, a node returns to the last unchanged point and reruns the affected transactions. Busy contracts make more of that work state-dependent. Reordering one swap can change the state seen by every swap behind it.</p>
+
+<p>A straightforward EVM running at the unstable tip can hit a quadratic replay case. If the order changes O(u) times across a window of u blocks and each change replays an O(u)-block suffix, total replay can reach O(u<sup>2</sup>). That term measures rerun state execution after order changes.</p>
+
+<p>The shared-state limit exists even when the order stays fixed. Every full state node executes the same global workload. HLCR divides ordinary execution among linear Zone state machines. Each canonical Zone block advances from one predecessor state, avoiding the DAG-width replay case described above. Cross-Zone transactions follow the coincidence path through Region and Prime.</p>
+
+<p>So the big takeaway is that GHOSTDAG gets more speed from one ordered ledger while HLCR adds state and execution shards.</p>
+
+<p>Two different scaling mechanisms for two different design goals.</p>
+
+<h2>Why Quai is the endgame</h2>
+
+<p>Step back and look at the whole board of where we have gotten in 15+ years since Bitcoin was created.</p>
+
+<p>Every other scaling story ends the same way: make a machine larger or add a Layer-2.</p>
+
+<p>A merged-mined hierarchy is the only shape where the answer to more demand is more machines, where usage isn&rsquo;t a burden, and one braid creates a secure network.</p>
+
+<p>And yes, it is early. Quai only runs on one Zone, so the meme of waiting for global adoption applies. In chess, the endgame is not the literal end of the game.</p>
+
+<p>It is the phase where the structure on the board decides the result, and the structure is now on the board.</p>
+
+<p>Next is to play it out.</p>
+
+<h2>Quai is shipping beyond scalability</h2>
+
+<p>Quai is building a full monetary system around Proof of Work.</p>
+
+<p><a href="https://docs.qu.ai/learn/tokenomics/tokenomics-overview">Qi</a> is a UTXO-based medium of exchange. The emission of Qi follows mining difficulty, which links new supply to the energy cost of producing hashpower. Miners can choose rewards in QUAI or Qi. The protocol supports conversion by burning one asset and minting the other at its conversion rate. This is the basis for Quai Network&rsquo;s energy dollar design.</p>
+
+<p><a href="https://docs.qu.ai/learn/advanced-introduction/soap">SOAP</a> lets SHA-256d, Scrypt, and KAWPOW miners submit AuxPoW workshares that commit to Quai. When qualifying parent-chain work earns rewards from Bitcoin Cash, Litecoin and Dogecoin, or Ravencoin, SOAP routes that value into QUAI.</p>
+
+<p>That flow has put Quai into the top 10 for chain revenue. On August 8, 2026, <a href="https://defillama.com/revenue/chains">DeFiLlama&rsquo;s 30-day chain-revenue table</a> ranked Quai ninth, with $542,743 attributed to SOAP. The category measures parent-chain block rewards and fees routed into QUAI buybacks and burns.</p>
+
+<h2>Fin</h2>
+
+<p>If you&rsquo;ve made it this far, thank you. Drop a comment and I will tip you some $QUAI with <a href="https://kipper.money">@kippermoney</a>.</p>
+
+<p>I hope you recognize that cults cannot outrun physics and that crypto isn&rsquo;t going to win by building a faster bottleneck.</p>
+
+<h2>Sources</h2>
+
+<ul class="sources">
+  <li>Georghiades et al., <a href="https://doi.org/10.1109/BLOCKCHAIN55522.2022.00072"><em>Scalable Multi-Chain Coordination via the Hierarchical Longest Chain Rule</em></a>, IEEE Blockchain 2022. <a href="https://arxiv.org/abs/2112.11072">Open manuscript</a>.</li>
+  <li>Georghiades et al., <a href="https://arxiv.org/abs/1811.00125"><em>BlockReduce: Scaling Blockchain to Human Commerce</em></a>, public preprint.</li>
+  <li>Zindros et al., <a href="https://eprint.iacr.org/2024/200"><em>A Better Proof-of-Work Fork Choice Rule</em></a>, IACR ePrint 2024/200, revised version 2.</li>
+  <li>Wang and Wang, <a href="https://www.usenix.org/conference/nsdi19/presentation/wang-jiaping"><em>Monoxide: Scale Out Blockchains with Asynchronous Consensus Zones</em></a>, USENIX NSDI 2019.</li>
+  <li>Che, Li, and Wang, <a href="https://doi.org/10.14722/ndss.2025.230028"><em>Manifoldchain: Maximizing Blockchain Throughput via Bandwidth-Clustered Sharding</em></a>, NDSS 2025.</li>
+  <li>Bagaria et al., <a href="https://doi.org/10.1145/3319535.3363213"><em>Prism: Deconstructing the Blockchain to Approach Physical Limits</em></a>, ACM CCS 2019.</li>
+  <li>Yu et al., <a href="https://doi.org/10.1109/SP40000.2020.00008"><em>OHIE: Blockchain Scaling Made Simple</em></a>, IEEE Symposium on Security and Privacy 2020. <a href="https://arxiv.org/abs/1811.12628">Open manuscript</a>.</li>
+  <li>Li et al., <a href="https://www.usenix.org/conference/atc20/presentation/li-chenxing"><em>Scaling Nakamoto Consensus to Thousands of Transactions per Second</em></a>, USENIX ATC 2020.</li>
+  <li>Sompolinsky et al., <a href="https://doi.org/10.1145/3479722.3480990"><em>PHANTOM GHOSTDAG</em></a>, ACM AFT 2021.</li>
+  <li>Che, Li, and Wang, <a href="https://arxiv.org/abs/2606.23405"><em>OptChain: Achieving Optimal Throughput of Permissionless Blockchains</em></a>, public preprint, June 2026.</li>
+  <li>Kaspa, <a href="https://kaspa.org/lore/"><em>Lore</em></a>. Official description of the live ten-block-per-second GHOSTDAG network and November 2021 mainnet launch.</li>
+  <li>Quai Network, <a href="https://docs.qu.ai/build/networks"><em>Networks</em></a>. Official mainnet documentation.</li>
+</ul>
+
+<hr>
+
+<p class="colophon">The diagrams and mathematics were generated and validated with the help of Kimi K3, OpenAI GPT-5.6, and Anthropic Fable 5. The writing is my own.</p>
+
+</div>
+
+<div class="back-link">
+  <a href="../index.html#writing">&larr; Back to homepage</a>
+</div>
+
+</div>
+
+<div class="bottom-scroll">
+  <div class="scroll-arrow scroll-arrow-l">&#x25C0;</div>
+  <div class="scroll-track"><div class="scroll-thumb"></div></div>
+  <div class="scroll-arrow">&#x25B6;</div>
+  <div class="size-box"></div>
+</div>
+
+</div>
+</div>
+
+</body>
+</html>

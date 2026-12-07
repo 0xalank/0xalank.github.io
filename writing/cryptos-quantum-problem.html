@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crypto's Quantum Problem Isn't What You Think It Is — Alan Orwick</title>
+<meta name="description" content="The real quantum bomb in crypto has nothing to do with stealing Satoshi's Bitcoin. Quantum computing breaks Proof-of-Stake consensus.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+
+body {
+  margin: 0; padding: 0;
+  font-family: Geneva, 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 13px; line-height: 1.6; color: #000; background: #2c3a1e;
+  -webkit-font-smoothing: none;
+}
+
+.desktop {
+  min-height: 100vh; padding: 24px 20px 40px;
+  background:
+    url("data:image/svg+xml,%3Csvg width='4' height='4' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='4' height='4' fill='%23313f23'/%3E%3Crect x='0' y='0' width='2' height='2' fill='%232d3a1f' opacity='0.5'/%3E%3Crect x='2' y='2' width='2' height='2' fill='%232d3a1f' opacity='0.5'/%3E%3C/svg%3E"),
+    linear-gradient(170deg, #2e3e1e 0%, #2c3a1e 50%, #263218 100%);
+  position: relative; cursor: crosshair;
+}
+
+.desktop::before {
+  content: ''; position: fixed; inset: 0; opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px; pointer-events: none;
+}
+
+.window { max-width: 760px; margin: 0 auto; background: #fff; border: 2px solid #000; box-shadow: 4px 4px 0 rgba(0,0,0,0.4); cursor: default; }
+.window a { cursor: pointer; }
+
+.titlebar { background: #fff; border-bottom: 2px solid #000; padding: 3px 8px 3px 6px; display: flex; align-items: center; height: 20px; position: relative; }
+.titlebar::before { content: ''; position: absolute; left: 28px; right: 8px; top: 3px; bottom: 3px; background: repeating-linear-gradient(0deg, #000 0px, #000 1px, #fff 1px, #fff 3px); }
+
+.close-box { width: 13px; height: 13px; border: 1px solid #000; background: #fff; flex-shrink: 0; position: relative; z-index: 1; cursor: default; }
+.close-box:hover::before { content: ''; border-top: 1.5px solid #000; transform: rotate(45deg); position: absolute; top: 5px; left: 1px; width: 10px; height: 0; }
+.close-box:hover::after { content: ''; border-top: 1.5px solid #000; transform: rotate(-45deg); position: absolute; top: 5px; left: 1px; width: 10px; height: 0; }
+.close-box:active { background: #000; }
+.close-box:active:hover::before, .close-box:active:hover::after { border-color: #fff; }
+
+.title-text { position: relative; z-index: 1; background: #fff; padding: 0 8px; margin: 0 auto; font-size: 12px; font-weight: bold; white-space: nowrap; letter-spacing: 0.02em; }
+
+.menubar { background: #fff; border-bottom: 1px solid #000; padding: 2px 10px; display: flex; gap: 16px; font-size: 12px; font-family: Geneva, 'Helvetica Neue', Helvetica, sans-serif; -webkit-font-smoothing: none; }
+.menubar a { color: #000; text-decoration: none; padding: 1px 4px; }
+.menubar a:hover { background: #000; color: #fff; }
+
+.content { padding: 20px 28px 28px; background: #fff; font-family: 'EB Garamond', Georgia, serif; font-size: 15px; line-height: 1.6; -webkit-font-smoothing: auto; }
+
+a { color: #000; text-decoration: underline; }
+a:hover { background: #000; color: #fff; text-decoration: none; }
+
+.article-header { margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid #000; }
+.article-header h1 { font-family: 'EB Garamond', Georgia, 'Times New Roman', serif; font-size: 30px; font-weight: 500; color: #000; margin: 0 0 6px 0; line-height: 1.2; }
+.article-meta { font-size: 14.5px; color: #555; }
+
+.article-cover { margin: 0 0 22px 0; }
+.article-cover img { display: block; width: 100%; height: auto; border: 1.5px solid #000; }
+
+.article-body { font-family: 'EB Garamond', Georgia, serif; font-size: 17px; line-height: 1.75; color: #111; }
+.article-body p { margin: 0 0 16px 0; }
+.article-body h2 { font-family: 'EB Garamond', Georgia, serif; font-size: 22px; font-weight: 600; color: #000; margin: 30px 0 12px 0; padding-bottom: 4px; border-bottom: 1px solid #000; }
+.article-body ul { margin: 0 0 16px 0; padding-left: 24px; font-size: 17px; }
+.article-body li { margin-bottom: 8px; line-height: 1.7; }
+.article-body strong { color: #000; }
+.article-body code { font-family: Monaco, 'Courier New', monospace; font-size: 14px; background: #f0f0f0; padding: 1px 4px; border: 1px solid #ccc; }
+
+.article-body figure { margin: 24px 0; }
+.article-body figure img { display: block; width: 100%; height: auto; border: 1.5px solid #000; }
+.article-body figcaption { margin-top: 8px; font-size: 14.5px; line-height: 1.5; font-style: italic; color: #555; }
+
+.back-link { display: inline-block; margin-top: 20px; padding-top: 12px; border-top: 2px solid #000; font-size: 14px; }
+
+.bottom-scroll { background: #fff; border-top: 1px solid #000; height: 16px; display: flex; align-items: center; }
+.scroll-track { flex: 1; height: 100%; background: repeating-linear-gradient(45deg, #fff 0px, #fff 1px, #bbb 1px, #bbb 2px); border-left: 1px solid #000; border-right: 1px solid #000; position: relative; }
+.scroll-thumb { position: absolute; left: 10px; top: 1px; bottom: 1px; width: 60px; background: #fff; border: 1px solid #000; }
+.scroll-arrow { width: 16px; height: 100%; border-left: 1px solid #000; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 8px; color: #000; cursor: default; }
+.scroll-arrow-l { border-right: 1px solid #000; border-left: none; }
+.size-box { width: 16px; height: 16px; border-left: 1px solid #000; background: linear-gradient(135deg, transparent 60%, #000 60%, #000 65%, transparent 65%, transparent 72%, #000 72%, #000 77%, transparent 77%, transparent 84%, #000 84%, #000 89%, transparent 89%); }
+
+@media (max-width: 700px) { .desktop { padding: 12px 8px; } .content { padding: 14px 16px 20px; } .article-header h1 { font-size: 24px; } }
+@media (max-width: 480px) { .desktop { padding: 0; } .window { border-width: 1px; box-shadow: none; } .content { padding: 10px 12px 16px; } }
+</style>
+</head>
+<body>
+
+<div class="desktop">
+<div class="window">
+
+<div class="titlebar">
+  <a href="../index.html" style="text-decoration:none"><div class="close-box"></div></a>
+  <span class="title-text">Crypto&rsquo;s Quantum Problem Isn&rsquo;t What You Think It Is</span>
+</div>
+
+<div class="menubar">
+  <a href="../index.html">Home</a>
+  <a href="../index.html#writing">All Writing</a>
+</div>
+
+<div class="content">
+
+<div class="article-header">
+  <h1>Crypto&rsquo;s Quantum Problem Isn&rsquo;t What You Think It Is</h1>
+  <div class="article-meta">The real quantum bomb in crypto has nothing to do with stealing Satoshi&rsquo;s Bitcoin &middot; Alan Orwick &middot; December 2026</div>
+</div>
+
+<figure class="article-cover">
+  <img src="../images/cryptos-quantum-problem/cover.jpg" alt="Crypto's Quantum Problem Isn't What You Think It Is">
+</figure>
+
+<div class="article-body">
+
+<p>I&rsquo;ll let you in on a dirty little secret about the quantum threat.</p>
+
+<p>Every time a new quantum or AI paper drops, crypto bros spend 48 hours LARPing as quantum physicists and panic-selling over Satoshi&rsquo;s coins, right up until actual cryptographers confirm ECDSA isn&rsquo;t broken (as <a href="https://cirg.org/statements/1/">CIRG did</a> with Anthropic&rsquo;s lattice research) and everyone apes right back in higher.</p>
+
+<p>And it just so happens everyone is worried about the wrong thing.</p>
+
+<p><strong>TLDR: Quantum computing BREAKS Proof-of-Stake consensus.</strong></p>
+
+<p>What?! How could this be?!</p>
+
+<p>Every single major PoS mainnet live today runs consensus itself on elliptic-curve math that quantum computers break. Staying secure requires a <strong>Merge-level overhaul</strong> of live consensus across every one of those networks: years of careful client rewrites, testnets, and high-stakes validator coordination, all while forcing PoS to trade away the exact simplicity and home-validator guarantees it was sold on.</p>
+
+<p>Proof-of-Work chains don&rsquo;t have to touch consensus at all. Because hashing runs consensus, PoW only faces a signature and address migration.</p>
+
+<p>The good news is there is a much cleaner path forward, it&rsquo;s just not on Proof of Stake.</p>
+
+<p>For context, I&rsquo;m not shooting from the hip on this. I&rsquo;ve spent a decade designing Layer-1 protocols alongside University of Texas ECE PhD <a href="https://x.com/mechanikalk">@mechanikalk</a> on a <a href="https://qu.ai/team">team</a> advised by Stephen Wolfram, with peer-reviewed research accepted at Advances in Financial Technologies 2026 at the London School of Economics.</p>
+
+<p>So I took the time to compile the post-quantum schemes, run the benchmarks on real hardware, and simulate the whole thing end to end.</p>
+
+<p>The result surprised even me: Ethereum&rsquo;s own post-quantum prover actually works cleaner on a completely different consensus design than it does on Ethereum.</p>
+
+<h2>Why the &ldquo;20 years away&rdquo; cope is dead</h2>
+
+<p>For a decade, crypto&rsquo;s favorite way to ignore quantum computing was repeating one comforting number: breaking crypto&rsquo;s standard wallet curve (secp256k1) takes 20 million qubits, so we&rsquo;re good until 2045.</p>
+
+<p>But over the last eighteen months, two hardware papers reduced the safety cushion by two orders of magnitude.</p>
+
+<p>In March 2026, researchers from Google Quantum AI, Stanford, and the Ethereum Foundation published a <a href="https://quantumai.google/static/site-assets/downloads/cryptocurrency-whitepaper.pdf">57-page study</a> showing Shor&rsquo;s algorithm breaks 256-bit elliptic curves with fewer than 1,200 to 1,450 logical qubits, or under 500,000 superconducting physical qubits finishing an attack in minutes. Six months later, IonQ compiled a full-stack trapped-ion blueprint that cracks a secp256k1 private key in under 26 days with just 19,397 physical qubits.</p>
+
+<figure>
+  <img src="../images/cryptos-quantum-problem/qubit-estimate-collapse.png" alt="The quantum safety margin collapsed. Physical qubit estimates fell 460x." loading="lazy">
+  <figcaption>Figure 1: Published physical qubit estimates to break secp256k1 fell roughly 460x between 2023 surface-code baselines and 2026 hardware compilations.</figcaption>
+</figure>
+
+<p>No quantum computer is draining wallets today; real hardware still sits at dozens of logical qubits, nowhere near 1,200+.</p>
+
+<p>The reason the biggest players in finance and crypto are suddenly sprinting is simple engineering reality: replacing core cryptography on a live network securing tens of billions of dollars is a Merge-level effort. Across multi-client rewrites, testnets, hardware wallets, custodians, and careful validator transitions, pulling that off without bricking finality takes three to five years if everything goes right.</p>
+
+<p>That is why BlackRock added quantum risk warnings to IBIT&rsquo;s prospectus, Coinbase spun up a quantum advisory board with Stanford and Ethereum Foundation cryptographers, Google set an internal 2029 migration deadline, and Ethereum&rsquo;s own researchers are targeting <a href="https://pq.ethereum.org/">December 2028 to 2029</a>.</p>
+
+<p>And even if quantum hardware slips a few years, AI-assisted cryptanalysis is already moving faster than anyone planned for.</p>
+
+<h2>Signatures vs. consensus: why PoW survives what breaks PoS</h2>
+
+<p>Every blockchain has two separate jobs: proving you own a coin (signatures) and deciding which chain of blocks is real (consensus).</p>
+
+<p>Quantum computers affect those two jobs very differently. Shor&rsquo;s algorithm breaks every elliptic-curve signature in crypto today (ECDSA, Schnorr, Ed25519, sr25519, and BLS12-381). Against one-way hashing (SHA-256, KawPoW, Scrypt), Grover&rsquo;s algorithm hits brutal error-correction and sequential-depth walls; even Google Quantum AI&rsquo;s March 2026 paper concluded quantum PoW mining makes almost no practical sense, and any speedup gets swallowed by difficulty adjustment.</p>
+
+<p>On a Proof-of-Work chain, those two layers stay strictly separated. If ECDSA breaks on an unmigrated address, an attacker can rob that user, yet it gives them ZERO consensus power. The chain just keeps running.</p>
+
+<p>Proof of Stake collapsed those two layers into one.</p>
+
+<p><strong>On a PoS chain, a signature doesn&rsquo;t just move coins; a signature IS the consensus weight.</strong></p>
+
+<p>And unlike a careful PoW user who keeps their public key hidden behind an address hash until the moment they spend, a PoS validator has to publish its consensus public key straight on-chain from day one so nodes can count votes. Every validator key sits out in plain sight 24/7.</p>
+
+<p>Look across every major PoS network in late 2026:</p>
+
+<figure>
+  <img src="../images/cryptos-quantum-problem/pos-quantum-landscape.png" alt="Every major PoS chain is exposed to Shor today. No large staking network runs PQ consensus." loading="lazy">
+  <figcaption>Figure 2: Production consensus and randomness dependencies across major Proof-of-Stake networks in late 2026.</figcaption>
+</figure>
+
+<p>Even Algorand, which started flexing &ldquo;quantum-resistant&rdquo; branding back in 2022, still runs live block voting and VRF leader election on elliptic curves four years later.</p>
+
+<p>The only reason the rest of this breakdown focuses mostly on Ethereum is because Ethereum&rsquo;s core devs are at least honest enough to confront the problem in public and publish real specs for it. Literally every other major Proof-of-Stake chain doesn&rsquo;t even have a serious answer on the drawing board yet, and even Ethereum&rsquo;s researchers still haven&rsquo;t found a clean way out, because swapping PoS consensus signatures runs straight into an elephant-shaped brick wall.</p>
+
+<h2>Why Proof of Stake breaks without vote compression</h2>
+
+<p>If you want to understand why making Proof of Stake post-quantum is so much harder than a signature swap, look at the one piece of math that made Ethereum staking possible in the first place.</p>
+
+<p>Even after the 2025 Pectra upgrade (<a href="https://eips.ethereum.org/EIPS/eip-7251">EIP-7251</a>) bumped max validator balances from 32 ETH to 2,048 ETH to shrink validator bloat, Ethereum still runs roughly 850,000 active validators holding over 43.7 million staked ETH. Split across 32 slots per epoch, about 26,500 validators have to sign and broadcast attestations every 12 seconds.</p>
+
+<p>Normally, packing 26,500 validator signatures into every 12-second block would blow up the chain. Ethereum got away with it thanks to BLS12-381 signature compression.</p>
+
+<p>BLS12-381 has a rare math shortcut: anyone can combine thousands of separate validator signatures on the same vote into a single 96-byte signature in microseconds, no ZK proofs required. Under Ethereum&rsquo;s current rules (EIP-7549), eight committee aggregates pack an entire slot&rsquo;s ~26,500 votes into 768 bytes. Less than one kilobyte. (Solana loved that shortcut so much its <a href="https://solana.com/upgrades/alpenglow">Alpenglow upgrade</a> literally migrates <em>into</em> BLS vote certificates.)</p>
+
+<p>Shor&rsquo;s algorithm breaks BLS12-381 completely (which also happens to be the curve securing Ethereum&rsquo;s KZG L2 blobs, though that is a whole separate fire). And post-quantum cryptography has no drop-in way to compress signatures like that.</p>
+
+<p>None of <a href="https://csrc.nist.gov/Projects/Post-Quantum-Cryptography/Post-Quantum-Cryptography-Standardization">NIST&rsquo;s post-quantum standards</a> let you add thousands of signatures into 96 bytes. Standardized ML-DSA-44 takes 2,420 bytes per signature. Draft Falcon (FN-DSA-512) takes 666 bytes. Stateless hash-based SLH-DSA-128s takes 7,856 bytes. Stateful hash trees like XMSS sit around 2.5 to 3.2 kilobytes.</p>
+
+<p>Now scale that across 26,500 validator votes every 12 seconds (without ZK proofs):</p>
+
+<ul>
+  <li><strong>Today&rsquo;s beacon block (BLS12-381 aggregates):</strong> 768 bytes per slot (folded down from 2.54 MB of raw subnet votes).</li>
+  <li><strong>Draft Falcon (FN-DSA-512, unaggregated):</strong> 17.6 MB per slot.</li>
+  <li><strong>Standardized ML-DSA-44 (unaggregated):</strong> 64.1 MB per slot (25x more raw signature data, and <strong>83,500x larger</strong> than today&rsquo;s 768-byte beacon block field).</li>
+  <li><strong>Stateless hash-based SLH-DSA-128s (unaggregated):</strong> 208.2 MB per slot.</li>
+</ul>
+
+<p><strong>Without BLS signature compression, every beacon block would need 64 megabytes of raw vote signatures every twelve seconds just to verify consensus, before even a single transaction enters the block.</strong></p>
+
+<p>Push for single-slot finality across all 850,000 validators without aggregation, and raw ML-DSA-44 demands over 2 gigabytes of vote signatures per block. Obviously no decentralized P2P network can ship that. Which is the whole point: once Shor kills BLS signature compression, naive post-quantum Proof of Stake is dead on arrival, and the only question left is how much work it takes to compress those votes, and who has to do it.</p>
+
+<figure>
+  <img src="../images/cryptos-quantum-problem/pos-aggregation-cliff.png" alt="Without BLS compression, block votes jump 83,500x. Every escape forces a structural tradeoff." loading="lazy">
+  <figcaption>Figure 3: Losing BLS12-381 signature compression multiplies raw signature traffic 25x and blows up unaggregated beacon block vote data 83,500x, leaving PoS with two awkward exits.</figcaption>
+</figure>
+
+<p>So how does Proof of Stake plan to escape that compression wall? There are only two exits, and both force uncomfortable tradeoffs on what PoS promised you.</p>
+
+<p><strong>Exit 1: Cap the validator set at ~100 servers.</strong> I know someone from Cosmos is already typing &ldquo;actually <a href="https://github.com/cometbft/cometbft/releases/tag/v0.40.0">CometBFT v0.40</a> shipped ML-DSA-65!&rdquo; Yes, and it works strictly because Tendermint BFT caps validator committees near 100 fiber-connected datacenter servers (~330 KB of raw signatures per commit). If your definition of neutral global money is 100 institutional servers rubber-stamping blocks, you could have saved yourself a token and deployed Postgres.</p>
+
+<p><strong>Exit 2: Put a hash-grinding STARK prover inside vote counting.</strong> To keep a big validator set without BLS compression, Ethereum&rsquo;s post-quantum team built leanXMSS (hash-based validator signatures) plus <a href="https://github.com/leanEthereum/leanVM">leanVM</a>, a minimalist Keccak-256 zkVM currently undergoing formal verification in Lean 4 (matching the Rust code to the formal spec is still in progress).</p>
+
+<p>To be fair, leanVM is impressive engineering: an M4 Max laptop proved 1,400 signatures in 0.7 seconds using 4.7 GiB of RAM and verified the proof in 5.4 milliseconds.</p>
+
+<p>But pause and appreciate the irony in how it works, though. In the Ethereum Foundation&rsquo;s <a href="https://blog.ethereum.org/2026/11/24/pqai-1">PQAI #1 post</a> (<em>&ldquo;One hash to rule them all&rdquo;</em>), researchers rejected newer algebraic ZK hashes like Poseidon over cryptanalysis concerns and standardized around battle-tested Keccak-256, coming full circle to the one-way hash foundation Proof of Work never left.</p>
+
+<p>Even funnier: leanVM literally runs a <strong>Keccak nonce-grinding loop</strong> inside the prover, trying nonces until a hash lands enough leading zero bits. Proof of Stake spent a decade mocking hash-grinding, only to put a literal nonce-search loop inside its own vote counter.</p>
+
+<p>The raw hashing itself doesn&rsquo;t require an ASIC farm, and a validator can broadcast one signed vote so multiple aggregators prove it in parallel while big stakers run provers to get their own votes counted.</p>
+
+<p>The real bottleneck is <strong>timing under stress.</strong></p>
+
+<p>In draft EIP-8292&rsquo;s 1,000-vote tests, proving took <strong>2.6 seconds on 16 cores versus 11 seconds on 2 cores.</strong> Faster hardware can wait longer for late votes and still beat the slot deadline. A vote can be valid, cheap to verify, and still arrive too late to count.</p>
+
+<p>Ethereum&rsquo;s own November 2026 simulations showed existing GossipSub struggling to deliver vote aggregates inside six-second windows, while aggregator rewards remain unresolved. When a major operator drops offline or heads split late in a slot, the open question is whether home validators still get counted on time and whether a solo proposer can still build a block on its own (plus a bug in a shared verifier library could let nodes accept fake participation).</p>
+
+<h2>Four more ways Proof of Stake consensus breaks</h2>
+
+<p>Even if you ignore datacenter committees and STARK provers, tying consensus to cryptographic keys leaves four structural failure modes.</p>
+
+<p><strong>1. Slashing flips into a free attack.</strong> Slashing code only checks whether two conflicting votes verify under a validator&rsquo;s key, not who signed them. If BLS12-381 falls to Shor, or a post-quantum cipher falls to classical or AI cryptanalysis, an attacker holding ZERO ETH can forge double-votes in honest validators&rsquo; names, burning the victims&rsquo; stake while risking NOTHING (or at two-thirds stake, finalizing conflicting histories outright). Post-quantum math breaks too: in July 2026, researchers using Claude Mythos Preview broke NIST Round 3 lattice candidate HAWK, and <a href="https://cirg.org/statements/1/">CIRG Statement #1</a> already covers quantum attacks on structured lattices.</p>
+
+<p><strong>2. Stateful hash keys break real staking ops and DVT.</strong> That lattice risk pushed Ethereum toward hash-based validator keys (leanXMSS). Picking Keccak-256 solves the hash primitive, not the consensus plumbing: fast hash keys are stateful, so a validator signs from a finite tree of one-time leaves and must NEVER reuse an index. One failover or backup-restore bug doesn&rsquo;t just slash you; it leaks your private key. Worse, it hits Distributed Validator Technology (DVT): unlike BLS keys, splitting a stateful hash tree across independent operators forces heavy multi-party computation every slot or fragile state sync where one desynced node compromises the key. (Stateless SLH-DSA-128s skips state tracking only at 7,856 bytes and 790 ms per vote.)</p>
+
+<p><strong>3. Collective migration traps and broken randomness.</strong> On PoW, dormant coins have zero hashpower and everyone migrates at their own pace. On PoS, staked coins <em>are</em> the two-thirds finality quorum. Switch off BLS too early and operators who fumble their new stateful setups stall finality; wait too long and unmigrated keys stay live attack surface (even at Ethereum&rsquo;s proposed cap of eight key registrations per block, a full-speed million-validator migration takes ~17 days of completely full blocks). PoS also loses its elliptic-curve randomness, while hash-chain fixes like <a href="https://eips.ethereum.org/EIPS/eip-8321">draft EIP-8321</a> bring back statefulness and last-revealer bias.</p>
+
+<p><strong>4. Free fake histories forever.</strong> Signing a PoS block burns zero energy, so syncing nodes already rely on social checkpoints (&ldquo;weak subjectivity&rdquo;) against retired keys. Once quantum computers can solve historical validator keys offline with no time limit, anyone can forge valid alternate histories from any past epoch for free, locking in foundation checkpoints and centralized RPCs forever.</p>
+
+<figure>
+  <img src="../images/cryptos-quantum-problem/consensus-design-matrix.png" alt="Post-quantum PoS still trades away core guarantees. Only work-based consensus clears all four." loading="lazy">
+  <figcaption>Figure 4: Scoring consensus designs across Shor-safe consensus, permissionless participation, stateless and slash-safe operations, and objective chain selection without prover bottlenecks.</figcaption>
+</figure>
+
+<h2>What happens to your bags</h2>
+
+<p>Here is how Proof of Work vs. Proof of Stake fares across every quantum and AI scenario:</p>
+
+<ul>
+  <li><strong>Elliptic curves stay safe through 2030+:</strong> Everybody gets breathing room to migrate addresses, while every major PoS chain still has to execute a multi-year, Merge-level consensus overhaul on live value without dropping finality.</li>
+  <li><strong>AI or quantum finds a &ldquo;slow&rdquo; ECDSA/BLS break (days per key):</strong> Proof-of-Work wallets can still safely migrate (a transaction only exposes its public key in the mempool for seconds to minutes, and old coins don&rsquo;t affect consensus). Exposed PoS validator keys sitting on-chain from day one become sitting ducks for offline recovery and forced slashing.</li>
+  <li><strong>Fast ECDSA/BLS break (minutes or instant):</strong> PoW chains ship commit-reveal or PQ spend scripts to protect user wallets while mining and fork choice keep running uninterrupted. Unmigrated PoS chains face immediate validator impersonation, zero-stake slashing cascades, and emergency social intervention.</li>
+  <li><strong>A post-quantum lattice standard breaks classically (the HAWK scenario):</strong> PoW chains swap wallet algorithms via an algorithm registry with zero consensus disruption. Any PoS chain running that lattice for validator consensus has to emergency-fork finality itself.</li>
+  <li><strong>One-way hashing breaks globally (basically P=NP):</strong> Every blockchain on earth, every bank, and the entire internet are nuked simultaneously. Time to buy Wolf Brand Chili and stop checking your portfolio.</li>
+</ul>
+
+<h2>Wait, can Proof of Work actually scale huge PQ signatures?</h2>
+
+<p>Now for the obvious pushback: okay, PoW keeps consensus out of Shor&rsquo;s blast radius, that&rsquo;s great. User wallets still need post-quantum signatures that are 35 to 60 times bigger than ECDSA. Doesn&rsquo;t pushing 3.7-kilobyte signatures through a PoW chain crush throughput back into the stone age?</p>
+
+<p>On Bitcoin&rsquo;s single ten-minute chain (~5 to 7 TPS), yes, it gets ugly fast.</p>
+
+<p>So I tested what happens on Quai Network&rsquo;s five-second sharded Proof-of-Work chain across Rust, pure Go, Ethereum&rsquo;s own leanVM, and a 20,000-block simulator. Instead of one narrow ten-minute lane, Quai runs parallel five-second Proof-of-Work zones using <a href="https://arxiv.org/abs/2303.04305">Proof-of-Entropy-Minima (PoEM)</a>, scoring every block by the exact rarity of its hash so nodes converge immediately with zero validator voting rounds.</p>
+
+<p>Benchmarking twelve post-quantum schemes head-to-head immediately killed the myth that post-quantum signatures melt node CPUs:</p>
+
+<figure>
+  <img src="../images/cryptos-quantum-problem/pq-signature-benchmarks.png" alt="On Quai's PoEM architecture, PQ signatures don't melt CPUs. Zero block space goes to votes, and STARKs hit 200-500+ TPS per zone." loading="lazy">
+  <figcaption>Figure 5: Post-quantum signature and leanVM STARK benchmarks mapped onto a 1 MB / 5-second Quai PoEM Zone (where PoEM resolves fork choice via exact hash rarity with zero consensus vote bytes, multiplying throughput across parallel shards).</figcaption>
+</figure>
+
+<p>NIST&rsquo;s ML-DSA-44 verified in 73.8 microseconds in Rust and 76.1 microseconds in pure Go (2.3x <em>faster</em> than pure-Go secp256k1, and Go 1.27 ships <code>crypto/mldsa</code> right in the standard library). But raw ML-DSA-44 is pure bandwidth weight: at 3,732 bytes per transaction, a 1 MB / 5s zone caps out at 52.1 TPS. Tiny schemes like SQIsign-L1 (283 bytes) look great on paper, but hit a 5-millisecond CPU wall that drags throughput down to 44.4 TPS.</p>
+
+<p>To break both walls at once, I compiled Ethereum&rsquo;s own leanVM and swept batch sizes from 2 to 1,000 signatures. A single Keccak-256 STARK beats raw ML-DSA-44 on wire size at just 55 transactions per block. At 1,000 transactions, it shrinks the entire batch to 200.3 KiB (18.2x smaller than raw ML-DSA-44), verifies in 11.5 milliseconds, and runs strictly on Keccak-256 hash security with zero lattice assumptions.</p>
+
+<p>And notice why one-time hash leaves work cleanly at the transaction layer after causing headaches for PoS validators: fresh UTXO spends only sign once by design, while multi-spend accounts that want zero state tracking can still use stateless ML-DSA-44 directly (~52 to 79 TPS per zone). More importantly, an optional wallet batch format never puts chain finality or DVT validator clusters at risk if a user botches a backup.</p>
+
+<h2>Ethereum built a better upgrade for PoW than for PoS</h2>
+
+<p>This is the part I found hilarious when the 20,000-block PoEM simulator finished running at 200 TPS per five-second zone (1,000 post-quantum transactions per block).</p>
+
+<figure>
+  <img src="../images/cryptos-quantum-problem/poem-pq-stale-rates.png" alt="Async proving cuts modeled stale rate to 6.59%. No validator keys. No external prover market." loading="lazy">
+  <figcaption>Figure 6: Benchmarked leanVM and signature measurements fed into a 20,000-block Monte Carlo PoEM simulator at 200 TPS per five-second zone block (modeling precomputed bundles alongside 343 ms gossip propagation and 69 ms verification).</figcaption>
+</figure>
+
+<p>If you run leanVM proving synchronously after picking transactions (2.10 seconds), fast PoW chokes at a 31.66% modeled stale rate (nearly a third of blocks wasted on outdated chain tips, wrecking throughput). Ship raw ML-DSA-44 (17.29%) or raw SQIsign-L1 (17.30%) and you choke gossip or CPUs.</p>
+
+<p>But continuous Proof-of-Work mining has an architectural cheat code fixed PoS slot clocks never get: <strong>Native Asynchronous PoW Template Proving.</strong></p>
+
+<p>Picture the difference. On Proof of Stake, a 12-second stopwatch ticks down: thousands of validators have to vote first, and external provers have to scramble to compress those votes before the buzzer, like packing a parachute after jumping out of the plane.</p>
+
+<p>On Proof of Work, mining pools already run like a 24/7 factory floor and keep 100% of fees plus block rewards, so they never need an external prover market or charity relays. The split-second a new block validates (~69 ms), GPUs and ASICs keep spinning at 100% duty cycle on a lightweight template. Off to the side, one spare CPU thread quietly shrink-wraps 250-transaction batches into ~186 KiB Keccak-256 leanVM proofs (~0.53 seconds on a standard CPU, roughly a hundredth of a cent in electricity) and slides them onto the live block template <em>before</em> anyone finds a winning hash.</p>
+
+<p>So the instant a winning hash hits, the precomputed STARK bundles are already sitting in the box ready to ship. That adds zero additional proving time after finding the nonce (leaving only the modeled 343 ms for 851 KiB gossip propagation and 69 ms for verification). Block size drops 4.4x to 851 KiB compared to raw ML-DSA-44, and the modeled PoEM stale rate drops to 6.59% (4.20% at 100 TPS; 3.13% at 50 TPS).</p>
+
+<p>Pools fit 4x to 18x more post-quantum transactions into the same wire budget, zero STARK proofs ever clog P2P mempool gossip, and solo mining stays 100% permissionless because STARKs in PoW carry ZERO consensus weight. A solo miner with no prover still mines valid raw post-quantum blocks, while horizontal Zone sharding scales that 200 to 500 PQ TPS across every parallel shard.</p>
+
+<p>That same verifier-soundness bar applies to Quai wherever a STARK replaces raw transaction signatures, and the blast radius isn&rsquo;t even comparable: on STARK-based PoS, a verifier bug can forge consensus participation itself; on PoW, transaction proofs carry zero consensus weight, so miners and nodes fall straight back to raw post-quantum signatures without stopping the chain.</p>
+
+<h2>The bottom line</h2>
+
+<p>Everyone is obsessed with whether quantum computers will steal Satoshi&rsquo;s Bitcoin.</p>
+
+<p><strong>The real quantum crisis in crypto is Proof of Stake: break elliptic curves, and you break the vote compression it relies on to stay decentralized.</strong></p>
+
+<p>Signature schemes will keep breaking and getting replaced over the next twenty years. When signatures only control user addresses, you migrate them and move on. When signatures <em>are</em> consensus, every cryptographic crack forces another Merge-scale overhaul on the foundation of the chain itself.</p>
+
+<p>When the rest of the industry abandoned Proof of Work for Proof of Stake a few years ago, keeping Quai on Proof of Work felt like swimming upstream while everyone criticized us for sticking with mining. Looking at the 2026 quantum and AI cryptanalysis math, that bet is aging remarkably well.</p>
+
+<p>Proof of Work kept consensus out of public-key math from day one.</p>
+
+<p>And ironically, the post-quantum prover Ethereum built to save Proof of Stake ends up fitting Quai Network with Proof of Work even better.</p>
+
+</div>
+
+<div class="back-link">
+  <a href="../index.html#writing">&larr; Back to homepage</a>
+</div>
+
+</div>
+
+<div class="bottom-scroll">
+  <div class="scroll-arrow scroll-arrow-l">&#x25C0;</div>
+  <div class="scroll-track"><div class="scroll-thumb"></div></div>
+  <div class="scroll-arrow">&#x25B6;</div>
+  <div class="size-box"></div>
+</div>
+
+</div>
+</div>
+
+</body>
+</html>
