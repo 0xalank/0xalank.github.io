@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Alan Orwick</title>
+    <link>https://alanorwick.com/</link>
+    <description>Essays and research on proof-of-work, energy money, and cryptography.</description>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 07 Dec 2026 12:00:00 +0000</lastBuildDate>
+    <atom:link href="https://alanorwick.com/feed.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>Crypto’s Quantum Problem Isn’t What You Think It Is</title>
+      <link>https://alanorwick.com/writing/cryptos-quantum-problem.html</link>
+      <guid isPermaLink="true">https://alanorwick.com/writing/cryptos-quantum-problem.html</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 +0000</pubDate>
+      <category>quantum</category>
+      <description>The real quantum bomb in crypto has nothing to do with stealing Satoshi&apos;s Bitcoin. Quantum computing breaks Proof-of-Stake consensus.</description>
+    </item>
+
+    <item>
+      <title>Quai, Bitcoin, and the 100-Year Prophecy of Energy Money</title>
+      <link>https://alanorwick.com/writing/energy-money-prophecy.html</link>
+      <guid isPermaLink="true">https://alanorwick.com/writing/energy-money-prophecy.html</guid>
+      <pubDate>Sun, 01 Nov 2026 12:00:00 +0000</pubDate>
+      <category>energy</category>
+      <description>In 1921 Henry Ford proposed a dollar backed by energy. Bitcoin solved half the problem. Quai finishes it, just as the world needs it.</description>
+    </item>
+
+    <item>
+      <title>Quai Network is the Proof-of-Work Endgame</title>
+      <link>https://alanorwick.com/writing/proof-of-work-endgame.html</link>
+      <guid isPermaLink="true">https://alanorwick.com/writing/proof-of-work-endgame.html</guid>
+      <pubDate>Sat, 01 Aug 2026 12:00:00 +0000</pubDate>
+      <category>scaling</category>
+      <description>Why state sharding via the Hierarchical Longest Chain Rule dissolves the blockchain trilemma, and how HLCR compares to GHOSTDAG.</description>
+    </item>
+
+    <item>
+      <title>Understanding SOAP, Pt. 1</title>
+      <link>https://alanorwick.com/writing/understanding-soap.html</link>
+      <guid isPermaLink="true">https://alanorwick.com/writing/understanding-soap.html</guid>
+      <pubDate>Wed, 17 Dec 2025 12:00:00 +0000</pubDate>
+      <category>mining</category>
+      <description>How Quai turns merge-mining into token buybacks through the SOAP subsidy model.</description>
+    </item>
+
+    <item>
+      <title>The Paradox of Stablecoins: The Savior or Achilles’ Heel of Crypto?</title>
+      <link>https://alanorwick.com/writing/paradox-of-stablecoins.html</link>
+      <guid isPermaLink="true">https://alanorwick.com/writing/paradox-of-stablecoins.html</guid>
+      <pubDate>Thu, 26 Sep 2024 12:00:00 +0000</pubDate>
+      <category>money</category>
+      <description>How centralized stablecoin dependencies undermine blockchain autonomy and create systemic risk.</description>
+    </item>
+
+    <item>
+      <title>The Currency for the AI Economy</title>
+      <link>https://alanorwick.com/writing/energy-dollar-for-ai.html</link>
+      <guid isPermaLink="true">https://alanorwick.com/writing/energy-dollar-for-ai.html</guid>
+      <pubDate>Wed, 04 Sep 2024 12:00:00 +0000</pubDate>
+      <category>agents</category>
+      <description>Why traditional crypto fails for AI agents and the case for energy-denominated units of account.</description>
+    </item>
+
+    <item>
+      <title>Considering Bitcoin as an Energy Dollar</title>
+      <link>https://alanorwick.com/writing/bitcoin-as-energy-dollar.html</link>
+      <guid isPermaLink="true">https://alanorwick.com/writing/bitcoin-as-energy-dollar.html</guid>
+      <pubDate>Fri, 30 Aug 2024 12:00:00 +0000</pubDate>
+      <category>bitcoin</category>
+      <description>Why Bitcoin&apos;s design limitations prevent it from being an energy-denominated medium of exchange.</description>
+    </item>
+
+    <item>
+      <title>Proof of Stake is Slow</title>
+      <link>https://alanorwick.com/writing/proof-of-stake-is-slow.html</link>
+      <guid isPermaLink="true">https://alanorwick.com/writing/proof-of-stake-is-slow.html</guid>
+      <pubDate>Thu, 01 Aug 2024 12:00:00 +0000</pubDate>
+      <category>consensus</category>
+      <description>Why PoS validation is inherently slower than PoW, with data from Ethereum, Solana, and Sui.</description>
+    </item>
+  </channel>
+</rss>

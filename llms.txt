@@ -1,0 +1,38 @@
+# Alan Orwick
+
+> Co-founder of Quai Network and CEO of Dominant Strategies, based in Austin, Texas. Essays and research on scalable proof-of-work consensus (PoEM), energy-pegged currency (Qi), post-quantum cryptography, and keyless machine commerce.
+
+- Site: https://alanorwick.com/
+- RSS: https://alanorwick.com/feed.xml
+- X: https://x.com/0xalank
+- GitHub: https://github.com/0xalank
+- LinkedIn: https://linkedin.com/in/alanorwick
+
+## Essays
+
+- [Crypto's Quantum Problem Isn't What You Think It Is](https://alanorwick.com/writing/cryptos-quantum-problem.html): Why quantum computing threatens Proof-of-Stake vote compression and consensus, and how asynchronous Proof-of-Work template proving scales post-quantum transactions.
+- [Quai, Bitcoin, and the 100-Year Prophecy of Energy Money](https://alanorwick.com/writing/energy-money-prophecy.html): From Henry Ford's 1921 energy dollar to Bitcoin's proof-of-work and Quai's Qi energy-pegged currency.
+- [Quai Network is the Proof-of-Work Endgame](https://alanorwick.com/writing/proof-of-work-endgame.html): State sharding via the Hierarchical Longest Chain Rule (HLCR), PoEM consensus, and how HLCR compares to GHOSTDAG.
+- [Understanding SOAP, Pt. 1](https://alanorwick.com/writing/understanding-soap.html): How Quai's Subsidized Open-market Acquisition Protocol routes external merge-mining rewards into QUAI buybacks and burns.
+- [The Paradox of Stablecoins: The Savior or Achilles' Heel of Crypto?](https://alanorwick.com/writing/paradox-of-stablecoins.html): How centralized stablecoin dependencies undermine blockchain autonomy and reintroduce banking risk.
+- [The Currency for the AI Economy](https://alanorwick.com/writing/energy-dollar-for-ai.html): Why autonomous AI agents need an energy-denominated unit of account tied to compute and proof of work.
+- [Considering Bitcoin as an Energy Dollar](https://alanorwick.com/writing/bitcoin-as-energy-dollar.html): Why Bitcoin pioneered energy-secured currency yet cannot act as an energy-denominated medium of exchange.
+- [Proof of Stake is Slow](https://alanorwick.com/writing/proof-of-stake-is-slow.html): Why PoS consensus voting overhead limits throughput compared to PoW and PoEM, with data from Ethereum, Solana, and Sui.
+
+## Research Papers
+
+- [Scalable Multi-Chain Coordination via the Hierarchical Longest Chain Rule (HLCR)](https://arxiv.org/abs/2112.11072): IEEE International Conference on Blockchain, 2022.
+- [Proof of Entropy Minima (PoEM)](https://arxiv.org/abs/2303.04305): Deterministic intrinsic-weight fork-choice rule for Proof of Work.
+
+## Projects
+
+- [Quai Network](https://qu.ai): Hierarchical proof-of-work L1 blockchain with PoEM consensus, QUAI, and Qi.
+- [x402 Work](https://x402.qu.ai): Pay for any HTTP API with bounded proof of work — no keys, no KYC.
+- [Hashference](https://hashference.com): 50+ AI models funded by mining, Qi, QUAI, or per-request x402 work.
+- [Quainance](https://quainance.com): Native swaps, liquidity, LP staking, and bridging on Quai.
+- [SOAP](https://soap.qu.ai): Merge-mine BCH, LTC, DOGE, and RVN into automated QUAI buybacks and burns.
+- [StratumX](https://stratumx.org): Non-custodial multi-algorithm mining pool built from scratch.
+- [Quai Intel](https://github.com/0xalank/quai-intelligence): Switch commodity mining GPUs directly into distributed LLM inference.
+- [Entropic](https://entropic.qu.ai): Sandboxed desktop AI agent for browsing, files, memory, and code.
+- [Kipper](https://kipper.money): Tip anyone on X in QUAI, SOL, or USDC by replying.
+- [Qi SDK](https://github.com/0xnovabyte/qi-agent-sdk): Autonomous agent wallets and native payments on Quai.

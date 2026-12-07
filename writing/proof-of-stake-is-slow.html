@@ -5,7 +5,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Proof of Stake is Slow — Alan Orwick</title>
 <meta name="description" content="Why PoS validation is inherently slower than PoW, with data from Ethereum, Solana, and Sui.">
+<link rel="canonical" href="https://alanorwick.com/writing/proof-of-stake-is-slow.html">
+<link rel="alternate" type="application/rss+xml" title="Alan Orwick — Essays" href="https://alanorwick.com/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Alan Orwick">
+<meta property="og:title" content="Proof of Stake is Slow">
+<meta property="og:description" content="Why PoS validation is inherently slower than PoW, with data from Ethereum, Solana, and Sui.">
+<meta property="og:url" content="https://alanorwick.com/writing/proof-of-stake-is-slow.html">
+<meta property="og:image" content="https://alanorwick.com/images/proof-of-stake-is-slow/cover.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="893">
+<meta property="og:image:alt" content="Geometric architectural lattice illustrating Proof-of-Work throughput versus voting bottlenecks.">
+<meta property="article:author" content="Alan Orwick">
+<meta property="article:published_time" content="2024-08-01">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@0xalank">
+<meta name="twitter:creator" content="@0xalank">
+<meta name="twitter:title" content="Proof of Stake is Slow">
+<meta name="twitter:description" content="Why PoS validation is inherently slower than PoW, with data from Ethereum, Solana, and Sui.">
+<meta name="twitter:image" content="https://alanorwick.com/images/proof-of-stake-is-slow/cover.jpg">
 <meta name="theme-color" content="#f2f1ea">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Proof of Stake is Slow",
+  "description": "Why PoS validation is inherently slower than PoW, with data from Ethereum, Solana, and Sui.",
+  "image": "https://alanorwick.com/images/proof-of-stake-is-slow/cover.jpg",
+  "datePublished": "2024-08-01",
+  "dateModified": "2024-08-01",
+  "url": "https://alanorwick.com/writing/proof-of-stake-is-slow.html",
+  "mainEntityOfPage": "https://alanorwick.com/writing/proof-of-stake-is-slow.html",
+  "keywords": ["proof of stake", "proof of work", "PoEM", "consensus", "Ethereum", "Solana", "Sui"],
+  "author": {
+    "@type": "Person",
+    "@id": "https://alanorwick.com/#person",
+    "name": "Alan Orwick",
+    "url": "https://alanorwick.com/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "@id": "https://alanorwick.com/#person",
+    "name": "Alan Orwick",
+    "url": "https://alanorwick.com/"
+  }
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f2f1ea'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23f2f1ea' stroke='%230b7a3b' stroke-width='3.5'/%3E%3C/svg%3E">
 <script>(function(d){d.classList.add('js');try{if(localStorage.getItem('ao-theme')==='dark')d.setAttribute('data-theme','dark');var s=localStorage.getItem('ao-signal');if(s&&s!=='phosphor')d.setAttribute('data-signal',s);}catch(e){}})(document.documentElement);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,6 +96,8 @@
           <div class="article-meta">
             <span>Alan Orwick</span>
             <span>&middot;</span>
+            <time datetime="2024">2024</time>
+            <span>&middot;</span>
             <span>3 min read</span>
           </div>
         </header>
@@ -63,7 +110,7 @@
       <aside class="rail" aria-label="Sections">
         <a class="rail-back" href="../index.html#writing">&larr; all writing</a>
         <ol class="toc-list" id="tocList"></ol>
-        <span class="rail-meta">3 min read</span>
+        <span class="rail-meta">3 min read &middot; 2024</span>
       </aside>
 
       <article class="sheet">
@@ -126,8 +173,16 @@
 <p>PoS solved a real problem &mdash; energy efficiency &mdash; but created a new one: consensus overhead that grows with decentralization. The future of high-throughput blockchain is likely PoW, not despite the energy cost, but because of what that energy buys: consensus without coordination.</p>
         </div>
 
+        <aside class="article-signoff" aria-label="Follow">
+          <span>written by alan orwick</span>
+          <span class="signoff-links">
+            <a href="https://x.com/0xalank">discuss on x (@0xalank)</a>
+            <a href="../feed.xml">subscribe via rss</a>
+          </span>
+        </aside>
+
         <nav class="article-nav" aria-label="Adjacent essays">
-          <a class="prev" href="paradox-of-stablecoins.html"><span class="nav-dir">&larr; Newer</span><span class="nav-title">The Paradox of Stablecoins</span></a>
+          <a class="prev" href="bitcoin-as-energy-dollar.html"><span class="nav-dir">&larr; Newer</span><span class="nav-title">Considering Bitcoin as an Energy Dollar</span></a>
           <a class="next" href="https://medium.com/@0xalank"><span class="nav-dir">Archive &rarr;</span><span class="nav-title">Older posts on Medium</span></a>
         </nav>
       </article>
@@ -143,6 +198,7 @@
   <em>Per aspera ad astra.</em>
   <span>alan orwick, austin, texas</span>
   <span class="foot-links">
+    <a href="../feed.xml">rss</a>
     <a href="../index.html#writing">all writing</a>
     <a href="#essay">back to top</a>
   </span>

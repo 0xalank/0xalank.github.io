@@ -5,7 +5,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Understanding SOAP, Pt. 1 — Alan Orwick</title>
 <meta name="description" content="How Quai turns merge-mining into token buybacks through the SOAP subsidy model.">
+<link rel="canonical" href="https://alanorwick.com/writing/understanding-soap.html">
+<link rel="alternate" type="application/rss+xml" title="Alan Orwick — Essays" href="https://alanorwick.com/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Alan Orwick">
+<meta property="og:title" content="Understanding SOAP, Pt. 1">
+<meta property="og:description" content="How Quai turns merge-mining into token buybacks through the SOAP subsidy model.">
+<meta property="og:url" content="https://alanorwick.com/writing/understanding-soap.html">
+<meta property="og:image" content="https://alanorwick.com/images/understanding-soap/04_soap_loop.png">
+<meta property="og:image:width" content="2424">
+<meta property="og:image:height" content="1254">
+<meta property="og:image:alt" content="SOAP Economic Loop: parent-chain merge-mining rewards route to QADDR for open-market QUAI buybacks and burns.">
+<meta property="article:author" content="Alan Orwick">
+<meta property="article:published_time" content="2025-12-17">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@0xalank">
+<meta name="twitter:creator" content="@0xalank">
+<meta name="twitter:title" content="Understanding SOAP, Pt. 1">
+<meta name="twitter:description" content="How Quai turns merge-mining into token buybacks through the SOAP subsidy model.">
+<meta name="twitter:image" content="https://alanorwick.com/images/understanding-soap/04_soap_loop.png">
 <meta name="theme-color" content="#f2f1ea">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Understanding SOAP, Pt. 1",
+  "description": "How Quai turns merge-mining into token buybacks through the SOAP subsidy model.",
+  "image": "https://alanorwick.com/images/understanding-soap/04_soap_loop.png",
+  "datePublished": "2025-12-17",
+  "dateModified": "2025-12-17",
+  "url": "https://alanorwick.com/writing/understanding-soap.html",
+  "mainEntityOfPage": "https://alanorwick.com/writing/understanding-soap.html",
+  "keywords": ["SOAP", "merge-mining", "AuxPoW", "Quai Network", "proof of work"],
+  "author": {
+    "@type": "Person",
+    "@id": "https://alanorwick.com/#person",
+    "name": "Alan Orwick",
+    "url": "https://alanorwick.com/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "@id": "https://alanorwick.com/#person",
+    "name": "Alan Orwick",
+    "url": "https://alanorwick.com/"
+  }
+}
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f2f1ea'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23f2f1ea' stroke='%230b7a3b' stroke-width='3.5'/%3E%3C/svg%3E">
 <script>(function(d){d.classList.add('js');try{if(localStorage.getItem('ao-theme')==='dark')d.setAttribute('data-theme','dark');var s=localStorage.getItem('ao-signal');if(s&&s!=='phosphor')d.setAttribute('data-signal',s);}catch(e){}})(document.documentElement);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -51,6 +96,8 @@
           <div class="article-meta">
             <span>Alan Orwick</span>
             <span>&middot;</span>
+            <time datetime="2025-12">December 2025</time>
+            <span>&middot;</span>
             <span>4 min read</span>
           </div>
         </header>
@@ -63,7 +110,7 @@
       <aside class="rail" aria-label="Sections">
         <a class="rail-back" href="../index.html#writing">&larr; all writing</a>
         <ol class="toc-list" id="tocList"></ol>
-        <span class="rail-meta">4 min read</span>
+        <span class="rail-meta">4 min read &middot; december 2025</span>
       </aside>
 
       <article class="sheet">
@@ -140,9 +187,17 @@
 <p>SOAP transforms traditional merge-mining into a protocol subsidy mechanism. Technically it uses AuxPoW structures with commitments in coinbase scriptSigs. Quai blocks are KAWPOW-only but workshares from other algorithms can be included. SOAP's success depends on market mechanics &mdash; but the architecture is designed so the protocol always comes out ahead.</p>
         </div>
 
+        <aside class="article-signoff" aria-label="Follow">
+          <span>written by alan orwick</span>
+          <span class="signoff-links">
+            <a href="https://x.com/0xalank">discuss on x (@0xalank)</a>
+            <a href="../feed.xml">subscribe via rss</a>
+          </span>
+        </aside>
+
         <nav class="article-nav" aria-label="Adjacent essays">
-          <a class="prev" href="energy-dollar-for-ai.html"><span class="nav-dir">&larr; Newer</span><span class="nav-title">The Currency for the AI Economy</span></a>
-          <a class="next" href="bitcoin-as-energy-dollar.html"><span class="nav-dir">Older &rarr;</span><span class="nav-title">Considering Bitcoin as an Energy Dollar</span></a>
+          <a class="prev" href="proof-of-work-endgame.html"><span class="nav-dir">&larr; Newer</span><span class="nav-title">The Proof-of-Work Endgame</span></a>
+          <a class="next" href="paradox-of-stablecoins.html"><span class="nav-dir">Older &rarr;</span><span class="nav-title">The Paradox of Stablecoins</span></a>
         </nav>
       </article>
 
@@ -157,6 +212,7 @@
   <em>Per aspera ad astra.</em>
   <span>alan orwick, austin, texas</span>
   <span class="foot-links">
+    <a href="../feed.xml">rss</a>
     <a href="../index.html#writing">all writing</a>
     <a href="#essay">back to top</a>
   </span>
